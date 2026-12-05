@@ -1,0 +1,84 @@
+"use client";
+
+import { useRef } from "react";
+import { gsap, useSectionMotion } from "@/lib/gsap";
+import { company, nav, waLink } from "@/lib/content";
+import { BrandMark, TriStripe, WhatsAppIcon } from "./Brand";
+
+export default function Footer() {
+  const root = useRef<HTMLElement>(null);
+
+  useSectionMotion(root, () => {
+    gsap.fromTo(
+      "[data-foot-big]",
+      { xPercent: 8 },
+      { xPercent: -8, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom bottom", scrub: true } },
+    );
+  });
+
+  return (
+    <footer ref={root} className="relative overflow-hidden border-t border-white/10 bg-aakruti-ink pt-16 text-white">
+      <div className="mx-auto grid max-w-[1240px] gap-10 px-5 md:grid-cols-[1.2fr_1fr_1fr] md:px-8">
+        <div>
+          <BrandMark inverse />
+          <p className="mt-5 max-w-xs text-white/60">
+            We don&apos;t create Brands, We build Legacies. A branding, design, film and digital studio in Vadodara.
+          </p>
+          <a href={waLink()} target="_blank" rel="noopener" className="btn btn-orange mt-6 !py-3 text-sm">
+            <WhatsAppIcon className="h-4 w-4" /> WhatsApp us
+          </a>
+        </div>
+        <nav aria-label="Footer">
+          <p className="text-xs uppercase tracking-[0.2em] text-white/50">Explore</p>
+          <ul className="mt-4 grid grid-cols-2 gap-2">
+            {nav.map((n) => (
+              <li key={n.href}>
+                <a href={n.href} className="text-white/80 hover:text-aakruti-yellow">
+                  {n.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div>
+          <p className="text-xs uppercase tracking-[0.2em] text-white/50">Contact</p>
+          <ul className="mt-4 space-y-2 text-white/80">
+            <li>
+              <a href={company.phoneHref} className="hover:text-aakruti-yellow">
+                {company.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${company.email}`} className="hover:text-aakruti-yellow">
+                {company.email}
+              </a>
+            </li>
+            <li>
+              <a href={company.behance} target="_blank" rel="noopener" className="hover:text-aakruti-yellow">
+                Behance
+              </a>
+            </li>
+            <li>{company.location}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div aria-hidden="true" className="mt-16 overflow-hidden">
+        <p
+          data-foot-big
+          className="whitespace-nowrap text-center font-display text-[clamp(64px,15vw,240px)] font-black italic leading-[0.85] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.18)]"
+        >
+          We build Legacies.
+        </p>
+      </div>
+
+      <div className="mx-auto mt-6 flex max-w-[1240px] flex-col items-center justify-between gap-3 border-t border-white/10 px-5 py-6 text-sm text-white/50 md:flex-row md:px-8">
+        <p>© {new Date().getFullYear()} Aakruti Branding. Designed in Vadodara.</p>
+        <a href="#top" className="hover:text-white">
+          Back to top ↑
+        </a>
+      </div>
+      <TriStripe className="mx-auto" />
+    </footer>
+  );
+}
