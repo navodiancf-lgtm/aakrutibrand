@@ -18,7 +18,9 @@ export default function Hero() {
       .to("[data-hero-glow]", { scale: 1.35, opacity: 0.4 }, 0);
     gsap.utils.toArray<HTMLElement>("[data-speed]").forEach((el) => {
       const s = parseFloat(el.dataset.speed || "1");
-      tl.to(el, { y: -220 * s, x: (parseFloat(el.dataset.drift || "0") || 0) * 80, rotate: s * 8 }, 0);
+      // sideways drift only on desktop: on phones it pushed the cards off the screen edge
+      const drift = desktop ? (parseFloat(el.dataset.drift || "0") || 0) * 80 : 0;
+      tl.to(el, { y: (desktop ? -220 : -120) * s, x: drift, rotate: s * (desktop ? 8 : 4) }, 0);
     });
   });
 

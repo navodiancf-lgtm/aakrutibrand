@@ -12,6 +12,7 @@ import Why from "@/components/Why";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import LayerType from "@/components/LayerType";
 
 export default function Home() {
   return (
@@ -32,6 +33,7 @@ export default function Home() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <LayerType />
     </>
   );
 }

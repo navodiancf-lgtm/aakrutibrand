@@ -76,6 +76,15 @@ body {
   line-height: 0.95;
 }
 
+/* Layered brand type (reference 2): yellow, orange, teal copies stacked behind the word */
+.layer-type {
+  --l: 1;
+  text-shadow:
+    calc(var(--l) * 0.03em) calc(var(--l) * 0.03em) 0 var(--yellow),
+    calc(var(--l) * 0.06em) calc(var(--l) * 0.06em) 0 var(--orange),
+    calc(var(--l) * 0.09em) calc(var(--l) * 0.09em) 0 var(--teal);
+}
+
 .eyebrow {
   font-size: 13px;
   font-weight: 600;

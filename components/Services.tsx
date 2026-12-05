@@ -12,7 +12,8 @@ export default function Services() {
   useSectionMotion(root, ({ desktop }) => {
     if (!desktop || !track.current) return;
     const t = track.current;
-    const distance = () => t.scrollWidth - window.innerWidth + 64;
+    // stop when the last card reaches the right edge (track keeps its own right padding)
+    const distance = () => Math.max(0, t.scrollWidth - window.innerWidth);
     const tween = gsap.to(t, {
       x: () => -distance(),
       ease: "none",
@@ -54,7 +55,7 @@ export default function Services() {
             <p className="eyebrow">
               <Drops size={8} /> What we do
             </p>
-            <h2 className="h-section mt-4 text-[clamp(40px,5.4vw,76px)]">
+            <h2 className="h-section layer-type mt-4 text-[clamp(40px,5.4vw,76px)]">
               Nine crafts.
               <br />
               One <span className="text-aakruti-teal-ink">roof.</span>
@@ -68,7 +69,7 @@ export default function Services() {
 
       <div
         ref={track}
-        className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mt-14 md:w-max md:snap-none md:gap-6 md:overflow-visible md:px-8 md:pl-[max(32px,calc((100vw-1240px)/2+32px))]"
+        className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mt-14 md:w-max md:snap-none md:gap-6 md:overflow-visible md:px-8 md:pr-[max(32px,calc((100vw-1240px)/2+32px))] md:pl-[max(32px,calc((100vw-1240px)/2+32px))]"
       >
         {services.map((s, i) => {
           const c = cycle[i % 3];
@@ -108,7 +109,6 @@ export default function Services() {
             </article>
           );
         })}
-        <div className="hidden w-[30vw] shrink-0 md:block" aria-hidden="true" />
       </div>
 
       <div className="mx-auto mt-8 hidden w-full max-w-[1240px] px-8 md:block" aria-hidden="true">

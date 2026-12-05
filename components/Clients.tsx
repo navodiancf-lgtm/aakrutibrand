@@ -81,7 +81,7 @@ export default function Clients() {
         <p className="eyebrow">
           <Drops size={8} /> Clients
         </p>
-        <h2 className="h-section mt-4 text-[clamp(40px,5.4vw,80px)]">
+        <h2 className="h-section layer-type mt-4 text-[clamp(40px,5.4vw,80px)]">
           40+ brands.
           <br />
           <span className="text-aakruti-teal-ink">3 countries.</span>

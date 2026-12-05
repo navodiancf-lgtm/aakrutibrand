@@ -29,6 +29,10 @@ export default function Header() {
   useEffect(() => {
     window.dispatchEvent(new CustomEvent("aakruti:lock", { detail: open }));
     document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
   return (

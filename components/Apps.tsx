@@ -32,7 +32,7 @@ export default function Apps() {
   });
 
   return (
-    <div id="apps" ref={root} className="scroll-mt-24 bg-white py-24 md:py-36">
+    <div id="apps" ref={root} className="scroll-mt-24 bg-white pb-10 pt-24 md:pb-16 md:pt-36">
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <div data-apps-head className="flex flex-wrap items-end justify-between gap-6">
           <div>

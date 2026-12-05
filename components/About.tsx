@@ -97,7 +97,7 @@ export default function About() {
             <p className="eyebrow">
               <Drops size={8} /> About Aakruti
             </p>
-            <h2 className="h-section mt-5 text-[clamp(44px,6vw,84px)]">
+            <h2 className="h-section layer-type mt-5 text-[clamp(44px,6vw,84px)]">
               We give ideas a <span className="text-aakruti-orange">form.</span>
             </h2>
             <p className="mt-6 max-w-sm text-aakruti-grey">

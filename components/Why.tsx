@@ -32,6 +32,11 @@ export default function Why() {
       ease: "power3.out",
       scrollTrigger: { trigger: "[data-ways]", start: "top 80%" },
     });
+    gsap.fromTo(
+      "[data-way-stripe]",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 1.1, stagger: 0.15, delay: 0.3, ease: "expo.out", scrollTrigger: { trigger: "[data-ways]", start: "top 80%" } },
+    );
   });
 
   return (
@@ -49,7 +54,7 @@ export default function Why() {
         <p className="eyebrow">
           <Drops size={8} /> Why Aakruti
         </p>
-        <h2 id="why-title" className="h-section mt-4 text-[clamp(40px,5.4vw,80px)]">
+        <h2 id="why-title" className="h-section layer-type mt-4 text-[clamp(40px,5.4vw,80px)]">
           Why brands
           <br />
           <span className="text-aakruti-orange">stay.</span>
@@ -60,17 +65,22 @@ export default function Why() {
             <li
               key={w.title}
               data-why
-              className="group relative overflow-hidden rounded-[28px] bg-white p-7 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 md:p-8"
+              className="group relative overflow-hidden rounded-[28px] rounded-br-[6px] bg-white p-7 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 md:p-8"
             >
+              {/* ink rises from the sharp drop corner on hover */}
               <span
                 aria-hidden="true"
-                className={`drop absolute -bottom-24 -right-24 h-48 w-48 opacity-0 transition-all duration-700 group-hover:-bottom-16 group-hover:-right-16 group-hover:opacity-100 ${dropBg(cycle[i % 3])}`}
+                className="absolute inset-0 origin-bottom-right scale-0 rounded-[inherit] bg-aakruti-ink transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.6]"
               />
-              <span className="relative font-display text-5xl font-black italic leading-none text-aakruti-line">
+              <span
+                aria-hidden="true"
+                className={`drop absolute -bottom-24 -right-24 h-48 w-48 opacity-0 transition-all duration-700 group-hover:-bottom-20 group-hover:-right-20 group-hover:opacity-100 ${dropBg(cycle[i % 3])}`}
+              />
+              <span className="relative font-display text-5xl font-black italic leading-none text-aakruti-line transition-colors duration-500 group-hover:text-aakruti-yellow">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="relative mt-6 text-xl font-semibold text-aakruti-ink">{w.title}</h3>
-              <p className="relative mt-2 text-aakruti-ink/75">{w.text}</p>
+              <h3 className="relative mt-6 text-xl font-semibold text-aakruti-ink transition-colors duration-500 group-hover:text-white">{w.title}</h3>
+              <p className="relative mt-2 max-w-[85%] text-aakruti-ink/75 transition-colors duration-500 group-hover:text-white/80">{w.text}</p>
             </li>
           ))}
         </ul>
@@ -80,7 +90,12 @@ export default function Why() {
           <h3 className="h-section text-[clamp(30px,3.4vw,48px)]">Ways to work with us</h3>
           <ol className="mt-8 grid gap-5 md:grid-cols-3">
             {waysToWork.map((w, i) => (
-              <li key={w.title} data-way className="rounded-[28px] border-2 border-aakruti-ink bg-white p-7">
+              <li key={w.title} data-way className="relative overflow-hidden rounded-[28px] rounded-br-[6px] border-2 border-aakruti-ink bg-white p-7">
+                <span data-way-stripe aria-hidden="true" className="tri-stripe absolute left-0 top-0 !h-[6px] !w-full origin-left">
+                  <i />
+                  <i />
+                  <i />
+                </span>
                 <span className={`drop block h-8 w-8 ${dropBg(cycle[i])}`} aria-hidden="true" />
                 <h4 className="mt-6 text-2xl font-semibold text-aakruti-ink">{w.title}</h4>
                 <p className="mt-2 text-aakruti-ink/75">{w.text}</p>

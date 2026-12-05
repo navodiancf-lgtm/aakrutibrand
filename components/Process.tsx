@@ -48,13 +48,13 @@ export default function Process() {
   });
 
   return (
-    <section id="process" ref={root} className="relative overflow-x-clip bg-white py-24 md:py-36">
+    <section id="process" ref={root} className="relative overflow-x-clip bg-white pb-16 pt-24 md:pb-20 md:pt-36">
       <div className="mx-auto max-w-[1100px] px-5 md:px-8">
         <div className="text-left md:text-center">
           <p className="eyebrow md:justify-center">
             <Drops size={8} /> Process
           </p>
-          <h2 className="h-section mt-4 text-[clamp(40px,5.4vw,76px)]">
+          <h2 className="h-section layer-type mt-4 text-[clamp(40px,5.4vw,76px)]">
             Idea to <span className="text-aakruti-orange">form.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-md text-aakruti-grey">
