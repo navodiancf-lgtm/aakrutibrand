@@ -284,3 +284,76 @@ test("every 'Visit live' product link responds", async ({ request }) => {
     expect(r.status(), p.link).toBeLessThan(400);
   }
 });
+
+for (const width of [360, 1440]) {
+  test(`Why card hover: the colour drop never covers text (${width}px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("./", { waitUntil: "networkidle" });
+    await scrollToEl(page, "#why-title");
+    const cards = page.locator("[data-why]");
+    const n = await cards.count();
+    expect(n).toBeGreaterThan(0);
+    for (let i = 0; i < n; i++) {
+      const card = cards.nth(i);
+      await card.scrollIntoViewIfNeeded();
+      await card.hover();
+      await page.waitForTimeout(900);
+      const hit = await card.evaluate((c) => {
+        const cr = c.getBoundingClientRect();
+        const d = c.querySelector("[data-why-drop]")!.getBoundingClientRect();
+        // the part of the drop that is actually visible inside the card
+        const vis = { l: Math.max(d.left, cr.left), r: Math.min(d.right, cr.right), t: Math.max(d.top, cr.top), b: Math.min(d.bottom, cr.bottom) };
+        return [...c.querySelectorAll("h3, p")].some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.left < vis.r && r.right > vis.l && r.top < vis.b && r.bottom > vis.t;
+        });
+      });
+      expect(hit, `card ${i + 1}`).toBe(false);
+    }
+  });
+}
+
+for (const [width, reduce] of [
+  [768, false],
+  [1024, false],
+  [768, true],
+  [1440, true],
+] as const) {
+  test(`every service card can be reached at ${width}px${reduce ? " with reduced motion" : ""}`, async ({ browser, baseURL }) => {
+    const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: reduce ? "reduce" : "no-preference" });
+    const page = await ctx.newPage();
+    await page.goto(baseURL!, { waitUntil: "networkidle" });
+    const total = await page.locator("[data-svc]").count();
+    const seen = new Set<number>();
+    const record = async () => {
+      const ids = await page.$$eval("[data-svc]", (cards) =>
+        cards.map((c, i) => {
+          const r = c.getBoundingClientRect();
+          return r.left >= -1 && r.right <= window.innerWidth + 1 ? i : -1;
+        }),
+      );
+      ids.filter((i) => i >= 0).forEach((i) => seen.add(i));
+    };
+    if (reduce) {
+      // native horizontal scroll: bring each card into view the way a keyboard or touch user would
+      for (let i = 0; i < total; i++) {
+        // like a swipe that snaps to the card's start
+        await page.locator("[data-svc]").nth(i).evaluate((c) => c.scrollIntoView({ inline: "start", block: "center" }));
+        await page.waitForTimeout(250);
+        await record();
+      }
+    } else {
+      const start = await page.evaluate(() => document.querySelector("#services")!.getBoundingClientRect().top + window.scrollY);
+      const pin = await page.evaluate(() => document.querySelector("#services")!.parentElement!.getBoundingClientRect().height);
+      for (let y = start; y <= start + pin; y += 150) {
+        await page.evaluate((v) => window.scrollTo(0, v), y);
+        await page.waitForTimeout(120);
+        await record();
+      }
+      await page.waitForTimeout(1200);
+      await record();
+    }
+    expect([...seen].sort((a, b) => a - b)).toEqual([...Array(total).keys()]);
+    await ctx.close();
+  });
+}

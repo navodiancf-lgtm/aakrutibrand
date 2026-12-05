@@ -65,7 +65,7 @@ export default function Why() {
             <li
               key={w.title}
               data-why
-              className="group relative overflow-hidden rounded-[28px] rounded-br-[6px] bg-white p-7 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 md:p-8"
+              className="group relative overflow-hidden rounded-[28px] rounded-br-[6px] bg-white p-7 pb-20 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 md:p-8 md:pb-20"
             >
               {/* ink rises from the sharp drop corner on hover */}
               <span
@@ -74,13 +74,14 @@ export default function Why() {
               />
               <span
                 aria-hidden="true"
-                className={`drop absolute -bottom-24 -right-24 h-48 w-48 opacity-0 transition-all duration-700 group-hover:-bottom-20 group-hover:-right-20 group-hover:opacity-100 ${dropBg(cycle[i % 3])}`}
+                data-why-drop
+                className={`drop absolute -bottom-16 -right-16 h-24 w-24 opacity-0 transition-all duration-700 group-hover:-bottom-8 group-hover:-right-8 group-hover:opacity-100 ${dropBg(cycle[i % 3])}`}
               />
               <span className="relative font-display text-5xl font-black italic leading-none text-aakruti-line transition-colors duration-500 group-hover:text-aakruti-yellow">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="relative mt-6 text-xl font-semibold text-aakruti-ink transition-colors duration-500 group-hover:text-white">{w.title}</h3>
-              <p className="relative mt-2 max-w-[85%] text-aakruti-ink/75 transition-colors duration-500 group-hover:text-white/80">{w.text}</p>
+              <p className="relative mt-2 text-aakruti-ink/75 transition-colors duration-500 group-hover:text-white/80">{w.text}</p>
             </li>
           ))}
         </ul>

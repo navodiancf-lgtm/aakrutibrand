@@ -69,7 +69,7 @@ export default function Services() {
 
       <div
         ref={track}
-        className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mt-14 md:w-max md:snap-none md:gap-6 md:overflow-visible md:px-8 md:pr-[max(32px,calc((100vw-1240px)/2+32px))] md:pl-[max(32px,calc((100vw-1240px)/2+32px))]"
+        className="no-scrollbar mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 md:mt-14 md:gap-6 md:motion-safe:w-max md:motion-safe:snap-none md:motion-safe:overflow-visible md:scroll-px-8 md:px-8 md:pr-[max(32px,calc((100vw-1240px)/2+32px))] md:pl-[max(32px,calc((100vw-1240px)/2+32px))]"
       >
         {services.map((s, i) => {
           const c = cycle[i % 3];
