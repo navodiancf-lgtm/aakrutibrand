@@ -81,8 +81,8 @@ export default function Explore() {
             <Link href={work.href} className={`${tile} bg-aakruti-ink text-white`}>
               <video
                 ref={video}
-                src="/films/f49-p.mp4"
-                poster="/films/f49.webp"
+                src="/films/f07-p.mp4"
+                poster="/films/f07.webp"
                 muted
                 loop
                 playsInline

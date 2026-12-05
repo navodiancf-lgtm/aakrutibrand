@@ -124,6 +124,30 @@ test("header nav: every chapter opens at the top with its own title, and Back/Fo
   await expect(page.locator("h1")).toContainText("Contact");
 });
 
+test("Back from a chapter returns to the same spot on the home hub", async ({ page }) => {
+  await page.goto("./", { waitUntil: "networkidle" });
+  const grid = page.locator("[data-explore-grid]");
+  // scroll the way a person does (Lenis owns the scroll position)
+  for (let i = 0; i < 20 && !(await grid.evaluate((g) => g.getBoundingClientRect().top < innerHeight * 0.5)); i++) {
+    await page.mouse.wheel(0, 400);
+    await page.waitForTimeout(150);
+  }
+  await page.waitForTimeout(800);
+  const before = await page.evaluate(() => window.scrollY);
+  expect(before, "scrolled down to the hub").toBeGreaterThan(400);
+
+  await grid.locator('a[href="/about/"]').click();
+  await expect(page).toHaveURL(/\/about\/$/);
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => window.scrollY), "a new page opens at the top").toBeLessThan(5);
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 3000 }).toBeGreaterThan(before - 100);
+  expect(Math.abs((await page.evaluate(() => window.scrollY)) - before), "Back lands where we left").toBeLessThan(100);
+  await expect(grid).toBeInViewport();
+});
+
 test("next-chapter links walk the whole book", async ({ page }) => {
   const order = ["/about/", "/services/", "/work/", "/clients/", "/contact/"];
   await page.goto(path(order[0]), { waitUntil: "networkidle" });
