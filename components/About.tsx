@@ -30,13 +30,21 @@ export default function About() {
       scrollTrigger: { trigger: "[data-pillars]", start: "top 80%" },
     });
     gsap.from("[data-pillar-icon]", {
-      scale: 0,
+      scale: 0.4,
+      opacity: 0,
       rotate: -90,
       stagger: 0.12,
       duration: 1,
       delay: 0.3,
       ease: "back.out(2)",
       scrollTrigger: { trigger: "[data-pillars]", start: "top 80%" },
+    });
+    gsap.utils.toArray<HTMLElement>("[data-pillar-icon]").forEach((icon, i) => {
+      gsap.fromTo(
+        icon,
+        { y: 30 + i * 10 },
+        { y: -30 - i * 10, ease: "none", scrollTrigger: { trigger: "[data-pillars]", start: "top bottom", end: "bottom top", scrub: true } },
+      );
     });
     // founder photo: drop mask rotates into place
     gsap.fromTo(
@@ -114,8 +122,24 @@ export default function About() {
               data-pillar
               className="group relative rounded-[28px] border border-aakruti-line bg-aakruti-cloud/60 p-7 transition-colors duration-500 hover:bg-white md:p-9"
             >
-              <span data-pillar-icon className={`drop-3d block h-14 w-14 ${dropBg(p.color)}`} aria-hidden="true" />
-              <h3 className="mt-7 text-2xl font-semibold text-aakruti-ink">{p.title}</h3>
+              <div className="flex items-start justify-between">
+                <span
+                  data-pillar-pop
+                  className="-ml-2 -mt-3 block transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:rotate-[-6deg]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    data-pillar-icon
+                    src={p.icon}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className="h-28 w-28 object-contain drop-shadow-[0_18px_22px_rgba(46,46,46,0.18)] md:h-32 md:w-32"
+                  />
+                </span>
+                <span className={`drop mt-2 h-3 w-3 ${dropBg(p.color)}`} aria-hidden="true" />
+              </div>
+              <h3 className="mt-4 text-2xl font-semibold text-aakruti-ink">{p.title}</h3>
               <p className="mt-3 text-aakruti-grey">{p.text}</p>
             </article>
           ))}

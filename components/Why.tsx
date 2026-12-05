@@ -18,13 +18,12 @@ export default function Why() {
       ease: "power3.out",
       scrollTrigger: { trigger: "[data-why-grid]", start: "top 78%" },
     });
-    if (desktop) {
-      gsap.fromTo(
-        "[data-why-drop]",
-        { rotate: -45, scale: 0.6 },
-        { rotate: 45, scale: 1.1, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } },
-      );
-    }
+    // raised fist punches up through the section
+    gsap.fromTo(
+      "[data-why-fist]",
+      { yPercent: 45, rotate: desktop ? 8 : 4 },
+      { yPercent: -10, rotate: 0, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "top 20%", scrub: true } },
+    );
     gsap.from("[data-way]", {
       y: 50,
       opacity: 0,
@@ -37,10 +36,14 @@ export default function Why() {
 
   return (
     <section ref={root} aria-labelledby="why-title" className="relative overflow-hidden bg-aakruti-cloud py-24 md:py-36">
-      <span
-        data-why-drop
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        data-why-fist
+        src="/gfx/fist-sketch.webp"
+        alt=""
         aria-hidden="true"
-        className="drop pointer-events-none absolute -right-40 top-10 hidden h-[520px] w-[520px] bg-[conic-gradient(from_200deg,var(--yellow),var(--orange),var(--teal),var(--yellow))] opacity-20 blur-2xl md:block"
+        loading="lazy"
+        className="pointer-events-none absolute -top-6 right-[2%] w-[150px] opacity-90 [mask-image:linear-gradient(to_bottom,black_55%,transparent_92%)] sm:w-[200px] md:right-[6%] md:w-[300px]"
       />
       <div className="relative mx-auto max-w-[1240px] px-5 md:px-8">
         <p className="eyebrow">

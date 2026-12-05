@@ -42,16 +42,19 @@ export const about =
 export const pillars = [
   {
     title: "Design & Identity",
+    icon: "/gfx/icon-design.webp",
     text: "Logos, identity systems, print, packaging and illustration. Bold, impactful and premium.",
     color: "yellow",
   },
   {
     title: "Film & Motion",
+    icon: "/gfx/icon-film.webp",
     text: "Brand ads, motion graphics, reels, corporate films, photography and AI cinema.",
     color: "orange",
   },
   {
     title: "Digital & Growth",
+    icon: "/gfx/icon-digital.webp",
     text: "Websites, apps, custom software, social media and performance marketing.",
     color: "teal",
   },

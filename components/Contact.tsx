@@ -22,6 +22,11 @@ export default function Contact() {
       { strokeDashoffset: 1 },
       { strokeDashoffset: 0, duration: 1.2, delay: 0.5, ease: "expo.out", scrollTrigger: { trigger: root.current, start: "top 70%" } },
     );
+    gsap.fromTo(
+      "[data-handshake]",
+      { xPercent: -25, rotate: -4 },
+      { xPercent: 0, rotate: 0, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom bottom", scrub: true } },
+    );
     gsap.from("[data-form]", {
       y: 80,
       opacity: 0,
@@ -52,7 +57,16 @@ export default function Contact() {
   return (
     <section id="contact" ref={root} className="relative overflow-hidden bg-aakruti-ink py-24 text-white md:py-36">
       <TriStripe className="absolute left-1/2 top-0 -translate-x-1/2" />
-      <div className="mx-auto grid max-w-[1240px] gap-14 px-5 md:grid-cols-[1.1fr_0.9fr] md:gap-20 md:px-8">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        data-handshake
+        src="/gfx/handshake-sketch.webp"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute -bottom-6 left-[-6%] w-[90vw] max-w-[780px] opacity-[0.13] invert"
+      />
+      <div className="relative mx-auto grid max-w-[1240px] gap-14 px-5 md:grid-cols-[1.1fr_0.9fr] md:gap-20 md:px-8">
         <div>
           <p className="eyebrow !text-white/70">Contact</p>
           <h2 className="mt-5 text-[clamp(44px,6.4vw,96px)] leading-[0.98] tracking-[-0.02em]">

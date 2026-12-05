@@ -123,7 +123,7 @@ export default function Hero() {
         </div>
 
         {/* Visual */}
-        <div className="relative mx-auto h-[560px] w-full max-w-[520px] md:h-[640px]">
+        <div className="relative mx-auto h-[560px] w-full max-w-[520px] md:h-[680px]">
           <div
             data-hero-glow
             aria-hidden="true"
@@ -153,11 +153,11 @@ export default function Hero() {
             />
           </svg>
 
-          {/* Phone */}
-          <div data-hero-phone className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+          {/* Sketched hand holding the phone (brand pencil-sketch style) */}
+          <div data-hero-phone className="absolute -bottom-24 left-1/2 -translate-x-[46%] md:-bottom-32">
             <div className="anim-phone">
               <div className="anim-bob">
-                <Phone />
+                <HandPhone />
               </div>
             </div>
           </div>
@@ -215,10 +215,12 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* floating drops */}
-          <span data-speed="2.2" className="drop-3d absolute right-[22%] top-[2%] h-7 w-7 bg-aakruti-yellow" aria-hidden="true" />
-          <span data-speed="0.6" className="drop-3d absolute left-[14%] top-[52%] h-5 w-5 bg-aakruti-teal" aria-hidden="true" />
-          <span data-speed="1.6" className="drop-3d absolute bottom-[28%] right-[6%] h-9 w-9 bg-aakruti-orange" aria-hidden="true" />
+          {/* floating 3D drops */}
+          {/* eslint-disable @next/next/no-img-element */}
+          <img data-speed="2.2" src="/gfx/drop-yellow.webp" alt="" aria-hidden="true" className="anim-pop absolute right-[24%] top-[0%] w-12 md:w-16" style={{ animationDelay: "1.4s" }} />
+          <img data-speed="0.7" src="/gfx/drop-teal.webp" alt="" aria-hidden="true" className="anim-pop absolute left-[10%] top-[48%] w-9 md:w-11" style={{ animationDelay: "1.5s" }} />
+          <img data-speed="1.6" src="/gfx/drop-orange.webp" alt="" aria-hidden="true" className="anim-pop absolute bottom-[34%] right-[2%] w-14 md:w-20" style={{ animationDelay: "1.6s" }} />
+          {/* eslint-enable @next/next/no-img-element */}
         </div>
       </div>
 
@@ -234,85 +236,105 @@ export default function Hero() {
   );
 }
 
-function Phone() {
+// Screen area of /gfx/hero-hand.webp, measured from the artwork (percent of image box).
+const SCREEN = { left: "19.43%", top: "4.17%", width: "47.95%", height: "66.41%" };
+
+function HandPhone() {
   return (
-    <div className="relative h-[520px] w-[256px] rounded-[44px] bg-aakruti-ink p-[10px] shadow-[0_50px_90px_-30px_rgba(46,46,46,0.65),inset_0_0_0_2px_#4a4a4a] md:h-[560px] md:w-[276px]">
-      <div className="absolute left-1/2 top-[18px] z-20 h-[22px] w-[86px] -translate-x-1/2 rounded-full bg-aakruti-ink" />
-      <div className="relative h-full w-full overflow-hidden rounded-[34px] bg-[linear-gradient(180deg,#e9f8f8_0%,#ffffff_38%)]">
-        {/* status */}
-        <div className="flex items-center justify-between px-6 pt-4 text-[10px] font-semibold text-aakruti-ink">
-          <span>9:41</span>
-          <span className="flex gap-1">
-            <i className="h-1.5 w-3 rounded-sm bg-aakruti-ink" />
-            <i className="h-1.5 w-1.5 rounded-full bg-aakruti-ink" />
-          </span>
-        </div>
-        <div className="mt-5 flex items-center justify-between px-4">
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-white shadow">
-            <i className="block h-[2px] w-3 bg-aakruti-ink shadow-[0_4px_0_var(--ink)]" />
-          </span>
-          <span className="flex items-center gap-1.5 rounded-full bg-white py-1 pl-1 pr-2.5 text-[10px] font-semibold shadow">
-            <Drops size={6} /> Aakruti
-          </span>
-        </div>
-        <p className="mt-4 px-4 text-[19px] font-semibold leading-[1.15] text-aakruti-ink">
-          Give your idea
-          <br />a <span className="font-display font-black italic text-aakruti-orange">form.</span>
-        </p>
-
-        <div className="mt-4 flex items-center justify-between px-4 text-[11px]">
-          <b className="text-aakruti-ink">Recent work</b>
-          <span className="text-aakruti-grey">See all ›</span>
-        </div>
-        <div className="mt-2 flex gap-2.5 pl-4">
-          {[
-            { src: "/work/p1.webp", t: "Goa Daddy", s: "Identity" },
-            { src: "/work/p10.webp", t: "Beverages", s: "Packaging" },
-          ].map((c) => (
-            <div key={c.t} className="w-[126px] shrink-0 overflow-hidden rounded-2xl bg-white shadow-md">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c.src} alt="" className="h-[92px] w-full object-cover" />
-              <div className="px-2.5 py-2">
-                <p className="text-[11px] font-semibold text-aakruti-ink">{c.t}</p>
-                <p className="text-[9px] text-aakruti-grey">{c.s}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-4 flex items-center justify-between px-4 text-[11px]">
-          <b className="text-aakruti-ink">Now playing</b>
-          <span className="text-aakruti-grey">Reels ›</span>
-        </div>
-        <div className="mx-4 mt-2 flex items-center gap-2.5 rounded-2xl bg-white p-2 shadow-md">
-          <video
-            src="/films/f19-p.mp4"
-            poster="/films/f19.webp"
-            muted
-            autoPlay
-            loop
-            playsInline
-            aria-hidden="true"
-            className="h-[64px] w-[40px] rounded-lg object-cover"
-          />
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-[11px] font-semibold text-aakruti-ink">Conquer the World</p>
-            <p className="text-[9px] text-aakruti-grey">Bagline · 9:16</p>
-          </div>
-          <span className="rounded-full bg-aakruti-teal px-2.5 py-1 text-[9px] font-semibold text-aakruti-ink">Live</span>
-        </div>
-
-        {/* tab bar */}
-        <div className="absolute inset-x-3 bottom-3 flex items-center justify-around rounded-2xl bg-white py-2.5 shadow-[0_-6px_20px_-12px_rgba(0,0,0,0.25)]">
-          <i className="h-2 w-2 rounded-sm bg-aakruti-teal" />
-          <i className="h-2 w-2 rounded-sm border border-aakruti-grey/50" />
-          <span className="drop grid h-9 w-9 -translate-y-1 place-items-center bg-aakruti-orange shadow-lg">
-            <i className="h-2.5 w-2.5 rounded-full border-2 border-aakruti-ink" />
-          </span>
-          <i className="h-2 w-2 rounded-full border border-aakruti-grey/50" />
-          <i className="h-2 w-2 rounded-full border border-aakruti-grey/50" />
+    <div className="relative aspect-[1024/1536] w-[330px] [--s:0.618] md:w-[440px] md:[--s:0.824]">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/gfx/hero-hand.webp"
+        alt="Pencil sketch of a hand holding a phone showing Aakruti's work"
+        className="absolute inset-0 h-full w-full select-none"
+        draggable={false}
+      />
+      <div className="absolute overflow-hidden rounded-[13px] md:rounded-[18px]" style={SCREEN}>
+        {/* the UI is laid out at 256x531 and scaled to the drawn screen */}
+        <div className="h-[531px] w-[256px] origin-top-left" style={{ transform: "scale(var(--s))" }}>
+          <PhoneScreen />
         </div>
       </div>
     </div>
+  );
+}
+
+function PhoneScreen() {
+  return (
+    <div className="relative h-full w-full overflow-hidden bg-[linear-gradient(180deg,#e9f8f8_0%,#ffffff_38%)]">
+          {/* status */}
+          <div className="flex items-center justify-between px-6 pt-4 text-[10px] font-semibold text-aakruti-ink">
+            <span>9:41</span>
+            <span className="flex gap-1">
+              <i className="h-1.5 w-3 rounded-sm bg-aakruti-ink" />
+              <i className="h-1.5 w-1.5 rounded-full bg-aakruti-ink" />
+            </span>
+          </div>
+          <div className="mt-5 flex items-center justify-between px-4">
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-white shadow">
+              <i className="block h-[2px] w-3 bg-aakruti-ink shadow-[0_4px_0_var(--ink)]" />
+            </span>
+            <span className="flex items-center gap-1.5 rounded-full bg-white py-1 pl-1 pr-2.5 text-[10px] font-semibold shadow">
+              <Drops size={6} /> Aakruti
+            </span>
+          </div>
+          <p className="mt-4 px-4 text-[19px] font-semibold leading-[1.15] text-aakruti-ink">
+            Give your idea
+            <br />a <span className="font-display font-black italic text-aakruti-orange">form.</span>
+          </p>
+  
+          <div className="mt-4 flex items-center justify-between px-4 text-[11px]">
+            <b className="text-aakruti-ink">Recent work</b>
+            <span className="text-aakruti-grey">See all ›</span>
+          </div>
+          <div className="mt-2 flex gap-2.5 pl-4">
+            {[
+              { src: "/work/p1.webp", t: "Goa Daddy", s: "Identity" },
+              { src: "/work/p10.webp", t: "Beverages", s: "Packaging" },
+            ].map((c) => (
+              <div key={c.t} className="w-[126px] shrink-0 overflow-hidden rounded-2xl bg-white shadow-md">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={c.src} alt="" className="h-[92px] w-full object-cover" />
+                <div className="px-2.5 py-2">
+                  <p className="text-[11px] font-semibold text-aakruti-ink">{c.t}</p>
+                  <p className="text-[9px] text-aakruti-grey">{c.s}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+  
+          <div className="mt-4 flex items-center justify-between px-4 text-[11px]">
+            <b className="text-aakruti-ink">Now playing</b>
+            <span className="text-aakruti-grey">Reels ›</span>
+          </div>
+          <div className="mx-4 mt-2 flex items-center gap-2.5 rounded-2xl bg-white p-2 shadow-md">
+            <video
+              src="/films/f19-p.mp4"
+              poster="/films/f19.webp"
+              muted
+              autoPlay
+              loop
+              playsInline
+              aria-hidden="true"
+              className="h-[64px] w-[40px] rounded-lg object-cover"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[11px] font-semibold text-aakruti-ink">Conquer the World</p>
+              <p className="text-[9px] text-aakruti-grey">Bagline · 9:16</p>
+            </div>
+            <span className="rounded-full bg-aakruti-teal px-2.5 py-1 text-[9px] font-semibold text-aakruti-ink">Live</span>
+          </div>
+  
+          {/* tab bar */}
+          <div className="absolute inset-x-3 bottom-3 flex items-center justify-around rounded-2xl bg-white py-2.5 shadow-[0_-6px_20px_-12px_rgba(0,0,0,0.25)]">
+            <i className="h-2 w-2 rounded-sm bg-aakruti-teal" />
+            <i className="h-2 w-2 rounded-sm border border-aakruti-grey/50" />
+            <span className="drop grid h-9 w-9 -translate-y-1 place-items-center bg-aakruti-orange shadow-lg">
+              <i className="h-2.5 w-2.5 rounded-full border-2 border-aakruti-ink" />
+            </span>
+            <i className="h-2 w-2 rounded-full border border-aakruti-grey/50" />
+            <i className="h-2 w-2 rounded-full border border-aakruti-grey/50" />
+          </div>
+        </div>
   );
 }

@@ -10,6 +10,11 @@ export default function Footer() {
 
   useSectionMotion(root, () => {
     gsap.fromTo(
+      "[data-skyline]",
+      { yPercent: 35 },
+      { yPercent: 0, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom bottom", scrub: true } },
+    );
+    gsap.fromTo(
       "[data-foot-big]",
       { xPercent: 8 },
       { xPercent: -8, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom bottom", scrub: true } },
@@ -63,10 +68,18 @@ export default function Footer() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="mt-16 overflow-hidden">
+      <div aria-hidden="true" className="relative mt-16 overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          data-skyline
+          src="/gfx/vadodara-skyline.webp"
+          alt=""
+          loading="lazy"
+          className="pointer-events-none mx-auto w-full max-w-[1400px] opacity-[0.16] invert"
+        />
         <p
           data-foot-big
-          className="whitespace-nowrap text-center font-display text-[clamp(64px,15vw,240px)] font-black italic leading-[0.85] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.18)]"
+          className="-mt-[6vw] whitespace-nowrap text-center font-display text-[clamp(64px,15vw,240px)] font-black italic leading-[0.85] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.18)]"
         >
           We build Legacies.
         </p>

@@ -9,6 +9,16 @@ export default function Process() {
   const root = useRef<HTMLElement>(null);
 
   useSectionMotion(root, ({ desktop }) => {
+    // the sketch draws itself from the scribble to the finished form
+    gsap.fromTo(
+      "[data-idea]",
+      { clipPath: "inset(0 100% 0 0)" },
+      {
+        clipPath: "inset(0 0% 0 0)",
+        ease: "none",
+        scrollTrigger: { trigger: "[data-idea]", start: "top 85%", end: "bottom 45%", scrub: true },
+      },
+    );
     gsap.fromTo(
       "[data-line]",
       { scaleY: 0 },
@@ -50,6 +60,14 @@ export default function Process() {
           <p className="mx-auto mt-5 max-w-md text-aakruti-grey">
             Here is how we&apos;ll give your idea a form, step by step.
           </p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            data-idea
+            src="/gfx/idea-to-form.webp"
+            alt="Pencil sketch of a scribbled lightbulb turning into a clean, solid shape"
+            loading="lazy"
+            className="mx-auto mt-10 w-full max-w-[760px]"
+          />
         </div>
 
         <ol data-steps className="relative mt-16 md:mt-24">

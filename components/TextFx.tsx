@@ -37,7 +37,7 @@ export default function TextFx() {
       .fromTo("[data-fx-row='0']", { xPercent: 0 }, { xPercent: -22 }, 0)
       .fromTo("[data-fx-row='1']", { xPercent: -22 }, { xPercent: 0 }, 0)
       .fromTo("[data-fx-row='2']", { xPercent: 0 }, { xPercent: -18 }, 0)
-      .fromTo("[data-fx-card]", { yPercent: 70, rotate: 8, opacity: 0 }, { yPercent: 0, rotate: -3, opacity: 1, duration: 0.45 }, 0.05)
+      .fromTo("[data-fx-card]", { yPercent: 90, rotate: 10, opacity: 0 }, { yPercent: 0, rotate: -2, opacity: 1, duration: 0.5 }, 0.05)
       .fromTo("[data-fx-caption]", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25 }, 0.45);
   });
 
@@ -81,23 +81,15 @@ export default function TextFx() {
           </h2>
         </div>
 
-        {/* film card rising through the word */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div
+        {/* clay hands shaping the drop, rising in front of the word */}
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 flex justify-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             data-fx-card
-            className="w-[min(28vw,230px)] overflow-hidden rounded-[22px] bg-white p-1.5 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.7)]"
-          >
-            <video
-              src="/films/f30-p.mp4"
-              poster="/films/f30.webp"
-              muted
-              autoPlay
-              loop
-              playsInline
-              aria-hidden="true"
-              className="aspect-[9/16] w-full rounded-[16px] object-cover"
-            />
-          </div>
+            src="/gfx/clay-hands.webp"
+            alt="Hands shaping clay into the Aakruti drop"
+            className="w-[min(46vw,360px)] -translate-y-[38%] drop-shadow-[0_40px_60px_rgba(0,0,0,0.55)]"
+          />
         </div>
       </div>
 
