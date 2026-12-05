@@ -3,10 +3,7 @@
 import { useRef } from "react";
 import { gsap, useSectionMotion } from "@/lib/gsap";
 import { company, designWork } from "@/lib/content";
-import { Arrow, Drops } from "./Brand";
-import Films from "./Films";
-import Social from "./Social";
-import Apps from "./Apps";
+import { Arrow } from "./Brand";
 
 // md+ grid spans for the 11 design pieces (3 columns): 2x2 feature, then rows of three, then a wide tile
 const bento: Record<number, string> = {
@@ -14,7 +11,8 @@ const bento: Record<number, string> = {
   7: "md:col-span-2",
 };
 
-export default function Work() {
+// /work/design/: the design pieces as an aligned bento grid
+export default function DesignGrid() {
   const root = useRef<HTMLElement>(null);
 
   useSectionMotion(root, () => {
@@ -39,43 +37,8 @@ export default function Work() {
   });
 
   return (
-    <section id="work" ref={root} className="relative bg-white">
-      <div className="mx-auto max-w-[1240px] px-5 pt-20 md:px-8 md:pt-28">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow">
-              <Drops size={8} /> Selected work
-            </p>
-            <h2 className="h-section layer-type mt-4 text-[clamp(44px,6.4vw,96px)]">
-              Work that
-              <br />
-              <span className="text-aakruti-orange">speaks</span> first.
-            </h2>
-          </div>
-          <nav aria-label="Work categories" className="flex flex-wrap gap-2 text-sm">
-            {[
-              ["Design", "#design"],
-              ["Films & motion", "#films"],
-              ["Social", "#social"],
-              ["Web & apps", "#apps"],
-            ].map(([l, h]) => (
-              <a key={h} href={h} className="rounded-full border border-aakruti-line px-4 py-2 transition-colors hover:border-aakruti-ink hover:bg-aakruti-ink hover:text-white">
-                {l}
-              </a>
-            ))}
-          </nav>
-        </div>
-
-        {/* Design */}
-        <div id="design" data-design className="scroll-mt-24 pt-16 md:pt-24">
-          <div className="mb-8 flex items-baseline justify-between gap-4">
-            <h3 className="text-2xl font-semibold text-aakruti-ink md:text-3xl">
-              Design <span className="font-light text-aakruti-grey">— identity, print, packaging</span>
-            </h3>
-            <a href={company.behance} target="_blank" rel="noopener" className="hidden items-center gap-2 text-sm font-semibold text-aakruti-teal-ink hover:underline sm:inline-flex">
-              More on Behance <Arrow />
-            </a>
-          </div>
+    <section id="design" ref={root} className="relative bg-white pb-8 pt-12 md:pt-16">
+      <div className="mx-auto max-w-[1240px] px-5 md:px-8">
           {/* Bento: rows always line up; a big feature tile and a wide tile break the rhythm on purpose */}
           <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
             {designWork.map((w, i) => (
@@ -104,12 +67,13 @@ export default function Work() {
               </li>
             ))}
           </ul>
-        </div>
+        <p className="mt-8 text-sm text-aakruti-grey">
+          More identity, print and packaging work on{" "}
+          <a href={company.behance} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-aakruti-teal-ink hover:underline">
+            Behance <Arrow className="h-3.5 w-3.5" />
+          </a>
+        </p>
       </div>
-
-      <Films />
-      <Social />
-      <Apps />
     </section>
   );
 }

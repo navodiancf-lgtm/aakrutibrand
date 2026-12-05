@@ -320,6 +320,56 @@ body {
   display: none;
 }
 
+/* Sticky sub-navigation sits under the header, and moves up when the header hides */
+.sub-nav {
+  top: 75px;
+  transition: top 0.5s var(--ease-out-expo);
+}
+html[data-header-hidden] .sub-nav {
+  top: 0;
+}
+
+/* Page change: three brand bars sweep off the screen (app/template.tsx) */
+.page-sweep {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+.page-sweep > i {
+  flex: 1;
+  transform: translateX(-101%);
+  animation: sweep 0.75s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.page-sweep > i:nth-child(1) {
+  background: var(--yellow);
+}
+.page-sweep > i:nth-child(2) {
+  background: var(--orange);
+  animation-delay: 0.06s;
+}
+.page-sweep > i:nth-child(3) {
+  background: var(--teal);
+  animation-delay: 0.12s;
+}
+@keyframes sweep {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(101%);
+  }
+}
+
+/* The section right after a page opener does not need its own big top gap */
+.page-head + section:not(#services),
+.page-head + nav + section,
+.page-head + nav + div {
+  padding-top: clamp(40px, 5vw, 72px) !important;
+}
+
 /* Film player dialog */
 dialog::backdrop {
   background: rgba(20, 20, 20, 0.85);
@@ -336,5 +386,8 @@ dialog::backdrop {
   }
   .marquee-track {
     animation: none;
+  }
+  .page-sweep {
+    display: none;
   }
 }

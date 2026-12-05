@@ -39,11 +39,11 @@ export default function Apps() {
             <p className="eyebrow">
               <Drops size={8} /> Websites, apps &amp; software
             </p>
-            <h3 className="h-section mt-4 text-[clamp(40px,5.4vw,80px)]">
+            <h2 className="h-section mt-4 text-[clamp(40px,5.4vw,80px)]">
               Built, shipped,
               <br />
               <span className="text-aakruti-orange">live.</span>
-            </h3>
+            </h2>
           </div>
           <p className="max-w-md text-aakruti-grey">
             Design that can be built. We ship real products end to end: a wedding-invite platform, Windows apps, a PDF

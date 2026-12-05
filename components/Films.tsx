@@ -77,16 +77,16 @@ export default function Films() {
   const list = films.filter((f) => filter === "all" || f.cat === filter);
 
   return (
-    <div id="films" ref={root} className="scroll-mt-24 bg-aakruti-ink py-24 text-white md:py-32 mt-24 md:mt-36">
+    <div id="films" ref={root} className="scroll-mt-24 bg-aakruti-ink py-24 text-white md:py-32">
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <div data-film-head className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
           <div>
             <p className="eyebrow !text-white/70">Films, animation &amp; motion</p>
-            <h3 className="mt-4 font-display text-[clamp(44px,6.4vw,96px)] font-black uppercase italic leading-[0.95]">
+            <h2 className="mt-4 font-display text-[clamp(44px,6.4vw,96px)] font-black uppercase italic leading-[0.95]">
               <span className="text-white">Design in</span>
               <br />
               <span className="text-aakruti-orange">motion.</span>
-            </h3>
+            </h2>
             <p className="mt-5 max-w-lg text-white/70">
               Brand ads, motion graphics, reels, corporate films and AI cinema, each shown in its real format. Hover to
               preview, tap to watch.
@@ -161,8 +161,8 @@ export default function Films() {
           <div className="flex flex-col items-center">
             <video
               key={playing.id}
-              src={`films/f${playing.id}.mp4`}
-              poster={`films/f${playing.id}.webp`}
+              src={`/films/f${playing.id}.mp4`}
+              poster={`/films/f${playing.id}.webp`}
               controls
               autoPlay
               playsInline
@@ -189,7 +189,7 @@ function FilmCard({ film, onPlay }: { film: Film; onPlay: () => void }) {
   const start = () => {
     const el = v.current;
     if (!el) return;
-    if (!el.src) el.src = `films/f${film.id}-p.mp4`;
+    if (!el.src) el.src = `/films/f${film.id}-p.mp4`;
     el.play().catch(() => {});
   };
   const stop = () => {
@@ -209,7 +209,7 @@ function FilmCard({ film, onPlay }: { film: Film; onPlay: () => void }) {
       <span className={`relative block overflow-hidden rounded-2xl bg-white/5 ${ratioClass[film.ratio]}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={`films/f${film.id}.webp`}
+          src={`/films/f${film.id}.webp`}
           alt=""
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"

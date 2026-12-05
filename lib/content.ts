@@ -20,12 +20,28 @@ export const waLink = (text: string = waGreeting) =>
   `${company.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const nav = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Process", href: "#process" },
-  { label: "Work", href: "#work" },
-  { label: "Clients", href: "#clients" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/about/" },
+  { label: "Services", href: "/services/" },
+  { label: "Work", href: "/work/" },
+  { label: "Clients", href: "/clients/" },
+  { label: "Contact", href: "/contact/" },
+];
+
+// The site reads like a book: each page is a chapter with a one-line promise (lines from CLAUDE.md)
+export type Chapter = { href: string; num: string; title: string; line: string };
+export const chapters: Chapter[] = [
+  { href: "/about/", num: "01", title: "About", line: "We give ideas a form." },
+  { href: "/services/", num: "02", title: "Services", line: "Nine crafts under one roof, and how we'll give your idea a form, step by step." },
+  { href: "/work/", num: "03", title: "Work", line: "Design, films, social and software we have shipped." },
+  { href: "/clients/", num: "04", title: "Clients", line: "40+ brands across India, the USA and Canada." },
+  { href: "/contact/", num: "05", title: "Contact", line: "Have a project in mind? Let's build legacies." },
+];
+
+export const workPages = [
+  { href: "/work/design/", label: "Design", line: "Identity, print, packaging" },
+  { href: "/work/films/", label: "Films & motion", line: "Brand ads, motion graphics, reels, AI cinema" },
+  { href: "/work/social/", label: "Social", line: "Feeds we plan, design and run" },
+  { href: "/work/apps/", label: "Web & apps", line: "Websites, apps and software, live" },
 ];
 
 export const stats = [
@@ -42,19 +58,19 @@ export const about =
 export const pillars = [
   {
     title: "Design & Identity",
-    icon: "gfx/icon-design.webp",
+    icon: "/gfx/icon-design.webp",
     text: "Logos, identity systems, print, packaging and illustration. Bold, impactful and premium.",
     color: "yellow",
   },
   {
     title: "Film & Motion",
-    icon: "gfx/icon-film.webp",
+    icon: "/gfx/icon-film.webp",
     text: "Brand ads, motion graphics, reels, corporate films, photography and AI cinema.",
     color: "orange",
   },
   {
     title: "Digital & Growth",
-    icon: "gfx/icon-digital.webp",
+    icon: "/gfx/icon-digital.webp",
     text: "Websites, apps, custom software, social media and performance marketing.",
     color: "teal",
   },
@@ -136,17 +152,17 @@ export const process = [
 ];
 
 export const designWork = [
-  { src: "work/p1.webp", title: "Logo & Stationery Design", client: "Goa Daddy" },
-  { src: "work/p2.webp", title: "Industrial Branding" },
-  { src: "work/p3.webp", title: "Creative Sports Nutrition" },
-  { src: "work/p4.webp", title: "Jewellery Branding" },
-  { src: "work/p5.webp", title: "Event Branding" },
-  { src: "work/p6.webp", title: "Slot Machine Game Design" },
-  { src: "work/p7.webp", title: "Creative Print Media" },
-  { src: "work/p8.webp", title: "Calendar Customized Design" },
-  { src: "work/p9.webp", title: "Kayak Brochure Project" },
-  { src: "work/p10.webp", title: "Beverages Packaging Design" },
-  { src: "work/p11.webp", title: "Beverages Company Brochure" },
+  { src: "/work/p1.webp", title: "Logo & Stationery Design", client: "Goa Daddy" },
+  { src: "/work/p2.webp", title: "Industrial Branding" },
+  { src: "/work/p3.webp", title: "Creative Sports Nutrition" },
+  { src: "/work/p4.webp", title: "Jewellery Branding" },
+  { src: "/work/p5.webp", title: "Event Branding" },
+  { src: "/work/p6.webp", title: "Slot Machine Game Design" },
+  { src: "/work/p7.webp", title: "Creative Print Media" },
+  { src: "/work/p8.webp", title: "Calendar Customized Design" },
+  { src: "/work/p9.webp", title: "Kayak Brochure Project" },
+  { src: "/work/p10.webp", title: "Beverages Packaging Design" },
+  { src: "/work/p11.webp", title: "Beverages Company Brochure" },
 ];
 
 export const filmBreakdown = [
@@ -215,14 +231,14 @@ export const socialClients: { name: string; handle: string; slug: string; posts:
 ];
 
 export const products: { name: string; img: string; type: string; link?: string; platforms?: string; text: string }[] = [
-  { name: "WedLink Invites", img: "apps/site-wedlink.webp", type: "Web platform", link: "wedlinkinvites.in", text: "Wedding invite websites, 13 motion themes, RSVP and an admin dashboard." },
-  { name: "QR Print", img: "apps/site-qr2.webp", type: "Windows app + server", link: "qr-print-server.vercel.app", text: "Scan a QR, send files from your phone, print in one click. UPI billing." },
-  { name: "TeamLink", img: "apps/site-teamlink.webp", type: "Desktop messenger", platforms: "Windows · macOS · Linux", text: "Serverless office chat for 30+ people with end-to-end encryption." },
-  { name: "KagazScan", img: "apps/site-scanner.webp", type: "Web app / PWA", link: "scanner-one-phi.vercel.app", text: "In-browser document scanner with ID-card mode and PDF export." },
-  { name: "Folio", img: "apps/site-folio.webp", type: "Web app / PDF editor", link: "fiolo-iota.vercel.app", text: "Edit, sign, merge, split, compress and OCR PDFs, offline." },
-  { name: "TypeRoll", img: "apps/site-typeroll.webp", type: "Web app / notes", link: "typeroll-notes.netlify.app", text: "Typewriter-style notes for your phone, with Google Docs sync." },
-  { name: "Athlento Old School", img: "apps/athlento.webp", type: "Website / web app", link: "athlentooldschool.vercel.app", text: "Calisthenics platform with 50+ routines and 30-day challenges." },
-  { name: "Pramukh Solar", img: "apps/pramukh.webp", type: "Corporate website", link: "pramukh-solar-live.vercel.app", text: "Bilingual solar site with a PM Surya Ghar subsidy estimator." },
+  { name: "WedLink Invites", img: "/apps/site-wedlink.webp", type: "Web platform", link: "wedlinkinvites.in", text: "Wedding invite websites, 13 motion themes, RSVP and an admin dashboard." },
+  { name: "QR Print", img: "/apps/site-qr2.webp", type: "Windows app + server", link: "qr-print-server.vercel.app", text: "Scan a QR, send files from your phone, print in one click. UPI billing." },
+  { name: "TeamLink", img: "/apps/site-teamlink.webp", type: "Desktop messenger", platforms: "Windows · macOS · Linux", text: "Serverless office chat for 30+ people with end-to-end encryption." },
+  { name: "KagazScan", img: "/apps/site-scanner.webp", type: "Web app / PWA", link: "scanner-one-phi.vercel.app", text: "In-browser document scanner with ID-card mode and PDF export." },
+  { name: "Folio", img: "/apps/site-folio.webp", type: "Web app / PDF editor", link: "fiolo-iota.vercel.app", text: "Edit, sign, merge, split, compress and OCR PDFs, offline." },
+  { name: "TypeRoll", img: "/apps/site-typeroll.webp", type: "Web app / notes", link: "typeroll-notes.netlify.app", text: "Typewriter-style notes for your phone, with Google Docs sync." },
+  { name: "Athlento Old School", img: "/apps/athlento.webp", type: "Website / web app", link: "athlentooldschool.vercel.app", text: "Calisthenics platform with 50+ routines and 30-day challenges." },
+  { name: "Pramukh Solar", img: "/apps/pramukh.webp", type: "Corporate website", link: "pramukh-solar-live.vercel.app", text: "Bilingual solar site with a PM Surya Ghar subsidy estimator." },
 ];
 
 export const clients = [

@@ -64,7 +64,7 @@ export default function Contact() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         data-handshake
-        src="gfx/handshake-sketch.webp"
+        src="/gfx/handshake-sketch.webp"
         alt=""
         aria-hidden="true"
         loading="lazy"

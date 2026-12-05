@@ -2,6 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Outfit, Urbanist } from "next/font/google";
 import "./globals.css";
 import { company } from "@/lib/content";
+import SmoothScroll from "@/components/SmoothScroll";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import LayerType from "@/components/LayerType";
 
 const outfit = Outfit({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-outfit", display: "swap" });
 const urbanist = Urbanist({
@@ -18,7 +23,10 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Aakruti Branding | Branding, Design, Film & Digital Studio in Vadodara",
+  title: {
+    default: "Aakruti Branding | Branding, Design, Film & Digital Studio in Vadodara",
+    template: "%s | Aakruti Branding",
+  },
   description,
   keywords: [
     "branding agency Vadodara",
@@ -90,7 +98,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        {children}
+        <SmoothScroll />
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <FloatingWhatsApp />
+        <LayerType />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { nav, waLink } from "@/lib/content";
 import { BrandMark, WhatsAppIcon } from "./Brand";
@@ -9,6 +11,20 @@ export default function Header() {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const progress = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  const here = pathname.endsWith("/") ? pathname : `${pathname}/`;
+  const isActive = (href: string) => here.startsWith(href);
+
+  // lets sticky sub-navs slide up into the header's place when it hides
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-header-hidden", hidden && !open);
+  }, [hidden, open]);
+
+  // any route change (link, back/forward) closes the menu and shows the header again
+  useEffect(() => {
+    setOpen(false);
+    setHidden(false);
+  }, [pathname]);
 
   useEffect(() => {
     let last = window.scrollY;
@@ -47,18 +63,26 @@ export default function Header() {
         }`}
       >
         <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-5 md:px-8">
-          <a href="#top" aria-label="Aakruti Branding, back to top" className="shrink-0">
+          <Link href="/" aria-label="Aakruti Branding, home" className="shrink-0">
             <BrandMark />
-          </a>
+          </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-8 text-[15px] text-aakruti-ink/80">
               {nav.map((n) => (
                 <li key={n.href}>
-                  <a href={n.href} className="group relative py-2 transition-colors hover:text-aakruti-ink">
+                  <Link
+                    href={n.href}
+                    aria-current={isActive(n.href) ? "page" : undefined}
+                    className="group relative py-2 transition-colors hover:text-aakruti-ink aria-[current=page]:font-semibold aria-[current=page]:text-aakruti-ink"
+                  >
                     {n.label}
-                    <span className="drop absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 scale-0 bg-aakruti-orange transition-transform duration-300 group-hover:scale-100" />
-                  </a>
+                    <span
+                      className={`drop absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 bg-aakruti-orange transition-transform duration-300 group-hover:scale-100 ${
+                        isActive(n.href) ? "scale-100" : "scale-0"
+                      }`}
+                    />
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -108,13 +132,15 @@ export default function Header() {
         <ul className="space-y-1">
           {nav.map((n, i) => (
             <li key={n.href} className={open ? "anim-fade-up" : ""} style={{ animationDelay: `${i * 50}ms` }}>
-              <a
+              <Link
                 href={n.href}
                 onClick={() => setOpen(false)}
-                className="h-section block border-b border-aakruti-line py-4 text-4xl"
+                aria-current={isActive(n.href) ? "page" : undefined}
+                className="h-section flex items-baseline gap-4 border-b border-aakruti-line py-4 text-4xl aria-[current=page]:!text-aakruti-ink"
               >
+                <span className="font-display text-sm not-italic text-aakruti-teal-ink">0{i + 1}</span>
                 {n.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

@@ -8,7 +8,7 @@ import { Drops } from "./Brand";
 type Post = { src: string; name: string; handle: string };
 
 const posts: Post[] = socialClients.flatMap((c) =>
-  Array.from({ length: c.posts }, (_, i) => ({ src: `social/${c.slug}-${i + 1}.webp`, name: c.name, handle: c.handle })),
+  Array.from({ length: c.posts }, (_, i) => ({ src: `/social/${c.slug}-${i + 1}.webp`, name: c.name, handle: c.handle })),
 );
 // interleave clients so neighbouring posts differ
 const byIndex = (n: number) => posts.filter((_, i) => i % 4 === n);
@@ -47,11 +47,11 @@ export default function Social() {
           <p className="eyebrow">
             <Drops size={8} /> Social media marketing
           </p>
-          <h3 className="h-section mt-4 text-[clamp(40px,5vw,72px)]">
+          <h2 className="h-section mt-4 text-[clamp(40px,5vw,72px)]">
             Feeds people
             <br />
             <span className="text-aakruti-teal-ink">stop</span> for.
-          </h3>
+          </h2>
           <p className="mt-5 max-w-md text-aakruti-grey">
             Real posts from the feeds we plan, design and run: festive campaigns, product launches and everyday content
             for brands in India, the USA and Canada.

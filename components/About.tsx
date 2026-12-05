@@ -90,7 +90,7 @@ export default function About() {
   const words = about.split(" ");
 
   return (
-    <section id="about" ref={root} className="relative overflow-hidden bg-white py-24 md:py-36">
+    <section id="about" ref={root} className="relative overflow-hidden bg-white py-20 md:py-24">
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
           <div className="relative">
@@ -115,7 +115,7 @@ export default function About() {
         </div>
 
         {/* pillars */}
-        <div data-pillars className="mt-20 grid gap-5 md:mt-28 md:grid-cols-3">
+        <div data-pillars className="mt-14 grid gap-5 md:mt-16 md:grid-cols-3">
           {pillars.map((p) => (
             <article
               key={p.title}
@@ -151,7 +151,7 @@ export default function About() {
         </p>
 
         {/* founder */}
-        <div data-founder className="mt-28 grid items-center gap-12 md:mt-40 md:grid-cols-[0.85fr_1.15fr] md:gap-20">
+        <div data-founder className="mt-20 grid items-center gap-12 md:mt-24 md:grid-cols-[0.85fr_1.15fr] md:gap-20">
           <div className="relative mx-auto w-full max-w-[420px]">
             <svg
               data-founder-ring
@@ -168,7 +168,7 @@ export default function About() {
             <div data-founder-img className="drop relative aspect-square overflow-hidden bg-aakruti-cloud">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="img/umang-patel.webp"
+                src="/img/umang-patel.webp"
                 alt="Umang Patel, Director of Aakruti Branding"
                 loading="lazy"
                 className="h-full w-full object-cover object-top"
@@ -197,7 +197,7 @@ export default function About() {
       </div>
 
       {/* values marquee, scroll-driven */}
-      <div data-values className="mt-28 overflow-hidden border-y border-aakruti-line py-6 md:mt-36">
+      <div data-values className="mt-16 overflow-hidden border-y border-aakruti-line py-6 md:mt-20">
         <div data-values-track className="flex w-max gap-10 whitespace-nowrap">
           {[...values, ...values, ...values].map((v, i) => (
             <span key={i} className="h-section flex items-center gap-10 text-[clamp(32px,4.5vw,64px)]">
@@ -209,7 +209,7 @@ export default function About() {
       </div>
 
       {/* vision & mission */}
-      <div data-vm className="mx-auto mt-24 grid max-w-[1240px] gap-12 px-5 md:mt-32 md:grid-cols-2 md:px-8">
+      <div data-vm className="mx-auto mt-16 grid max-w-[1240px] gap-12 px-5 md:mt-20 md:grid-cols-2 md:px-8">
         <div>
           <p className="eyebrow">Vision</p>
           <p className="mt-5 text-[clamp(22px,2.4vw,32px)] font-light leading-snug text-aakruti-ink">{vision}</p>

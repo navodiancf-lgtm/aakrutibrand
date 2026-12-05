@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useSectionMotion } from "@/lib/gsap";
 import { company, nav, waLink } from "@/lib/content";
@@ -11,7 +12,7 @@ export default function Footer() {
   useSectionMotion(root, () => {
     gsap.fromTo(
       "[data-skyline]",
-      { yPercent: 35 },
+      { yPercent: 12 },
       { yPercent: 0, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom bottom", scrub: true } },
     );
     gsap.fromTo(
@@ -36,11 +37,11 @@ export default function Footer() {
         <nav aria-label="Footer">
           <p className="text-xs uppercase tracking-[0.2em] text-white/50">Explore</p>
           <ul className="mt-4 grid grid-cols-2 gap-2">
-            {nav.map((n) => (
+            {[{ label: "Home", href: "/" }, ...nav].map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="text-white/80 hover:text-aakruti-yellow">
+                <Link href={n.href} className="text-white/80 hover:text-aakruti-yellow">
                   {n.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -68,18 +69,18 @@ export default function Footer() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="relative mt-16 overflow-hidden">
+      <div aria-hidden="true" className="relative mt-12 h-[clamp(170px,22vw,320px)] overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           data-skyline
-          src="gfx/vadodara-skyline.webp"
+          src="/gfx/vadodara-skyline.webp"
           alt=""
           loading="lazy"
-          className="pointer-events-none mx-auto w-full max-w-[1400px] opacity-[0.16] invert"
+          className="pointer-events-none absolute inset-x-0 top-0 mx-auto w-full max-w-[1400px] opacity-[0.16] invert"
         />
         <p
           data-foot-big
-          className="-mt-[6vw] whitespace-nowrap text-center font-display text-[clamp(64px,15vw,240px)] font-black italic leading-[0.85] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.18)]"
+          className="absolute inset-x-0 bottom-0 whitespace-nowrap text-center font-display text-[clamp(56px,12vw,200px)] font-black italic leading-[0.85] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.18)]"
         >
           We build Legacies.
         </p>
@@ -87,7 +88,7 @@ export default function Footer() {
 
       <div className="mx-auto mt-6 flex max-w-[1240px] flex-col items-center justify-between gap-3 border-t border-white/10 px-5 py-6 text-sm text-white/50 md:flex-row md:px-8">
         <p>© {new Date().getFullYear()} Aakruti Branding. Designed in Vadodara.</p>
-        <a href="#top" className="hover:text-white">
+        <a href="#main" className="hover:text-white">
           Back to top ↑
         </a>
       </div>

@@ -7,7 +7,6 @@ import { Drops, cycle, dropBg } from "./Brand";
 
 export default function Why() {
   const root = useRef<HTMLElement>(null);
-  const [open, setOpen] = useState(0);
 
   useSectionMotion(root, ({ desktop }) => {
     gsap.from("[data-why]", {
@@ -24,27 +23,14 @@ export default function Why() {
       { yPercent: 45, rotate: desktop ? 8 : 4 },
       { yPercent: -10, rotate: 0, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "top 20%", scrub: true } },
     );
-    gsap.from("[data-way]", {
-      y: 50,
-      opacity: 0,
-      stagger: 0.1,
-      duration: 1,
-      ease: "power3.out",
-      scrollTrigger: { trigger: "[data-ways]", start: "top 80%" },
-    });
-    gsap.fromTo(
-      "[data-way-stripe]",
-      { scaleX: 0 },
-      { scaleX: 1, duration: 1.1, stagger: 0.15, delay: 0.3, ease: "expo.out", scrollTrigger: { trigger: "[data-ways]", start: "top 80%" } },
-    );
   });
 
   return (
-    <section ref={root} aria-labelledby="why-title" className="relative overflow-hidden bg-aakruti-cloud py-24 md:py-36">
+    <section ref={root} aria-labelledby="why-title" className="relative overflow-hidden bg-aakruti-cloud py-20 md:py-28">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         data-why-fist
-        src="gfx/fist-sketch.webp"
+        src="/gfx/fist-sketch.webp"
         alt=""
         aria-hidden="true"
         loading="lazy"
@@ -86,8 +72,34 @@ export default function Why() {
           ))}
         </ul>
 
+      </div>
+    </section>
+  );
+}
+
+// Ways to work with us (contact page)
+export function Ways() {
+  const root = useRef<HTMLElement>(null);
+  useSectionMotion(root, () => {
+    gsap.from("[data-way]", {
+      y: 50,
+      opacity: 0,
+      stagger: 0.1,
+      duration: 1,
+      ease: "power3.out",
+      scrollTrigger: { trigger: "[data-ways]", start: "top 85%" },
+    });
+    gsap.fromTo(
+      "[data-way-stripe]",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 1.1, stagger: 0.15, delay: 0.3, ease: "expo.out", scrollTrigger: { trigger: "[data-ways]", start: "top 85%" } },
+    );
+  });
+  return (
+    <section ref={root} aria-label="Ways to work with us" className="bg-aakruti-cloud py-20 md:py-28">
+      <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         {/* ways to work */}
-        <div data-ways className="mt-24 md:mt-32">
+        <div data-ways className="">
           <h3 className="h-section text-[clamp(30px,3.4vw,48px)]">Ways to work with us</h3>
           <ol className="mt-8 grid gap-5 md:grid-cols-3">
             {waysToWork.map((w, i) => (
@@ -106,8 +118,19 @@ export default function Why() {
           <p className="mt-6 text-sm text-aakruti-grey">Pricing is shared in a written proposal, once we understand your brief.</p>
         </div>
 
+      </div>
+    </section>
+  );
+}
+
+// Questions (contact page)
+export function Faq() {
+  const [open, setOpen] = useState(0);
+  return (
+    <section aria-label="Questions" className="bg-aakruti-cloud pb-20 md:pb-28">
+      <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         {/* FAQ */}
-        <div className="mt-24 grid gap-10 md:mt-32 md:grid-cols-[0.8fr_1.2fr]">
+        <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr]">
           <div>
             <h3 className="h-section text-[clamp(30px,3.4vw,48px)]">Questions</h3>
             <p className="mt-4 max-w-sm text-aakruti-grey">Maybe your question has been answered. If not, ask us on WhatsApp.</p>

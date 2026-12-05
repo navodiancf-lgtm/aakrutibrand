@@ -1,10 +1,13 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { waLink } from "@/lib/content";
 import { WhatsAppIcon } from "./Brand";
 
 export default function FloatingWhatsApp() {
+  const pathname = usePathname();
+  const onContact = pathname.startsWith("/contact");
   const [past, setPast] = useState(false);
   const [covered, setCovered] = useState(false);
   useEffect(() => {
@@ -17,13 +20,15 @@ export default function FloatingWhatsApp() {
       entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
       setCovered(seen.size > 0);
     });
-    document.querySelectorAll("#contact, footer").forEach((el) => io.observe(el));
+    document.querySelectorAll("#contact, footer, [data-wa-zone]").forEach((el) => io.observe(el));
     return () => {
       window.removeEventListener("scroll", on);
       io.disconnect();
+      setCovered(false);
     };
-  }, []);
-  const show = past && !covered;
+  }, [pathname]);
+  // the contact page is all WhatsApp already
+  const show = past && !covered && !onContact;
   return (
     <a
       href={waLink()}
