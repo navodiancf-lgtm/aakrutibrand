@@ -8,7 +8,25 @@ Scroll-driven, motion-graphics marketing site for Aakruti Branding. Brand, conte
 npm install
 npm run dev      # http://localhost:3000
 npm run build    # static site in ./out (deploy to Vercel or Cloudflare Pages)
+npm run build:vercel   # same, with the vercel.app URL baked into OG, canonicals and sitemap
+npm run e2e            # Playwright suite against ./out
+E2E_URL=https://aakruti-branding.vercel.app/ npm run e2e   # same suite against the live site
 ```
+
+## Pages (chapters)
+
+| Route | Contents |
+|---|---|
+| `/` | Hero, numbers, Explore hub (a tile per chapter), short call to action. Kept to about 4 screens; the E2E fails above 5 |
+| `/about/` | About, founder, values, vision & mission, LEGACIES text effect, Why Aakruti |
+| `/services/` | Nine services rail, six-step process |
+| `/work/` | Hub with four doors: `/work/design/`, `/work/films/`, `/work/social/`, `/work/apps/` (shared sticky sub-nav) |
+| `/clients/` | Client marquee, industries |
+| `/contact/` | WhatsApp form, contact details, ways to work, FAQ |
+
+Every inner page opens with `PageHead` (breadcrumb, layered title, chapter dots) and ends with `NextChapter`.
+Header, footer, smooth scroll and the floating WhatsApp button live in `app/layout.tsx`; `app/template.tsx`
+plays the tri-stripe sweep on each page change. Asset paths are root-absolute (`/gfx/...`).
 
 ## Where things are
 
@@ -16,7 +34,9 @@ npm run build    # static site in ./out (deploy to Vercel or Cloudflare Pages)
 |---|---|
 | `lib/content.ts` | All copy, services, clients, films, apps (single source for text) |
 | `lib/gsap.ts` | GSAP setup + `useSectionMotion` (respects reduced motion, reverts on unmount) |
-| `components/` | One file per section: Hero, Stats, About, TextFx, Services, Process, Work (Design, Films, Social, Apps), Clients, Why, Contact, Footer |
+| `components/` | One file per section: Hero, Stats, Explore, About, TextFx, Services, Process, DesignGrid, Films, Social, Apps, Clients, Why (+ Ways, Faq), Contact, Footer |
+| `lib/seo.ts` | Per-page metadata helper and the route list (sitemap, E2E) |
+| `e2e/site.spec.ts` | End-to-end tests |
 | `public/work` | Design portfolio (WebP) |
 | `public/films` | `fNN.webp` poster · `fNN-p.mp4` 4s hover preview · `fNN.mp4` full film (854px, H.264) |
 | `public/social` | Instagram creatives per client |
@@ -37,4 +57,4 @@ npm run build    # static site in ./out (deploy to Vercel or Cloudflare Pages)
 
 - Official logo SVG → `/public/brand/aakruti-logo.svg`, then swap `BrandMark` in `components/Brand.tsx`
 - Office address & hours (footer + LocalBusiness schema), Aakruti's own social handles
-- Set `NEXT_PUBLIC_SITE_URL` once the domain is live
+- Set `NEXT_PUBLIC_SITE_URL` once the domain is live (and use it instead of `build:vercel`)
