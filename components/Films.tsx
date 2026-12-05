@@ -161,8 +161,8 @@ export default function Films() {
           <div className="flex flex-col items-center">
             <video
               key={playing.id}
-              src={`/films/f${playing.id}.mp4`}
-              poster={`/films/f${playing.id}.webp`}
+              src={`films/f${playing.id}.mp4`}
+              poster={`films/f${playing.id}.webp`}
               controls
               autoPlay
               playsInline
@@ -189,7 +189,7 @@ function FilmCard({ film, onPlay }: { film: Film; onPlay: () => void }) {
   const start = () => {
     const el = v.current;
     if (!el) return;
-    if (!el.src) el.src = `/films/f${film.id}-p.mp4`;
+    if (!el.src) el.src = `films/f${film.id}-p.mp4`;
     el.play().catch(() => {});
   };
   const stop = () => {
@@ -209,7 +209,7 @@ function FilmCard({ film, onPlay }: { film: Film; onPlay: () => void }) {
       <span className={`relative block overflow-hidden rounded-2xl bg-white/5 ${ratioClass[film.ratio]}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={`/films/f${film.id}.webp`}
+          src={`films/f${film.id}.webp`}
           alt=""
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"

@@ -7,7 +7,7 @@ import { Arrow, TriStripe, WhatsAppIcon } from "./Brand";
 
 export default function Contact() {
   const root = useRef<HTMLElement>(null);
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState<string | null>(null);
 
   useSectionMotion(root, () => {
     gsap.from("[data-cta-line] > span", {
@@ -47,8 +47,12 @@ export default function Contact() {
       d.get("service") ? `Looking for: ${d.get("service")}` : "",
       d.get("message") ? `About the project: ${d.get("message")}` : "",
     ].filter(Boolean);
-    window.open(waLink(lines.join("\n")), "_blank", "noopener");
-    setSent(true);
+    const url = waLink(lines.join("\n"));
+    // window.open can be blocked (pop-up blockers, sandboxed previews): always show a link too
+    try {
+      window.open(url, "_blank", "noopener");
+    } catch {}
+    setSent(url);
   }
 
   const field =
@@ -60,7 +64,7 @@ export default function Contact() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         data-handshake
-        src="/gfx/handshake-sketch.webp"
+        src="gfx/handshake-sketch.webp"
         alt=""
         aria-hidden="true"
         loading="lazy"
@@ -167,7 +171,15 @@ export default function Contact() {
             <WhatsAppIcon /> Send on WhatsApp <Arrow />
           </button>
           <p role="status" className="mt-3 min-h-5 text-center text-sm text-aakruti-teal">
-            {sent ? "WhatsApp opened in a new tab. Hit send there and we'll reply today." : ""}
+            {sent && (
+              <>
+                Your message is ready.{" "}
+                <a href={sent} target="_blank" rel="noopener" className="font-semibold underline underline-offset-4">
+                  Open WhatsApp
+                </a>{" "}
+                and hit send.
+              </>
+            )}
           </p>
         </form>
       </div>

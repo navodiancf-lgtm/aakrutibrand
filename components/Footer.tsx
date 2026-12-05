@@ -72,7 +72,7 @@ export default function Footer() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           data-skyline
-          src="/gfx/vadodara-skyline.webp"
+          src="gfx/vadodara-skyline.webp"
           alt=""
           loading="lazy"
           className="pointer-events-none mx-auto w-full max-w-[1400px] opacity-[0.16] invert"

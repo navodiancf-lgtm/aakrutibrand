@@ -86,7 +86,7 @@ export default function TextFx() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             data-fx-card
-            src="/gfx/clay-hands.webp"
+            src="gfx/clay-hands.webp"
             alt="Hands shaping clay into the Aakruti drop"
             className="w-[min(46vw,360px)] -translate-y-[38%] drop-shadow-[0_40px_60px_rgba(0,0,0,0.55)]"
           />

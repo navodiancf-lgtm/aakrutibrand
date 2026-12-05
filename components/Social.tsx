@@ -8,7 +8,7 @@ import { Drops } from "./Brand";
 type Post = { src: string; name: string; handle: string };
 
 const posts: Post[] = socialClients.flatMap((c) =>
-  Array.from({ length: c.posts }, (_, i) => ({ src: `/social/${c.slug}-${i + 1}.webp`, name: c.name, handle: c.handle })),
+  Array.from({ length: c.posts }, (_, i) => ({ src: `social/${c.slug}-${i + 1}.webp`, name: c.name, handle: c.handle })),
 );
 // interleave clients so neighbouring posts differ
 const byIndex = (n: number) => posts.filter((_, i) => i % 4 === n);

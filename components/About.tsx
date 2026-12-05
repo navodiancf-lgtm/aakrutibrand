@@ -168,7 +168,7 @@ export default function About() {
             <div data-founder-img className="drop relative aspect-square overflow-hidden bg-aakruti-cloud">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/img/umang-patel.webp"
+                src="img/umang-patel.webp"
                 alt="Umang Patel, Director of Aakruti Branding"
                 loading="lazy"
                 className="h-full w-full object-cover object-top"

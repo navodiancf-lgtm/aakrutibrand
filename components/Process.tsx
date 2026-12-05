@@ -63,7 +63,7 @@ export default function Process() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             data-idea
-            src="/gfx/idea-to-form.webp"
+            src="gfx/idea-to-form.webp"
             alt="Pencil sketch of a scribbled lightbulb turning into a clean, solid shape"
             loading="lazy"
             className="mx-auto mt-10 w-full max-w-[760px]"

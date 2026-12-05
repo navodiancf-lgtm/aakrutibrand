@@ -177,7 +177,7 @@ export default function Hero() {
             <div className="anim-pop" style={{ animationDelay: "1.05s" }}>
               <div className="w-[118px] rotate-[6deg] overflow-hidden rounded-2xl bg-white p-1.5 shadow-[0_24px_50px_-24px_rgba(46,46,46,0.45)] md:w-[138px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/social/canstarlightca-1.webp" alt="Holiday lighting post for Canstar Light, Canada" className="aspect-[4/5] w-full rounded-xl object-cover" />
+                <img src="social/canstarlightca-1.webp" alt="Holiday lighting post for Canstar Light, Canada" className="aspect-[4/5] w-full rounded-xl object-cover" />
                 <p className="px-1.5 py-1.5 text-[10px] font-semibold text-aakruti-ink">Social · Canada</p>
               </div>
             </div>
@@ -187,8 +187,8 @@ export default function Hero() {
             <div className="anim-pop" style={{ animationDelay: "1.2s" }}>
               <div className="w-[190px] -rotate-[4deg] overflow-hidden rounded-2xl bg-aakruti-ink p-1.5 shadow-[0_24px_50px_-20px_rgba(46,46,46,0.6)] md:w-[220px]">
                 <video
-                  src="/films/f20-p.mp4"
-                  poster="/films/f20.webp"
+                  src="films/f20-p.mp4"
+                  poster="films/f20.webp"
                   muted
                   autoPlay
                   loop
@@ -217,9 +217,9 @@ export default function Hero() {
 
           {/* floating 3D drops */}
           {/* eslint-disable @next/next/no-img-element */}
-          <img data-speed="2.2" src="/gfx/drop-yellow.webp" alt="" aria-hidden="true" className="anim-pop absolute right-[24%] top-[0%] w-12 md:w-16" style={{ animationDelay: "1.4s" }} />
-          <img data-speed="0.7" src="/gfx/drop-teal.webp" alt="" aria-hidden="true" className="anim-pop absolute left-[10%] top-[48%] w-9 md:w-11" style={{ animationDelay: "1.5s" }} />
-          <img data-speed="1.6" src="/gfx/drop-orange.webp" alt="" aria-hidden="true" className="anim-pop absolute bottom-[34%] right-[2%] w-14 md:w-20" style={{ animationDelay: "1.6s" }} />
+          <img data-speed="2.2" src="gfx/drop-yellow.webp" alt="" aria-hidden="true" className="anim-pop absolute right-[24%] top-[0%] w-12 md:w-16" style={{ animationDelay: "1.4s" }} />
+          <img data-speed="0.7" src="gfx/drop-teal.webp" alt="" aria-hidden="true" className="anim-pop absolute left-[10%] top-[48%] w-9 md:w-11" style={{ animationDelay: "1.5s" }} />
+          <img data-speed="1.6" src="gfx/drop-orange.webp" alt="" aria-hidden="true" className="anim-pop absolute bottom-[34%] right-[2%] w-14 md:w-20" style={{ animationDelay: "1.6s" }} />
           {/* eslint-enable @next/next/no-img-element */}
         </div>
       </div>
@@ -244,7 +244,7 @@ function HandPhone() {
     <div className="relative aspect-[1024/1536] w-[330px] [--s:0.618] md:w-[440px] md:[--s:0.824]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/gfx/hero-hand.webp"
+        src="gfx/hero-hand.webp"
         alt="Pencil sketch of a hand holding a phone showing Aakruti's work"
         className="absolute inset-0 h-full w-full select-none"
         draggable={false}
@@ -289,8 +289,8 @@ function PhoneScreen() {
           </div>
           <div className="mt-2 flex gap-2.5 pl-4">
             {[
-              { src: "/work/p1.webp", t: "Goa Daddy", s: "Identity" },
-              { src: "/work/p10.webp", t: "Beverages", s: "Packaging" },
+              { src: "work/p1.webp", t: "Goa Daddy", s: "Identity" },
+              { src: "work/p10.webp", t: "Beverages", s: "Packaging" },
             ].map((c) => (
               <div key={c.t} className="w-[126px] shrink-0 overflow-hidden rounded-2xl bg-white shadow-md">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -309,8 +309,8 @@ function PhoneScreen() {
           </div>
           <div className="mx-4 mt-2 flex items-center gap-2.5 rounded-2xl bg-white p-2 shadow-md">
             <video
-              src="/films/f19-p.mp4"
-              poster="/films/f19.webp"
+              src="films/f19-p.mp4"
+              poster="films/f19.webp"
               muted
               autoPlay
               loop

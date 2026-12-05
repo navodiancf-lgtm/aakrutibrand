@@ -39,7 +39,7 @@ export default function Why() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         data-why-fist
-        src="/gfx/fist-sketch.webp"
+        src="gfx/fist-sketch.webp"
         alt=""
         aria-hidden="true"
         loading="lazy"
