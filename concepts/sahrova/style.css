@@ -339,7 +339,7 @@ body {
   margin-left: auto;
 }
 .is-motion .beat .display {
-  font-size: clamp(56px, 8vw, 128px);
+  font-size: clamp(52px, 7vw, 120px);
 }
 .is-motion .beat .title {
   font-size: clamp(36px, 3.8vw, 62px);
@@ -347,10 +347,6 @@ body {
 
 /* phones and tablets in portrait: the tower fills the middle, so the lines sit low on a mist card */
 @media (max-width: 860px) {
-  .film__mist {
-    height: 52%;
-    background: linear-gradient(to top, rgba(236, 228, 216, 0.92) 20%, rgba(236, 228, 216, 0));
-  }
   .film__word {
     --word: min(8.6vw, 17vh);
     letter-spacing: 0.06em;
@@ -374,11 +370,19 @@ body {
   .is-motion .altimeter {
     display: none;
   }
+}
+/* the tower's width follows the screen height, the side columns follow its width: on anything squarer than 3:2
+   (tablets, half-screen windows) the columns would land on the tower, so the lines sit low on a mist card instead */
+@media (max-width: 860px), (max-aspect-ratio: 3/2) {
+  .film__mist {
+    height: 52%;
+    background: linear-gradient(to top, rgba(236, 228, 216, 0.92) 20%, rgba(236, 228, 216, 0));
+  }
   .is-motion .beat,
   .is-motion .beat--r {
-    inset: auto var(--pad) calc(92px + env(safe-area-inset-bottom));
+    inset: auto auto calc(92px + env(safe-area-inset-bottom)) var(--pad);
     translate: none;
-    width: auto;
+    width: min(560px, calc(100% - 2 * var(--pad)));
     padding: 18px 20px 20px;
     border-radius: 22px;
     text-align: left;
@@ -393,11 +397,11 @@ body {
     margin-left: 0;
   }
   .is-motion .beat .display {
-    font-size: clamp(44px, 12.6vw, 80px);
+    font-size: clamp(44px, 9vw, 80px);
     margin-top: 10px;
   }
   .is-motion .beat .title {
-    font-size: clamp(28px, 7.4vw, 42px);
+    font-size: clamp(28px, 5.4vw, 42px);
     margin-top: 10px;
   }
   .is-motion .beat .lede {
