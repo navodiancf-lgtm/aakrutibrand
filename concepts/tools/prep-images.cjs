@@ -28,6 +28,10 @@ const find = (base) => {
 };
 
 (async () => {
+  // files whose names are not in MAP are listed, so they can be matched by eye and added
+  const known = new Set(Object.values(MAP).flatMap((m) => Object.keys(m)));
+  const extra = fs.readdirSync(src).filter((f) => /\.(webp|png|jpe?g)$/i.test(f) && !known.has(path.parse(f).name));
+  if (extra.length) console.log(`not in MAP (add them to MAP to use them):\n  ${extra.join("\n  ")}`);
   for (const [site, files] of Object.entries(MAP)) {
     const out = path.join(__dirname, "..", site, "public", "img");
     for (const [base, name] of Object.entries(files)) {
