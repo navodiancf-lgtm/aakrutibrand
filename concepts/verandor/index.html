@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Verandor, a desert villa in Dubai · Concept by Aakruti Branding</title>
+    <meta
+      name="description"
+      content="Verandor is a concept website for a fictional desert villa in Dubai, designed by Aakruti Branding to show a cinematic scroll-to-explore experience. Not a real project."
+    />
+    <meta name="theme-color" content="#0c0b0a" />
+    <link rel="preload" as="image" href="./img/hero.webp" media="(min-width: 700px)" />
+    <link rel="preload" as="image" href="./img/hero-sm.webp" media="(max-width: 699px)" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0b0a'/%3E%3Cpath d='M8 9l8 15 8-15' stroke='%23c9a46a' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="curtain" aria-hidden="true"><span>Verandor</span></div>
+
+    <header class="nav">
+      <a class="nav__logo" href="#top" aria-label="Verandor, back to top">Verandor</a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#house">The house</a>
+        <a href="#materials">Materials</a>
+        <a href="#terrace">Terrace</a>
+      </nav>
+      <a class="nav__cta" href="#enquire">Private viewing</a>
+    </header>
+
+    <div class="progress" aria-hidden="true"><i data-progress></i></div>
+
+    <main id="main">
+      <!-- HERO: scroll walks through the glass doors into the living room -->
+      <section id="top" class="hero" aria-labelledby="hero-title">
+        <div class="hero__stage" data-hero>
+          <div class="shot shot--out" data-out>
+            <img
+              src="./img/hero.webp"
+              srcset="./img/hero-sm.webp 900w, ./img/hero.webp 1672w"
+              sizes="100vw"
+              alt="A low desert villa at blue hour, its glass walls glowing warm above a still reflecting pool, dunes behind"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="shot shot--in" data-in>
+            <img
+              src="./img/interior.webp"
+              srcset="./img/interior-sm.webp 900w, ./img/interior.webp 1672w"
+              sizes="100vw"
+              alt="The living room at night: stone walls, an oak floor, brass pendants, a long fireplace and the desert through the glass"
+            />
+          </div>
+          <div class="vignette" aria-hidden="true"></div>
+
+          <div class="hero__title" data-title>
+            <p class="eyebrow" data-intro>A private villa · Dubai desert</p>
+            <h1 id="hero-title">
+              <span class="hero__big" data-intro>Welcome</span>
+              <span class="hero__script" data-intro>to home</span>
+            </h1>
+          </div>
+          <a class="explore" href="#house" data-explore><span data-intro>Scroll to explore</span><i aria-hidden="true"></i></a>
+
+          <div class="hero__inside" data-inside-copy>
+            <p class="eyebrow">You're in</p>
+            <p class="hero__inline">The fire is lit. <em>The desert waits outside.</em></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOUSE: what it is, in one breath -->
+      <section id="house" class="house" aria-labelledby="house-title">
+        <p class="eyebrow">01 · The house</p>
+        <h2 id="house-title" class="statement" data-lines>
+          One house at the edge of the dunes. Stone that holds the day's warmth, glass that lets the evening in, and rooms that
+          glow long after the sun goes down.
+        </h2>
+        <dl class="specs">
+          <div data-spec><dt>Setting</dt><dd>The desert edge</dd></div>
+          <div data-spec><dt>Living</dt><dd>Six suites</dd></div>
+          <div data-spec><dt>Water</dt><dd>Reflecting pool</dd></div>
+          <div data-spec><dt>Evenings</dt><dd>Fire terrace</dd></div>
+        </dl>
+      </section>
+
+      <!-- MATERIALS -->
+      <section id="materials" class="materials" aria-labelledby="mat-title">
+        <div class="materials__head">
+          <p class="eyebrow">02 · Materials</p>
+          <h2 id="mat-title" class="title">Chosen to be <em>touched.</em></h2>
+          <p class="lede">Three materials, used honestly and lit low. Nothing shiny for the sake of it.</p>
+        </div>
+        <ul class="mats">
+          <li class="mat" data-mat="0">
+            <div class="mat__img"><img src="./img/stone.webp" srcset="./img/stone-sm.webp 900w, ./img/stone.webp 1254w" sizes="(max-width: 767px) 88vw, 30vw" alt="Close-up of book-matched travertine with warm light grazing its surface" loading="lazy" /></div>
+            <h3>Travertine</h3>
+            <p>Book-matched walls that hold the warmth of the day.</p>
+          </li>
+          <li class="mat" data-mat="1">
+            <div class="mat__img"><img src="./img/oak.webp" srcset="./img/oak-sm.webp 900w, ./img/oak.webp 1254w" sizes="(max-width: 767px) 88vw, 30vw" alt="Close-up of a warm oak floor with soft window light across the grain" loading="lazy" /></div>
+            <h3>Oak</h3>
+            <p>Wide planks, oiled not lacquered, soft underfoot.</p>
+          </li>
+          <li class="mat" data-mat="2">
+            <div class="mat__img"><img src="./img/brass.webp" srcset="./img/brass-sm.webp 900w, ./img/brass.webp 1254w" sizes="(max-width: 767px) 88vw, 30vw" alt="Close-up of a brushed brass edge glowing beside a candle" loading="lazy" /></div>
+            <h3>Brass</h3>
+            <p>Brushed by hand, left to age into a quiet gold.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- TERRACE -->
+      <section id="terrace" class="terrace" aria-labelledby="terrace-title">
+        <div class="terrace__frame" data-terrace>
+          <img src="./img/terrace.webp" srcset="./img/terrace-sm.webp 900w, ./img/terrace.webp 1672w" sizes="100vw" alt="A roof terrace at night with a round fire pit, low sofas and lanterns, the desert and distant city lights beyond" loading="lazy" />
+          <div class="terrace__copy">
+            <p class="eyebrow">03 · The terrace</p>
+            <h2 id="terrace-title" class="title" data-chars>Evenings, outdoors.</h2>
+            <p class="lede">A fire for cooler nights, loungers for the stars, and the city lights a long way off.</p>
+          </div>
+        </div>
+        <ul class="rooms" aria-label="Also in the house">
+          <li>Stone hammam</li>
+          <li>Wine room</li>
+          <li>Private cinema</li>
+          <li>Desert garden</li>
+          <li>Courtyard pool</li>
+          <li>Guest pavilion</li>
+        </ul>
+      </section>
+
+      <!-- ENQUIRE -->
+      <section id="enquire" class="enquire" aria-labelledby="enquire-title">
+        <p class="enquire__script" aria-hidden="true">Verandor</p>
+        <p class="eyebrow">Private viewing</p>
+        <h2 id="enquire-title" class="title">This could be <em>your</em> launch.</h2>
+        <p class="lede">
+          Verandor is a concept by Aakruti Branding: a fictional villa, built to show how a cinematic website can let buyers walk
+          through a home before it is built. Prices and availability are shared on request in real projects.
+        </p>
+        <a class="btn" data-wa href="#">Talk to Aakruti on WhatsApp</a>
+        <p class="small">Aakruti Branding · Vadodara, India · Branding and marketing for real estate developers in India and Dubai · © <span data-year></span></p>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

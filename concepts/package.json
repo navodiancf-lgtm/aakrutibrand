@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "node build.mjs",
-    "preview": "vite preview --outDir dist"
+    "preview": "vite preview --outDir dist",
+    "smoke": "node smoke.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",

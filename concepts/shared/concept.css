@@ -42,11 +42,15 @@ a {
   white-space: nowrap;
 }
 .ch,
-.w {
+.w,
+.wd {
   display: inline-block;
 }
+.wd {
+  white-space: nowrap;
+}
 .sp {
-  white-space: pre;
+  white-space: normal;
 }
 
 /* image slot: drawing underneath, generated image on top when it exists */

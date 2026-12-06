@@ -61,15 +61,29 @@ export function imageSlots(root = document) {
 
 /** Split text into spans for letter/word animations; keeps the original text for screen readers. */
 export function split(el, by = "chars") {
-  const text = el.textContent;
+  const text = el.textContent.replace(/\s+/g, " ").trim();
   el.setAttribute("aria-label", text);
   el.textContent = "";
-  const parts = by === "words" ? text.split(/(\s+)/) : [...text];
-  for (const p of parts) {
+  for (const p of text.split(/(\s+)/)) {
+    if (!p) continue;
     const s = document.createElement("span");
     s.setAttribute("aria-hidden", "true");
-    s.className = /^\s+$/.test(p) ? "sp" : by === "words" ? "w" : "ch";
-    s.textContent = p;
+    if (/^\s+$/.test(p)) {
+      s.className = "sp";
+      s.textContent = " ";
+    } else if (by === "words") {
+      s.className = "w";
+      s.textContent = p;
+    } else {
+      // letters stay grouped by word, so a line never breaks inside a word
+      s.className = "wd";
+      for (const c of p) {
+        const ch = document.createElement("span");
+        ch.className = "ch";
+        ch.textContent = c;
+        s.appendChild(ch);
+      }
+    }
     el.appendChild(s);
   }
   return [...el.querySelectorAll(by === "words" ? ".w" : ".ch")];

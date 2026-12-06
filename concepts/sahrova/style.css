@@ -355,3 +355,19 @@ main {
   font-size: 12px;
   color: rgba(244, 239, 230, 0.6);
 }
+
+/* phones and tablets: the tower passes behind the text, so text blocks get a soft paper backing */
+@media (max-width: 860px) {
+  .panel .title,
+  .panel .lede,
+  .list {
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: rgba(236, 232, 225, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .panel .title {
+    display: inline-block;
+  }
+}
