@@ -52,6 +52,7 @@
             />
           </div>
           <div class="vignette" aria-hidden="true"></div>
+          <div class="bars" aria-hidden="true"><i></i><i></i></div>
 
           <div class="hero__title" data-title>
             <p class="eyebrow" data-intro>A private villa · Dubai desert</p>
@@ -91,23 +92,32 @@
           <h2 id="mat-title" class="title">Chosen to be <em>touched.</em></h2>
           <p class="lede">Three materials, used honestly and lit low. Nothing shiny for the sake of it.</p>
         </div>
-        <ul class="mats">
-          <li class="mat" data-mat="0">
-            <div class="mat__img"><img src="./img/stone.webp" srcset="./img/stone-sm.webp 900w, ./img/stone.webp 1254w" sizes="(max-width: 767px) 88vw, 30vw" alt="Close-up of book-matched travertine with warm light grazing its surface" loading="lazy" /></div>
-            <h3>Travertine</h3>
-            <p>Book-matched walls that hold the warmth of the day.</p>
-          </li>
-          <li class="mat" data-mat="1">
-            <div class="mat__img"><img src="./img/oak.webp" srcset="./img/oak-sm.webp 900w, ./img/oak.webp 1254w" sizes="(max-width: 767px) 88vw, 30vw" alt="Close-up of a warm oak floor with soft window light across the grain" loading="lazy" /></div>
-            <h3>Oak</h3>
-            <p>Wide planks, oiled not lacquered, soft underfoot.</p>
-          </li>
-          <li class="mat" data-mat="2">
-            <div class="mat__img"><img src="./img/brass.webp" srcset="./img/brass-sm.webp 900w, ./img/brass.webp 1254w" sizes="(max-width: 767px) 88vw, 30vw" alt="Close-up of a brushed brass edge glowing beside a candle" loading="lazy" /></div>
-            <h3>Brass</h3>
-            <p>Brushed by hand, left to age into a quiet gold.</p>
-          </li>
-        </ul>
+        <div class="matstage" data-matstage>
+          <article class="matp" data-matp>
+            <img class="matp__bg" src="./img/stone.webp" srcset="./img/stone-sm.webp 900w, ./img/stone.webp 1254w" sizes="100vw" alt="Close-up of book-matched travertine with warm light grazing its surface" loading="lazy" />
+            <div class="matp__copy">
+              <span class="matp__n">01 / 03</span>
+              <h3 class="matp__word" style="background-image: url(./img/stone-sm.webp)">Travertine</h3>
+              <p>Book-matched walls that hold the warmth of the day.</p>
+            </div>
+          </article>
+          <article class="matp" data-matp>
+            <img class="matp__bg" src="./img/oak.webp" srcset="./img/oak-sm.webp 900w, ./img/oak.webp 1254w" sizes="100vw" alt="Close-up of a warm oak floor with soft window light across the grain" loading="lazy" />
+            <div class="matp__copy">
+              <span class="matp__n">02 / 03</span>
+              <h3 class="matp__word" style="background-image: url(./img/oak-sm.webp)">Oak</h3>
+              <p>Wide planks, oiled not lacquered, soft underfoot.</p>
+            </div>
+          </article>
+          <article class="matp" data-matp>
+            <img class="matp__bg" src="./img/brass.webp" srcset="./img/brass-sm.webp 900w, ./img/brass.webp 1254w" sizes="100vw" alt="Close-up of a brushed brass edge glowing beside a candle" loading="lazy" />
+            <div class="matp__copy">
+              <span class="matp__n">03 / 03</span>
+              <h3 class="matp__word" style="background-image: url(./img/brass-sm.webp)">Brass</h3>
+              <p>Brushed by hand, left to age into a quiet gold.</p>
+            </div>
+          </article>
+        </div>
       </section>
 
       <!-- TERRACE -->
@@ -120,14 +130,17 @@
             <p class="lede">A fire for cooler nights, loungers for the stars, and the city lights a long way off.</p>
           </div>
         </div>
-        <ul class="rooms" aria-label="Also in the house">
-          <li>Stone hammam</li>
-          <li>Wine room</li>
-          <li>Private cinema</li>
-          <li>Desert garden</li>
-          <li>Courtyard pool</li>
-          <li>Guest pavilion</li>
-        </ul>
+        <div class="rooms">
+          <p class="eyebrow">Also in the house</p>
+          <ul class="rooms__list">
+            <li data-room>Stone hammam</li>
+            <li data-room>Wine room</li>
+            <li data-room>Private cinema</li>
+            <li data-room>Desert garden</li>
+            <li data-room>Courtyard pool</li>
+            <li data-room>Guest pavilion</li>
+          </ul>
+        </div>
       </section>
 
       <!-- ENQUIRE -->

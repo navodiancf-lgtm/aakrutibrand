@@ -187,6 +187,23 @@ em {
     linear-gradient(to top, rgba(6, 6, 8, 0.7), transparent 45%);
   pointer-events: none;
 }
+.bars i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 12vh;
+  background: #000;
+  transform: scaleY(0);
+}
+.bars i:first-child {
+  top: 0;
+  transform-origin: 50% 0;
+}
+.bars i:last-child {
+  bottom: 0;
+  transform-origin: 50% 100%;
+}
 .hero__title {
   position: absolute;
   left: var(--pad);
@@ -364,60 +381,78 @@ em {
   }
 }
 
-/* ---------- materials ---------- */
+/* ---------- materials: one texture at a time, its name cut out of the texture itself ---------- */
 .materials {
-  padding: clamp(60px, 10vh, 120px) var(--pad) clamp(100px, 16vh, 180px);
+  padding-top: clamp(60px, 10vh, 120px);
   background: var(--coal);
 }
 .materials__head {
   max-width: 1320px;
-  margin: 0 auto clamp(40px, 8vh, 90px);
+  margin: 0 auto clamp(40px, 8vh, 80px);
+  padding: 0 var(--pad);
 }
-.mats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(16px, 2.6vw, 40px);
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-}
-.mat:nth-child(2) {
-  margin-top: clamp(40px, 10vh, 120px);
-}
-.mat:nth-child(3) {
-  margin-top: clamp(80px, 20vh, 240px);
-}
-.mat__img {
-  aspect-ratio: 4 / 5;
+.matstage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
   overflow: hidden;
-  border-radius: 4px;
+  background: #000;
 }
-.mat__img img {
+.matp {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.matp__bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 120%;
+  height: 100%;
   object-fit: cover;
-  transition: scale 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  filter: brightness(0.24) saturate(0.85);
 }
-.mat:hover .mat__img img {
-  scale: 1.06;
+.matp__copy {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 0 var(--pad);
+  text-align: center;
 }
-.mat h3 {
-  margin: 22px 0 6px;
-  font: italic 400 clamp(30px, 2.8vw, 44px) / 1 var(--serif);
+.matp__n {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.3em;
 }
-.mat p {
+.matp__word {
+  margin: 0.06em 0 0.1em;
+  background-size: cover;
+  background-position: 50% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font: 800 min(15vw, 26vh) / 0.9 var(--sans);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 1px rgba(239, 231, 218, 0.3);
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5)) brightness(1.45) contrast(1.05);
+}
+.matp__copy p {
+  max-width: 24em;
   margin: 0;
-  color: var(--muted);
+  color: var(--cream);
+  font: italic 400 clamp(20px, 2vw, 28px) / 1.3 var(--serif);
 }
-@media (max-width: 767px) {
-  .mats {
-    grid-template-columns: 1fr;
-    gap: 56px;
-  }
-  .mat:nth-child(n) {
-    margin-top: 0;
-  }
+/* reduced motion: the three panels simply follow each other */
+.no-motion .matstage {
+  height: auto;
+}
+.no-motion .matp {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
 }
 
 /* ---------- terrace ---------- */
@@ -454,20 +489,32 @@ em {
   padding-bottom: 0.08em;
 }
 .rooms {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  max-width: 1000px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: clamp(50px, 10vh, 100px) var(--pad);
+  padding: clamp(80px, 14vh, 160px) var(--pad);
+  text-align: center;
+}
+.rooms__list {
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
-.rooms li {
-  padding: 12px 22px;
-  border: 1px solid rgba(239, 231, 218, 0.22);
-  border-radius: 999px;
-  font: italic 400 clamp(20px, 1.8vw, 26px) / 1.2 var(--serif);
+.rooms__list li {
+  font: italic 400 clamp(40px, 7.4vw, 118px) / 1.12 var(--serif);
+  color: var(--cream);
+  opacity: 0.2;
+  transition:
+    opacity 0.5s,
+    color 0.5s,
+    letter-spacing 0.7s;
+}
+.rooms__list li.is-lit {
+  color: var(--gold);
+  opacity: 1;
+  letter-spacing: 0.01em;
+}
+.no-motion .rooms__list li {
+  opacity: 1;
 }
 
 /* ---------- enquire ---------- */

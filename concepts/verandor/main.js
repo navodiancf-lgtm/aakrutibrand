@@ -43,6 +43,8 @@ if (!still) {
     .to("[data-explore]", { opacity: 0, duration: 0.08 }, 0)
     .to("[data-out] img", { scale: 2.5, ease: "power2.in", duration: 0.6 }, 0)
     .to(".vignette", { opacity: 0.35, duration: 0.5 }, 0.1)
+    .to(".bars i", { scaleY: 1, ease: "power2.out", duration: 0.24 }, 0.04)
+    .to(".bars i", { scaleY: 0, ease: "power2.inOut", duration: 0.18 }, 0.6)
     .fromTo("[data-in]", { "--r": "-14vmax" }, { "--r": "130vmax", ease: "power2.in", duration: 0.42 }, 0.3)
     .from("[data-in] img", { scale: 1.45, ease: "power2.out", duration: 0.5 }, 0.3)
     .to(".vignette", { opacity: 1, duration: 0.2 }, 0.62)
@@ -60,19 +62,41 @@ if (!still) {
   });
   gsap.from("[data-spec]", { y: 40, opacity: 0, stagger: 0.1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".specs", start: "top 88%" } });
 
-  /* ---------- materials: each tile rises at its own pace, the texture drifts inside ---------- */
+  /* ---------- materials: pinned; each texture wipes up over the last, its name cut out of the texture ---------- */
   gsap.from(".materials__head > *", { y: 40, opacity: 0, stagger: 0.1, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: ".materials", start: "top 75%" } });
-  $$(".mat").forEach((m, i) => {
-    gsap.from(m, { y: 120 + i * 40, opacity: 0, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".mats", start: "top 85%" }, delay: i * 0.12 });
-    gsap.fromTo($("img", m), { yPercent: -14 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: m, start: "top bottom", end: "bottom top", scrub: true } });
+  const panels = $$("[data-matp]");
+  const mt = gsap.timeline({
+    defaults: { ease: "none" },
+    scrollTrigger: { trigger: "[data-matstage]", start: "top top", end: () => "+=" + panels.length * 85 + "%", scrub: 0.7, pin: true, anticipatePin: 1 },
   });
+  panels.forEach((p, i) => {
+    const word = $(".matp__word", p);
+    const bits = $$(".matp__n, .matp__copy p", p);
+    if (i > 0) {
+      const prev = panels[i - 1];
+      mt.fromTo(p, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", duration: 0.8 }, i)
+        .to($(".matp__copy", prev), { yPercent: -60, opacity: 0, ease: "power2.in", duration: 0.6 }, i)
+        .fromTo(word, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, ease: "power3.out", duration: 0.7 }, i + 0.25)
+        .fromTo(bits, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, i + 0.45);
+    }
+    // the texture slowly drifts inside the letters and behind them
+    mt.fromTo(word, { backgroundPosition: "50% 0%" }, { backgroundPosition: "50% 100%", duration: 1.4 }, Math.max(0, i - 0.2))
+      .fromTo($(".matp__bg", p), { scale: 1.25 }, { scale: 1, duration: 1.4 }, Math.max(0, i - 0.2));
+  });
+  mt.to({}, { duration: 0.3 });
 
   /* ---------- terrace: the night settles as you arrive ---------- */
   gsap.fromTo("[data-terrace] img", { scale: 1.3 }, { scale: 1, ease: "none", scrollTrigger: { trigger: "[data-terrace]", start: "top bottom", end: "bottom bottom", scrub: true } });
   const tchars = split($("[data-chars]"), "chars");
   gsap.from(tchars, { yPercent: 110, opacity: 0, stagger: 0.03, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: "[data-terrace]", start: "top 25%" } });
   gsap.from(".terrace__copy .eyebrow, .terrace__copy .lede", { y: 30, opacity: 0, stagger: 0.15, duration: 1, ease: "power3.out", scrollTrigger: { trigger: "[data-terrace]", start: "top 25%" } });
-  gsap.from(".rooms li", { y: 30, opacity: 0, scale: 0.9, stagger: 0.06, duration: 0.9, ease: "back.out(1.6)", scrollTrigger: { trigger: ".rooms", start: "top 88%" } });
+  // portrait screens see only a slice of the wide terrace photo, so pan across it while scrolling
+  gsap.matchMedia().add("(max-aspect-ratio: 1/1)", () => {
+    gsap.fromTo("[data-terrace] img", { objectPosition: "8% 50%" }, { objectPosition: "82% 50%", ease: "none", scrollTrigger: { trigger: "[data-terrace]", start: "top bottom", end: "bottom top", scrub: true } });
+  });
+
+  /* ---------- rooms: each line lights up as it crosses the middle of the screen ---------- */
+  $$("[data-room]").forEach((li) => ScrollTrigger.create({ trigger: li, start: "center 56%", end: "center 44%", toggleClass: "is-lit" }));
 
   /* ---------- enquire ---------- */
   gsap.fromTo(".enquire__script", { xPercent: 12 }, { xPercent: -8, ease: "none", scrollTrigger: { trigger: ".enquire", start: "top bottom", end: "bottom top", scrub: true } });
