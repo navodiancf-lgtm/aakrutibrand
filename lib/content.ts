@@ -5,6 +5,14 @@ export const company = {
   name: "Aakruti Branding",
   tagline: "We don't create Brands, We build Legacies",
   location: "Vadodara, Gujarat, India",
+  address: ["Parivar Cross Road, Waghodia Road", "Vadodara 390025, Gujarat, India"],
+  street: "Parivar Cross Road, Waghodia Road",
+  postalCode: "390025",
+  hours: "Mon to Fri, 9am to 6pm",
+  maps: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Parivar Cross Road, Waghodia Road, Vadodara 390025"),
+  instagram: "https://www.instagram.com/aakruti_branding/",
+  instagramHandle: "@aakruti_branding",
+  facebook: "https://www.facebook.com/p/Aakruti-Branding-61571641832163/",
   phoneDisplay: "+91 97148 46982",
   phoneHref: "tel:+919714846982",
   whatsapp: "https://wa.me/919714846982",
@@ -45,7 +53,7 @@ export const workPages = [
 ];
 
 export const stats = [
-  { value: 8, suffix: "+", label: "Years of design", sub: "experience" },
+  { value: 10, suffix: "+", label: "Years of design", sub: "experience" },
   { value: 40, suffix: "+", label: "Brands", sub: "built and grown" },
   { value: 51, suffix: "", label: "Films & motion", sub: "pieces delivered" },
   { value: 3, suffix: "", label: "Countries", sub: "India · USA · Canada" },
@@ -81,7 +89,7 @@ export const founder = {
   role: "Director",
   quote:
     "We don't just design, we build legacies. Every brand that walks into Aakruti deserves to walk out looking bigger, clearer and more confident than when it came in.",
-  bio: "Eight years in graphic design, the last two building Aakruti into a studio where design, film, marketing and technology sit at the same table.",
+  bio: "More than ten years in graphic design, the last two building Aakruti into a studio where design, film, marketing and technology sit at the same table.",
 };
 
 export const vision =
@@ -268,7 +276,7 @@ export const industries = [
 
 export const whyUs = [
   { title: "Everything under one roof", text: "Identity, print, packaging, films, social, websites and software. One partner, one creative direction." },
-  { title: "Founder-led creative direction", text: "Eight years of design experience on every single project." },
+  { title: "Founder-led creative direction", text: "10+ years of design experience on every single project." },
   { title: "Bold, premium output", text: "Work that makes your business look like a much bigger company." },
   { title: "Design that can be built", text: "We ship real software, so our designs are practical, not just pretty." },
   { title: "Proven across sectors and borders", text: "40+ brands across India, the USA and Canada." },

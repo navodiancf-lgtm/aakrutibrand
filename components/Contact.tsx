@@ -129,7 +129,31 @@ export default function Contact() {
             </div>
             <div>
               <dt className="text-xs uppercase tracking-[0.2em] text-white/50">Studio</dt>
-              <dd className="mt-2 text-lg">{company.location}</dd>
+              <dd className="mt-2 text-lg">
+                <address className="not-italic">
+                  {company.address[0]}
+                  <br />
+                  {company.address[1]}
+                </address>
+                <a href={company.maps} target="_blank" rel="noopener" className="mt-1 inline-block text-sm text-aakruti-teal hover:underline">
+                  Get directions
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-[0.2em] text-white/50">Studio hours</dt>
+              <dd className="mt-2 text-lg">{company.hours}</dd>
+            </div>
+            <div className="sm:col-span-2">
+              <dt className="text-xs uppercase tracking-[0.2em] text-white/50">Follow</dt>
+              <dd className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-lg">
+                <a href={company.instagram} target="_blank" rel="noopener" className="hover:text-aakruti-yellow">
+                  Instagram {company.instagramHandle}
+                </a>
+                <a href={company.facebook} target="_blank" rel="noopener" className="hover:text-aakruti-yellow">
+                  Facebook
+                </a>
+              </dd>
             </div>
           </dl>
         </div>

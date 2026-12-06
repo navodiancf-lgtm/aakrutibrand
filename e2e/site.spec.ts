@@ -340,7 +340,7 @@ test("contact form blocks an empty name and builds the WhatsApp message", async 
   await expect(form.getByRole("link", { name: "Open WhatsApp" })).toHaveAttribute("href", opened[0]);
 });
 
-test("contact page: WhatsApp, call, email and Behance; FAQ toggles", async ({ page }) => {
+test("contact page: WhatsApp, call, email, address, hours and socials; FAQ toggles", async ({ page }) => {
   await page.goto("./contact/", { waitUntil: "networkidle" });
   const hrefs = await page.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href")!));
   expect(hrefs.some((h) => h.startsWith("https://wa.me/919714846982"))).toBe(true);
@@ -348,6 +348,19 @@ test("contact page: WhatsApp, call, email and Behance; FAQ toggles", async ({ pa
   expect(hrefs).toContain(company.phoneHref);
   expect(hrefs).toContain(`mailto:${company.email}`);
   expect(hrefs).toContain(company.behance);
+  expect(hrefs).toContain(company.instagram);
+  expect(hrefs).toContain(company.facebook);
+  expect(hrefs).toContain(company.maps);
+  await expect(page.locator("#contact address")).toContainText("Waghodia Road");
+  await expect(page.locator("#contact")).toContainText(company.hours);
+  const footer = page.locator("footer");
+  await expect(footer.locator("address")).toContainText("390025");
+  await expect(footer).toContainText(company.hours);
+  for (const name of ["Instagram", "Facebook", "Behance"]) await expect(footer.getByRole("link", { name, exact: true })).toHaveCount(1);
+  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
+  expect(ld.address.postalCode).toBe("390025");
+  expect(ld.sameAs).toEqual(expect.arrayContaining([company.instagram, company.facebook]));
+  expect(ld.openingHoursSpecification[0]).toMatchObject({ opens: "09:00", closes: "18:00" });
   const q = page.getByRole("button", { name: /Do you only work with businesses in Vadodara/ });
   await q.scrollIntoViewIfNeeded();
   await q.click();

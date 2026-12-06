@@ -69,13 +69,24 @@ const jsonLd = {
   image: `${siteUrl}/og.png`,
   address: {
     "@type": "PostalAddress",
+    streetAddress: company.street,
+    postalCode: company.postalCode,
     addressLocality: "Vadodara",
     addressRegion: "Gujarat",
     addressCountry: "IN",
   },
   areaServed: ["IN", "US", "CA"],
   founder: { "@type": "Person", name: "Umang Patel", jobTitle: "Director" },
-  sameAs: [company.behance],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
+  ],
+  hasMap: company.maps,
+  sameAs: [company.instagram, company.facebook, company.behance],
   knowsAbout: [
     "Brand identity",
     "Graphic design",

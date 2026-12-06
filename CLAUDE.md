@@ -21,15 +21,19 @@ Read it fully before writing code or copy. Everything here is the single source 
 | Tagline | We don't create Brands, We build Legacies |
 | What it is | Full-service branding, design, film and digital studio |
 | Location | Vadodara, Gujarat, India |
-| Director | Umang Patel: 8 years in graphic design, 2 years running the agency |
+| Studio address | Parivar Cross Road, Waghodia Road, Vadodara 390025, Gujarat, India |
+| Studio hours | Mon to Fri, 9am to 6pm |
+| Director | Umang Patel: 10+ years in graphic design, 2 years running the agency |
 | Design since | 2018 |
 | Phone / WhatsApp | +91 97148 46982 |
 | WhatsApp link | https://wa.me/919714846982 |
 | Studio email | info@aakrutibranding.com |
 | Portfolio | https://www.behance.net/umangpatel999 |
+| Instagram | https://www.instagram.com/aakruti_branding/ (@aakruti_branding) |
+| Facebook | https://www.facebook.com/p/Aakruti-Branding-61571641832163/ |
 | Director's portfolio site | https://umang-portfolio-woad.vercel.app |
 
-**Numbers allowed on the site:** 8+ years design experience · 40+ brands · 50+ (51) films & motion pieces · 3 countries (India, USA, Canada) · 8 sites/apps live.
+**Numbers allowed on the site:** 10+ years design experience · 40+ brands · 50+ (51) films & motion pieces · 3 countries (India, USA, Canada) · 8 sites/apps live.
 Do not add other stats, awards, testimonials or client quotes unless the owner provides them.
 
 ## 3. Brand guidelines
@@ -127,7 +131,7 @@ Home (single page or multi-page): Hero → About → Services → Process → Wo
 ### 6.2 About
 "We give ideas a form." We started with one belief: a brand is not a logo, it is everything people feel when they meet your business. So we work across the whole journey, from the first sketch of a logo to the brochure on a sales desk, the reel on someone's phone, the website that closes the deal and the campaign that keeps it growing. Our team brings together graphic design, social media marketing, motion and film, photography, web development and custom software: one partner, one creative direction, one team accountable for the result. Our style is bold, impactful and premium.
 
-**Founder's note (Umang Patel, Director):** "We don't just design, we build legacies. Every brand that walks into Aakruti deserves to walk out looking bigger, clearer and more confident than when it came in." Eight years in graphic design, the last two building Aakruti into a studio where design, film, marketing and technology sit at the same table.
+**Founder's note (Umang Patel, Director):** "We don't just design, we build legacies. Every brand that walks into Aakruti deserves to walk out looking bigger, clearer and more confident than when it came in." More than ten years in graphic design, the last two building Aakruti into a studio where design, film, marketing and technology sit at the same table.
 
 ### 6.3 Vision, mission, values
 - **Vision:** To be the creative partner growing businesses trust to turn them into brands that last, building legacies from Vadodara that are recognised across India and the world.
@@ -197,7 +201,7 @@ Countries: India · USA (PhysioMove, KB's Scoops & Bakes, Texas) · Canada (Cans
 
 ### 6.9 Why Aakruti
 1. Everything under one roof: identity, print, packaging, films, social, websites, software.
-2. Founder-led creative direction: eight years of design on every project.
+2. Founder-led creative direction: 10+ years of design on every project.
 3. Bold, premium output: looks like a much bigger company.
 4. Design that can be built: we ship real software, so designs are practical.
 5. Proven across sectors and borders: 40+ brands, India, USA, Canada.
@@ -207,11 +211,10 @@ Countries: India · USA (PhysioMove, KB's Scoops & Bakes, Texas) · Canada (Cans
 
 ### 6.10 Contact / footer
 "Have a project in mind? Let's build legacies."
-Call/WhatsApp +91 97148 46982 · info@aakrutibranding.com · Behance: behance.net/umangpatel999 · Vadodara, Gujarat, India · © Aakruti Branding.
+Call/WhatsApp +91 97148 46982 · info@aakrutibranding.com · Parivar Cross Road, Waghodia Road, Vadodara 390025 · Mon to Fri, 9am to 6pm · Instagram @aakruti_branding · Facebook · Behance: behance.net/umangpatel999 · © Aakruti Branding.
 
 ## 7. Still to confirm with the owner
-- Office address and working hours (for footer, Google Maps, LocalBusiness schema)
-- Aakruti's own Instagram / Facebook / LinkedIn handles
+- Aakruti's LinkedIn (Instagram and Facebook confirmed above)
 - Real testimonials (if any) and permission to show client logos
 - Portfolio images and showreel/video files (sources: Behance, director's portfolio site)
 - Licensed Nexa web font files (else stay on Outfit + Urbanist)

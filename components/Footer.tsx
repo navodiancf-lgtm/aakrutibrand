@@ -60,11 +60,33 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href={company.behance} target="_blank" rel="noopener" className="hover:text-aakruti-yellow">
-                Behance
+              <a href={company.maps} target="_blank" rel="noopener" className="hover:text-aakruti-yellow">
+                <address className="not-italic">
+                  {company.address[0]}
+                  <br />
+                  {company.address[1]}
+                </address>
               </a>
             </li>
-            <li>{company.location}</li>
+            <li className="text-white/60">{company.hours}</li>
+          </ul>
+          <ul aria-label="Follow Aakruti" className="mt-5 flex flex-wrap gap-2 text-sm">
+            {[
+              { label: "Instagram", href: company.instagram },
+              { label: "Facebook", href: company.facebook },
+              { label: "Behance", href: company.behance },
+            ].map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-block rounded-full border border-white/20 px-3.5 py-1.5 text-white/80 transition-colors hover:border-aakruti-yellow hover:text-aakruti-yellow"
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

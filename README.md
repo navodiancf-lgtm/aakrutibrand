@@ -56,5 +56,5 @@ plays the tri-stripe sweep on each page change. Asset paths are root-absolute (`
 ## To do with the owner
 
 - Official logo SVG → `/public/brand/aakruti-logo.svg`, then swap `BrandMark` in `components/Brand.tsx`
-- Office address & hours (footer + LocalBusiness schema), Aakruti's own social handles
+- Aakruti's LinkedIn (address, hours, Instagram and Facebook are in)
 - Set `NEXT_PUBLIC_SITE_URL` once the domain is live (and use it instead of `build:vercel`)

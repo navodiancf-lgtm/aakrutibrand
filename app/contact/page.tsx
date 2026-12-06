@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
   "/contact/",
   "Contact",
-  "Start a project with Aakruti Branding on WhatsApp, call +91 97148 46982 or email info@aakrutibranding.com. Vadodara, Gujarat, India.",
+  "Start a project with Aakruti Branding on WhatsApp, call +91 97148 46982 or email info@aakrutibranding.com. Studio on Waghodia Road, Vadodara, open Mon to Fri, 9am to 6pm.",
 );
 
 export default function ContactPage() {
