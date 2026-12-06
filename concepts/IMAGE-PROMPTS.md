@@ -5,7 +5,31 @@ the pictures and clips with ChatGPT and Google Flow from the prompts below; they
 at 900px for phones) and live in `concepts/<site>/public/img/` and `/video/`.
 Rules for any new asset: no text, no logos, no watermarks, no real brands or landmarks, photoreal, same light within one site.
 
-## Sahrova (3D desert tower): built in code, no assets
+## Sahrova (desert tower in mist): to be generated
+Today the tower is drawn in code (WebGL). The owner wants a photoreal one, so the page will be rebuilt around a
+scroll-scrubbed flythrough video plus stills. Until the files arrive the live page stays as it is.
+
+Use these two sentences in every Sahrova prompt so the tower and the look stay the same:
+- **Tower:** a slender residential tower about sixty storeys tall rising alone from desert dunes; every floor is turned a
+  few degrees more than the one below, so the facade twists gently as it rises; white stone floor slabs alternate with
+  bands of smoky glass, a thin gold line every eighth floor, a simple flat crown; not resembling any existing building.
+- **Look:** photoreal architectural photography, bright low-contrast warm monochrome of bone, sand and pale grey, soft
+  morning mist, diffused light, large calm empty areas, no people, no cars, no text, no logos, no watermark.
+
+| # | File | Need | Tool, size | Prompt (add the Tower + Look sentences) |
+|---|---|---|---|---|
+| 1 | `img/tower-start.jpg` | must | ChatGPT, 16:9 | Wide establishing view from just above the dunes at dawn. The tower stands far away, exactly in the centre of the frame, its lower half lost in mist. Sky fills the top 60%. Empty rippled sand in the foreground. This is the first frame of the flythrough. |
+| 2 | `video/flythrough.mp4` | must | Flow, image-to-video from #1, 8 to 10 s, 16:9, 1080p | One continuous drone move with no cuts: fly forward low over the dunes toward the tower at a steady speed, the mist parting as we pass, then rise smoothly up the twisting facade and finish just above the crown, with the crown centred and a sea of mist below. The tower stays centred the whole time. Constant speed, no shake, no speed ramps. |
+| 3 | `img/tower-dusk.jpg` | must | ChatGPT, 16:9 | The same tower from the same distance at dusk: warm gold light on one side, windows softly glowing, dunes in cool blue shadow, a faint city glow on the far horizon with no recognisable buildings. Tower centred. |
+| 4 | `img/sky-loft.jpg` | must | ChatGPT, 3:2 | Inside a high floor of the tower: a double-height living room with a full glass wall looking over misty dunes at morning, pale stone floor, linen sofa, oak table, nobody there. |
+| 5 | `img/dune-residence.jpg` | must | ChatGPT, 3:2 | A wide private terrace on the tower with a plunge pool at the edge, loungers, and the dunes far below in soft mist. |
+| 6 | `img/crown-penthouse.jpg` | must | ChatGPT, 3:2 | The roof garden at the very top of the tower: olive trees in stone planters, a long table, and an endless sea of mist below with the sun just risen. |
+| 7 | `img/pool.jpg` | optional | ChatGPT, 4:5 | An infinity pool at the foot of the tower that seems to pour straight into the dunes, still water reflecting the tower, mist. |
+| 8 | `video/mist.mp4` | optional | Flow, 10 s, 16:9 | Slow drifting fog on a pure black background, locked camera, no other objects, seamless and even. (Laid over the page with a screen blend for depth.) |
+
+Notes for the owner: keep the tower centred in every frame (phones crop the sides); keep the same time of day within
+#1, #2, #4 to #7; if Flow adds a logo or text, regenerate.
+
 
 ## Lumarah (bright, giant name behind a villa, layered parallax): all in
 | File | What it is | Prompt used |

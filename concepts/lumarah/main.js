@@ -29,6 +29,19 @@ const frondOk = keyedVideo(frond, {
 });
 if (!frondOk) frond.classList.add("is-off");
 
+// two palm crowns swaying at the very end, same technique
+const palms = $("[data-palms]");
+if (
+  !keyedVideo(palms, {
+    still,
+    sources: [
+      ["./video/palms.mp4", 'video/mp4; codecs="avc1.640028"'],
+      ["./video/palms.webm", 'video/webm; codecs="vp9"'],
+    ],
+  })
+)
+  palms.classList.add("is-off");
+
 if (!still) {
   /* ---------- hero intro: the name rises, palms lean in, the villa settles ---------- */
   const chars = split($("[data-word]"), "chars");
@@ -118,8 +131,20 @@ if (!still) {
     gsap.from(".villas__intro > *", { y: 40, opacity: 0, stagger: 0.1, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: ".villas", start: "top 70%" } });
   });
   mm.add("(max-width: 767px)", () => {
-    $$(".villa").forEach((v) =>
-      gsap.fromTo($(".villa__img", v), { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: v, start: "top bottom", end: "bottom top", scrub: true } }),
+    // phones: the cards are sticky and stack like a deck; each one steps back as the next slides over it
+    const cards = $$(".villa");
+    cards.forEach((v, i) => {
+      const next = cards[i + 1];
+      if (!next) return;
+      gsap.to(v, {
+        scale: 0.9,
+        opacity: 0.55,
+        ease: "none",
+        scrollTrigger: { trigger: next, start: "top bottom", end: "top 30%", scrub: true },
+      });
+    });
+    cards.forEach((v) =>
+      gsap.fromTo($(".villa__img", v), { scale: 1.15 }, { scale: 1, ease: "none", scrollTrigger: { trigger: v, start: "top bottom", end: "top 20%", scrub: true } }),
     );
   });
 
@@ -144,7 +169,10 @@ if (!still) {
   /* ---------- word band slides with the scroll ---------- */
   gsap.fromTo("[data-band]", { xPercent: 0 }, { xPercent: -38, ease: "none", scrollTrigger: { trigger: ".band", start: "top bottom", end: "bottom top", scrub: true } });
 
-  gsap.from(".enquire__card", { y: 90, scale: 0.94, opacity: 0, duration: 1.3, ease: "power3.out", scrollTrigger: { trigger: ".enquire", start: "top 80%" } });
+  /* ---------- enquire: the palms rise into the sky as you arrive ---------- */
+  gsap.fromTo(".enquire__palms", { yPercent: 45 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".enquire", start: "top bottom", end: "bottom bottom", scrub: true } });
+  gsap.fromTo(".enquire__sky", { yPercent: -10 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".enquire", start: "top bottom", end: "bottom bottom", scrub: true } });
+  gsap.from(".enquire__card", { y: 90, scale: 0.94, opacity: 0, duration: 1.3, ease: "power3.out", scrollTrigger: { trigger: ".enquire", start: "top 70%" } });
 }
 
 // nav turns solid once the hero is behind us (created after the hero pin, so its start includes the pin's extra length)
