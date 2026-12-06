@@ -35,27 +35,27 @@ alone because they must match the villa cut-out set and the first frame of the S
 > Where the new frame is taller or wider than the reference, extend the scene naturally ({extend}). Photoreal
 > architectural photography, crisp fine detail, sharp focus everywhere, no people, no text, no logos, no watermark.
 
-| Name for Drive | Reference (site file) | {subject} | {extend} | Sizes |
+| Name for Drive | Reference: owner's Drive file (site file) | {subject} | {extend} | Sizes |
 |---|---|---|---|---|
-| `verandor-hero` | `verandor/img/hero.webp` | the glowing glass living room of the villa, with its reflection in the pool below | more blue-hour sky above, more still pool water below | 16:9, 9:16 |
-| `verandor-interior` | `verandor/img/interior.webp` | the sofa and round coffee table under the brass pendants | more ceiling with the pendants above, more oak floor and rug below | 16:9, 9:16 |
-| `verandor-terrace` | `verandor/img/terrace.webp` | the round fire pit | more night sky above, more stone floor below | 16:9, 9:16 |
-| `verandor-stone` | `verandor/img/stone.webp` | the travertine grain, filling the whole frame | more of the same stone surface | 16:9, 9:16 |
-| `verandor-oak` | `verandor/img/oak.webp` | the oak grain, filling the whole frame | more of the same oak surface | 16:9, 9:16 |
-| `verandor-brass` | `verandor/img/brass.webp` | the brushed brass edge | more of the dark surroundings and warm candle glow | 16:9, 9:16 |
-| `sahrova-crown` | `sahrova/img/crown.webp` | the long stone dining table with the olive trees, sun on the horizon | more sunrise sky above, more stone terrace below | 16:9, 9:16 |
-| `sahrova-dune` | `sahrova/img/dune.webp` | the sofa beside the edge of the plunge pool, dunes in the mist beyond | more sky above, more pool deck below | 16:9, 9:16 |
-| `sahrova-sky-loft` | `sahrova/img/sky-loft.webp` | the sofa in front of the tall glass wall, dunes in the mist outside | more double-height ceiling above, more stone floor below | 16:9, 9:16 |
-| `sahrova-dusk` | `sahrova/img/dusk.webp` | the twisting tower, its full height visible | more dusk sky above, more dunes below | 16:9, 9:16 |
-| `sahrova-lounge` | `sahrova/img/lounge.webp` | the tall window with the olive tree in front of it | more ceiling above, more floor below | 9:16 only (arch) |
-| `lumarah-interior` | `lumarah/img/interior.webp` | the sofa in front of the glass wall to the pool and palms | more double-height ceiling above, more travertine floor below | 16:9, 9:16 |
+| `verandor-hero` | `twilight-villa.png` (`verandor/img/hero.webp`) | the glowing glass living room of the villa, with its reflection in the pool below | more blue-hour sky above, more still pool water below | 16:9, 9:16 |
+| `verandor-interior` | `moonlit-living.png` (`verandor/img/interior.webp`) | the sofa and round coffee table under the brass pendants | more ceiling with the pendants above, more oak floor and rug below | 16:9, 9:16 |
+| `verandor-terrace` | `terrace-firelight.png` (`verandor/img/terrace.webp`) | the round fire pit | more night sky above, more stone floor below | 16:9, 9:16 |
+| `verandor-stone` | `travertine.png` (`verandor/img/stone.webp`) | the travertine grain, filling the whole frame | more of the same stone surface | 16:9, 9:16 |
+| `verandor-oak` | `oak.png` (`verandor/img/oak.webp`) | the oak grain, filling the whole frame | more of the same oak surface | 16:9, 9:16 |
+| `verandor-brass` | `brass.png` (`verandor/img/brass.webp`) | the brushed brass edge | more of the dark surroundings and warm candle glow | 16:9, 9:16 |
+| `sahrova-crown` | `rooftop-sunrise.png` (`sahrova/img/crown.webp`) | the long stone dining table with the olive trees, sun on the horizon | more sunrise sky above, more stone terrace below | 16:9, 9:16 |
+| `sahrova-dune` | `desert-terrace-sunset.png` (`sahrova/img/dune.webp`) | the sofa beside the edge of the plunge pool, dunes in the mist beyond | more sky above, more pool deck below | 16:9, 9:16 |
+| `sahrova-sky-loft` | `desert-sunrise-living.png` (`sahrova/img/sky-loft.webp`) | the sofa in front of the tall glass wall, dunes in the mist outside | more double-height ceiling above, more stone floor below | 16:9, 9:16 |
+| `sahrova-dusk` | `twisting-skyscraper-mist.png` (`sahrova/img/dusk.webp`) | the twisting tower, its full height visible | more dusk sky above, more dunes below | 16:9, 9:16 |
+| `sahrova-lounge` | `desert-dawn-living.png` (`sahrova/img/lounge.webp`) | the tall window with the olive tree in front of it | more ceiling above, more floor below | 9:16 only (arch) |
+| `lumarah-interior` | `sunlit-villa-living.png` (`lumarah/img/interior.webp`) | the sofa in front of the glass wall to the pool and palms | more double-height ceiling above, more travertine floor below | 16:9, 9:16 |
 
 Name the downloads `<name>-16x9.png` and `<name>-9x16.png` and put them in one Drive folder.
 Left as they are: `lumarah/img/sky.webp` (a soft gradient shows no stretch), the villa cards (shown at card size), the
 villa and palm cut-outs, `lifestyle.webp`, `mist.webp`.
 
 Sahrova film on phones: the phone frames are a 608px-wide centre crop of the 16:9 film. For a sharp phone version,
-make a 9:16 first frame from `mist.webp` with the prompt above (subject: "the distant tower, exactly in the centre",
+make a 9:16 first frame from `spiral-tower-dunes.png` (`mist.webp`) with the prompt above (subject: "the distant tower, exactly in the centre",
 extend: "more sky above, more rippled sand below"), then in Flow image-to-video, 9:16, 8 to 10 s, with prompt #2 of the
 Sahrova table. The desktop film stays as it is (it is already shown at its own 1080p).
 
