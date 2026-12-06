@@ -3,7 +3,7 @@ import TextFx from "@/components/TextFx";
 import Why from "@/components/Why";
 import PageHead from "@/components/PageHead";
 import NextChapter from "@/components/NextChapter";
-import { chapters } from "@/lib/content";
+import { chapter, nextChapter } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -13,8 +13,8 @@ export const metadata = pageMeta(
 );
 
 export default function AboutPage() {
-  const c = chapters[0];
-  const next = chapters[1];
+  const c = chapter("/about/");
+  const next = nextChapter("/about/");
   return (
     <>
       <PageHead num={c.num} title={c.title} line={c.line} />

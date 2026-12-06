@@ -1,14 +1,22 @@
 import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
+import RealEstateReel from "@/components/RealEstateReel";
+import LaunchJourney from "@/components/LaunchJourney";
+import DubaiBand from "@/components/DubaiBand";
 import Explore from "@/components/Explore";
 import CtaBand from "@/components/CtaBand";
 
-// Home is short on purpose: the promise, the numbers, and a door to every chapter.
+// Home: the promise and the numbers, then real estate (our main audience) told in three moving pictures:
+// a skyline of launch ads, a tower that rises with the launch stages, and the Vadodara-to-Dubai line.
+// The chapter hub and a short call to action close it.
 export default function Home() {
   return (
     <>
       <Hero />
       <Stats />
+      <RealEstateReel />
+      <LaunchJourney />
+      <DubaiBand />
       <Explore />
       <CtaBand />
     </>

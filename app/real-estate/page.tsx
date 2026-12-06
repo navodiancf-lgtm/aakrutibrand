@@ -1,0 +1,63 @@
+import Link from "next/link";
+import PageHead from "@/components/PageHead";
+import LaunchJourney from "@/components/LaunchJourney";
+import RealEstateGallery from "@/components/RealEstateGallery";
+import DubaiBand from "@/components/DubaiBand";
+import NextChapter from "@/components/NextChapter";
+import { Arrow, Drops } from "@/components/Brand";
+import { chapter, nextChapter } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "/real-estate/",
+  "Real estate branding & marketing",
+  "Project branding, brochures with 2D plans, launch films, drone shoots, social media and Google Ads for real estate developers in India and Dubai. Aakruti Branding, Vadodara.",
+);
+
+// property and interiors brands on Aakruti's own client list (CLAUDE.md 6.6), with where to see the work
+const current = [
+  { name: "Siesta Farm", what: "Social media", href: "/work/social/" },
+  { name: "Aadhar Housing Finance", what: "Motion explainer", href: "/work/films/" },
+  { name: "Arris Concepts", what: "Showroom film", href: "/work/films/" },
+  { name: "Arcedior", what: "Workspace furniture film", href: "/work/films/" },
+];
+
+export default function RealEstatePage() {
+  const c = chapter("/real-estate/");
+  const next = nextChapter("/real-estate/");
+  return (
+    <>
+      <PageHead num={c.num} title={c.title} line={c.line} />
+      <LaunchJourney detail />
+      <RealEstateGallery />
+      <section aria-labelledby="re-now-title" className="bg-aakruti-cloud py-16 md:py-24">
+        <div className="mx-auto max-w-[1240px] px-5 md:px-8">
+          <p className="eyebrow">
+            <Drops size={8} /> With Aakruti today
+          </p>
+          <h2 id="re-now-title" className="h-section mt-4 text-[clamp(32px,4vw,56px)]">
+            Property &amp; interiors
+          </h2>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {current.map((b) => (
+              <li key={b.name}>
+                <Link
+                  href={b.href}
+                  className="group flex h-full items-end justify-between gap-3 rounded-[22px] rounded-br-[6px] border border-aakruti-line bg-white p-5 transition-colors hover:border-aakruti-ink"
+                >
+                  <span>
+                    <span className="block font-display text-xl font-black uppercase italic leading-tight text-aakruti-ink">{b.name}</span>
+                    <span className="mt-1 block text-sm text-aakruti-grey">{b.what}</span>
+                  </span>
+                  <Arrow className="h-4 w-4 shrink-0 text-aakruti-ink transition-transform group-hover:translate-x-1" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <DubaiBand />
+      <NextChapter href={next.href} num={next.num} title={next.title} line={next.line} />
+    </>
+  );
+}

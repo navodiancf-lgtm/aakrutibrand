@@ -2,7 +2,7 @@ import Contact from "@/components/Contact";
 import { Faq, Ways } from "@/components/Why";
 import PageHead from "@/components/PageHead";
 import NextChapter from "@/components/NextChapter";
-import { chapters } from "@/lib/content";
+import { chapter } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -12,7 +12,7 @@ export const metadata = pageMeta(
 );
 
 export default function ContactPage() {
-  const c = chapters[4];
+  const c = chapter("/contact/");
   return (
     <>
       <PageHead num={c.num} title={c.title} line="Tell us a little about your business and we'll get back with ideas today." />

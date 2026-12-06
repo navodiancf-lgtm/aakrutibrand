@@ -1,7 +1,7 @@
 import Clients from "@/components/Clients";
 import PageHead from "@/components/PageHead";
 import NextChapter from "@/components/NextChapter";
-import { chapters } from "@/lib/content";
+import { chapter, nextChapter } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -11,8 +11,8 @@ export const metadata = pageMeta(
 );
 
 export default function ClientsPage() {
-  const c = chapters[3];
-  const next = chapters[4];
+  const c = chapter("/clients/");
+  const next = nextChapter("/clients/");
   return (
     <>
       <PageHead num={c.num} title={c.title} line={c.line} />

@@ -2,7 +2,7 @@ import WorkHub from "@/components/WorkHub";
 import WorkNav from "@/components/WorkNav";
 import PageHead from "@/components/PageHead";
 import NextChapter from "@/components/NextChapter";
-import { chapters } from "@/lib/content";
+import { chapter, nextChapter } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -12,8 +12,8 @@ export const metadata = pageMeta(
 );
 
 export default function WorkPage() {
-  const c = chapters[2];
-  const next = chapters[3];
+  const c = chapter("/work/");
+  const next = nextChapter("/work/");
   return (
     <>
       <PageHead num={c.num} title={c.title} line={c.line} />

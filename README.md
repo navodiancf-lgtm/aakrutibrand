@@ -17,7 +17,8 @@ E2E_URL=https://aakruti-branding.vercel.app/ npm run e2e   # same suite against 
 
 | Route | Contents |
 |---|---|
-| `/` | Hero, numbers, Explore hub (a tile per chapter), short call to action. Kept to about 4 screens; the E2E fails above 5 |
+| `/` | Hero, numbers, real estate skyline (pinned), launch journey tower, Vadodara-to-Dubai band, Explore hub, call to action. The E2E fails above 10 screens |
+| `/real-estate/` | Launch journey with deliverables, real estate gallery (filter + lightbox), current property clients, Dubai band |
 | `/about/` | About, founder, values, vision & mission, LEGACIES text effect, Why Aakruti |
 | `/services/` | Nine services rail, six-step process |
 | `/work/` | Hub with four doors: `/work/design/`, `/work/films/`, `/work/social/`, `/work/apps/` (shared sticky sub-nav) |
@@ -41,6 +42,7 @@ plays the tri-stripe sweep on each page change. Asset paths are root-absolute (`
 | `public/films` | `fNN.webp` poster · `fNN-p.mp4` 4s hover preview · `fNN.mp4` full film (854px, H.264) |
 | `public/social` | Instagram creatives per client |
 | `public/apps` | Website & software screenshots |
+| `public/realestate` | Real estate creatives from the owner's PDF (team work before Aakruti) |
 | `public/brand` | Official logo: `aakruti-logo.svg` (colour), `aakruti-logo-white.svg` (on Ink), `aakruti-logo.png` (schema). Favicon `app/icon.svg` and `app/apple-icon.png` use the first "a" of the logo |
 
 ## Scroll motion

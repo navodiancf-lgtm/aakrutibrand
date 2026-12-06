@@ -23,6 +23,7 @@ export function pageMeta(path: string, title: string, description: string): Meta
 
 export const routes = [
   "/",
+  "/real-estate/",
   "/about/",
   "/services/",
   "/work/",

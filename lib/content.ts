@@ -28,6 +28,7 @@ export const waLink = (text: string = waGreeting) =>
   `${company.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const nav = [
+  { label: "Real estate", href: "/real-estate/" },
   { label: "About", href: "/about/" },
   { label: "Services", href: "/services/" },
   { label: "Work", href: "/work/" },
@@ -35,15 +36,18 @@ export const nav = [
   { label: "Contact", href: "/contact/" },
 ];
 
-// The site reads like a book: each page is a chapter with a one-line promise (lines from CLAUDE.md)
 export type Chapter = { href: string; num: string; title: string; line: string };
 export const chapters: Chapter[] = [
-  { href: "/about/", num: "01", title: "About", line: "We give ideas a form." },
-  { href: "/services/", num: "02", title: "Services", line: "Nine crafts under one roof, and how we'll give your idea a form, step by step." },
-  { href: "/work/", num: "03", title: "Work", line: "Design, films, social and software we have shipped." },
-  { href: "/clients/", num: "04", title: "Clients", line: "40+ brands across India, the USA and Canada." },
-  { href: "/contact/", num: "05", title: "Contact", line: "Have a project in mind? Let's build legacies." },
+  { href: "/real-estate/", num: "01", title: "Real estate", line: "Branding and marketing for developers in India and Dubai, from the first teaser to the last unit sold." },
+  { href: "/about/", num: "02", title: "About", line: "We give ideas a form." },
+  { href: "/services/", num: "03", title: "Services", line: "Nine crafts under one roof, and how we'll give your idea a form, step by step." },
+  { href: "/work/", num: "04", title: "Work", line: "Design, films, social and software we have shipped." },
+  { href: "/clients/", num: "05", title: "Clients", line: "40+ brands across India, the USA and Canada." },
+  { href: "/contact/", num: "06", title: "Contact", line: "Have a project in mind? Let's build legacies." },
 ];
+/** the chapter at href, and the one after it (the last chapter points back to the first) */
+export const chapter = (href: string) => chapters.find((c) => c.href === href)!;
+export const nextChapter = (href: string) => chapters[(chapters.findIndex((c) => c.href === href) + 1) % chapters.length];
 
 export const workPages = [
   { href: "/work/design/", label: "Design", line: "Identity, print, packaging" },
@@ -260,8 +264,8 @@ export const clients = [
 ];
 
 export const industries = [
-  { name: "Healthcare", clients: "Kidney Care Hospital, Total Health Solutions, PhysioMove USA" },
   { name: "Real Estate & Housing", clients: "Siesta Farm, Aadhar Housing Finance" },
+  { name: "Healthcare", clients: "Kidney Care Hospital, Total Health Solutions, PhysioMove USA" },
   { name: "Education & Immigration", clients: "Foreign Buddy, High Glow Immigrations, Cambridge" },
   { name: "Manufacturing & Industrial", clients: "SRP Private Limited, Aeron Composite, Immense Industry" },
   { name: "Food & Hospitality", clients: "KB's Scoops & Bakes USA, Atithi" },
@@ -307,3 +311,107 @@ export const faqs = [
     a: "We can keep growing it with you: social media, ads and ongoing support on a monthly retainer.",
   },
 ];
+
+/* ---------------------------------------------------------------- real estate (target audience) */
+
+// Who we build for. Dubai is a market we serve, not a client claim: no Dubai client is listed in CLAUDE.md.
+export const realEstate = {
+  promise: "Branding and marketing for real estate developers in India and Dubai.",
+  // Studio hours in IST and the same hours in Dubai (GST is 1h30 behind IST)
+  dubaiHours: "Mon to Fri, 9am to 6pm IST (7:30am to 4:30pm in Dubai)",
+  waText: "Hi Aakruti! I'm a real estate developer and would like to talk about a project.",
+};
+
+// A project's life, from teaser to possession, mapped to services in CLAUDE.md 6.4
+export const launchStages = [
+  {
+    stage: "Before launch",
+    title: "Give the project a face",
+    text: "Project name lock-up, logo and identity, then the brochure that does the selling on the sales desk, with 2D planning drawings.",
+    items: ["Project logo & identity", "Brochures with 2D plans", "Site banners & standees", "Teaser creatives"],
+  },
+  {
+    stage: "Launch",
+    title: "Make the launch an event",
+    text: "Launch event branding and exhibition stalls, a brand film, and drone and HD cinematography of the site.",
+    items: ["Launch & event branding", "Exhibition stall design", "Brand ad films", "Drone & HD shoots"],
+  },
+  {
+    stage: "Selling",
+    title: "Keep enquiries coming",
+    text: "A steady feed on Instagram and Facebook, Google Ads that bring site visits, WhatsApp campaigns and a website that answers buyers' questions.",
+    items: ["Social media marketing", "Google Ads", "WhatsApp & email marketing", "Project website"],
+  },
+  {
+    stage: "Possession",
+    title: "Hand over the keys, keep the name",
+    text: "Possession and festive creatives, site reels and the next project's teaser, so the developer's brand outlives the building.",
+    items: ["Possession & festive posts", "Reels & video edits", "Developer brand", "Next launch"],
+  },
+];
+
+export type ReCreative = { id: string; w: number; h: number; alt: string };
+export type ReProject = { name: string; by?: string; area: string; kind: string; creatives: ReCreative[] };
+
+// Earlier real estate work by our team, made before Aakruti Branding (owner's PDF: "the work we did in our
+// previous company"). Shown as team experience; these developers are NOT counted in the 40+ brands or the client wall.
+export const realEstateWork: ReProject[] = [
+  {
+    name: "Shreenathji Palace",
+    by: "Shreenathji Builders",
+    area: "Sama-Savli Road, Vadodara",
+    kind: "5 BHK flats",
+    creatives: [
+      { id: "037", w: 572, h: 613, alt: "Shreenathji Palace: night view of the tower, 5 BHK flats with a personal office" },
+      { id: "038", w: 495, h: 609, alt: "Shreenathji Palace: three children cheering in front of the tower, 'Give your kids the most happening life'" },
+    ],
+  },
+  {
+    name: "Shreenathji Aangan",
+    by: "Shreenathji Builders",
+    area: "New Waghodia Road, Vadodara",
+    kind: "3, 4 & 5 BHK bungalows",
+    creatives: [
+      { id: "003", w: 652, h: 841, alt: "Shreenathji Aangan: Shri Dwarikadhishji's haveli inside the campus, warm sandstone render" },
+      { id: "006", w: 598, h: 629, alt: "Shreenathji Aangan: children running through the play area, 'A world of fun'" },
+      { id: "033", w: 768, h: 868, alt: "Shreenathji Aangan: flower tunnel and peacock garden, 'Colours to your life'" },
+      { id: "034", w: 645, h: 835, alt: "Shreenathji Aangan: the white entrance gate with palms, 'Extravagant entrance'" },
+    ],
+  },
+  {
+    name: "Mayur",
+    area: "Bhayli, Vadodara",
+    kind: "3 & 4 BHK flats",
+    creatives: [
+      { id: "010", w: 757, h: 757, alt: "Mayur: woman in a red suit on a velvet chair, 'A place that speaks about your class'" },
+      { id: "024", w: 693, h: 693, alt: "Mayur: woman stretching by a sunlit window, 'Luxury life is calling'" },
+      { id: "022", w: 701, h: 701, alt: "Mayur: glass clubhouse pavilion, 'Fully equipped clubhouse for your leisure and fitness'" },
+      { id: "021", w: 687, h: 687, alt: "Mayur: Vastu tip post on a dark background, 'Did you know?'" },
+    ],
+  },
+  {
+    name: "Shree Aarna Sky Waves",
+    by: "Shree Aarna",
+    area: "New Alkapuri, Vadodara",
+    kind: "Premium flats",
+    creatives: [
+      { id: "013", w: 696, h: 696, alt: "Shree Aarna Sky Waves: couple over a rooftop garden, 'Live the life of your dreams'" },
+      { id: "014", w: 702, h: 702, alt: "Shree Aarna Sky Waves: mother lifting her daughter, 'You deserve a pampered life'" },
+      { id: "019", w: 693, h: 693, alt: "Shree Aarna Sky Waves: Mahavir Jayanti greeting with a lotus and the tower" },
+      { id: "020", w: 693, h: 693, alt: "Shree Aarna Sky Waves: the clubhouse at dusk, 'Celebration here'" },
+    ],
+  },
+  {
+    name: "Aarya Bliss",
+    by: "Vaishnavi Developers",
+    area: "Harni, Vadodara",
+    kind: "3 & 4 BHK flats",
+    creatives: [
+      { id: "016", w: 689, h: 689, alt: "Aarya Bliss: a hand pulls back a red curtain on the building, 'Coming soon'" },
+      { id: "026", w: 751, h: 751, alt: "Aarya Bliss: red cloth unveiling the building, 'Big, beautiful, blissful'" },
+      { id: "017", w: 693, h: 693, alt: "Aarya Bliss: the building served on a tray, 'Home is where our story begins'" },
+      { id: "015", w: 724, h: 724, alt: "Aarya Bliss: two hands holding the building, 'Built with love and care'" },
+    ],
+  },
+];
+export const reImg = (id: string) => `/realestate/re-${id}.webp`;

@@ -43,7 +43,7 @@ export default function Hero() {
         {/* Copy */}
         <div data-hero-copy className="relative z-10">
           <p className="eyebrow anim-fade-up" style={{ animationDelay: "0.05s" }}>
-            <Drops size={8} /> Branding · Design · Film · Digital
+            <Drops size={8} /> Real estate branding · India &amp; Dubai
           </p>
 
           {/* doodle sparks, like a hand-drawn accent */}

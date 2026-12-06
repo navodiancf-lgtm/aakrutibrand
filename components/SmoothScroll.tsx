@@ -91,7 +91,25 @@ export default function SmoothScroll() {
         else if (target) go(target);
       });
     });
-    return () => cancelAnimationFrame(id);
+    // A late refresh (pins measuring again) briefly removes pin spacing; the scroll gets clamped to the shorter page
+    // and Lenis keeps that spot. For a moment after the jump, put the reader back where they were, unless they scrolled.
+    const spot = restore ?? target;
+    let touched = false;
+    const onInput = () => (touched = true);
+    const again = () => spot !== null && spot !== undefined && !touched && go(spot);
+    window.addEventListener("wheel", onInput, { passive: true });
+    window.addEventListener("touchstart", onInput, { passive: true });
+    window.addEventListener("keydown", onInput);
+    ScrollTrigger.addEventListener("refresh", again);
+    const stop = window.setTimeout(() => ScrollTrigger.removeEventListener("refresh", again), 1500);
+    return () => {
+      cancelAnimationFrame(id);
+      window.clearTimeout(stop);
+      ScrollTrigger.removeEventListener("refresh", again);
+      window.removeEventListener("wheel", onInput);
+      window.removeEventListener("touchstart", onInput);
+      window.removeEventListener("keydown", onInput);
+    };
   }, [pathname]);
 
   return null;

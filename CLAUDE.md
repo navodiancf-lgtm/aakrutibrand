@@ -9,6 +9,7 @@ Read it fully before writing code or copy. Everything here is the single source 
 
 - **Goal:** the official website for Aakruti Branding, to be hosted on **aakrutibranding.com** (domain currently parked on GoDaddy, not live).
 - **Type:** marketing website, mobile-first, fast, SEO-friendly. Main conversion = WhatsApp / call / email enquiry.
+- **Target audience (owner, Dec 2026):** real estate developers, in India and in Dubai/UAE. Real estate leads the site (chapter 01, home sections). Dubai is a market we serve: never claim Dubai clients, a Dubai office, a Dubai number or AED figures unless the owner provides them.
 - **Design reference:** the owner will share a reference design. Follow the reference for layout and interaction, but always apply this brand system (colours, type, logo, tone).
 - **Stack:** not fixed yet. Decide with the owner once the reference arrives (default suggestion: Next.js + TypeScript + Tailwind, static export, deploy on Vercel or Cloudflare Pages).
 
@@ -201,6 +202,9 @@ Countries: India · USA (PhysioMove, KB's Scoops & Bakes, Texas) · Canada (Cans
 | TypeRoll | Web app / notes | typeroll-notes.netlify.app | Typewriter-style notes for phone, Google Docs sync |
 | Athlento Old School | Website / web app | athlentooldschool.vercel.app | Calisthenics platform, 50+ routines, 30-day challenges |
 | Pramukh Solar | Corporate website | pramukh-solar-live.vercel.app | Bilingual solar site, PM Surya Ghar subsidy estimator |
+
+### 6.8b Real estate work (team history)
+From the owner's PDF "Real Estate Work" (marked "the work we did in our previous company"): social and print ads for Shreenathji Palace and Shreenathji Aangan (Shreenathji Builders), Mayur (Bhayli), Shree Aarna Sky Waves (Shree Aarna) and Aarya Bliss (Vaishnavi Developers), all Vadodara. Show it as earlier work by our team, made before Aakruti Branding. Do not add these developers to the client wall, industries or the 40+ count unless the owner says they are Aakruti clients now. Keep prices out of alt text and captions.
 
 ### 6.9 Why Aakruti
 1. Everything under one roof: identity, print, packaging, films, social, websites, software.

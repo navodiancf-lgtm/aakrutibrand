@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { chapters, company, films, filmCats, nav, products, socialClients, stats } from "../lib/content";
+import { chapters, clients, company, films, filmCats, nav, products, realEstateWork, socialClients, stats } from "../lib/content";
 import { routes } from "../lib/seo";
 
 // Scroll the whole page in steps so every scroll-triggered animation, lazy image and pin runs.
@@ -81,11 +81,11 @@ for (const route of routes) {
   });
 }
 
-test("home stays short: at most 5 screens at 1440x900", async ({ page }) => {
+test("home keeps a budget: at most 10 screens at 1440x900", async ({ page }) => {
   await page.goto("./", { waitUntil: "networkidle" });
   await scrollThrough(page);
   const screens = await page.evaluate(() => document.documentElement.scrollHeight / window.innerHeight);
-  expect(screens).toBeLessThanOrEqual(5);
+  expect(screens).toBeLessThanOrEqual(10);
 });
 
 test("home hub links to every chapter", async ({ page }) => {
@@ -94,7 +94,6 @@ test("home hub links to every chapter", async ({ page }) => {
   for (const c of chapters.filter((c) => c.href !== "/contact/")) {
     await expect(hub.locator(`a[href="${c.href}"]`)).toHaveCount(1);
   }
-  await expect(hub.locator('a[href="/work/apps/"]')).toHaveCount(1);
   await expect(page.locator('a[href="/contact/"]').first()).toBeVisible();
 });
 
@@ -149,7 +148,7 @@ test("Back from a chapter returns to the same spot on the home hub", async ({ pa
 });
 
 test("next-chapter links walk the whole book", async ({ page }) => {
-  const order = ["/about/", "/services/", "/work/", "/clients/", "/contact/"];
+  const order = chapters.map((c) => c.href);
   await page.goto(path(order[0]), { waitUntil: "networkidle" });
   for (let i = 1; i < order.length; i++) {
     const next = page.getByRole("region", { name: /^Next chapter/ }).getByRole("link");
@@ -229,7 +228,7 @@ test("skip link is the first stop and jumps to main", async ({ page }) => {
   await expect(page).toHaveURL(/#main$/);
 });
 
-for (const route of ["/", "/about/", "/services/", "/work/films/", "/contact/"]) {
+for (const route of ["/", "/real-estate/", "/about/", "/services/", "/work/films/", "/contact/"]) {
   test(`${route}: with reduced motion nothing is left hidden`, async ({ browser, baseURL }) => {
     const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
@@ -478,7 +477,7 @@ test("SEO: each page has its own title, description and canonical; sitemap lists
   // a link typed without the trailing slash still lands on the page
   const r = await request.get(new URL("about", baseURL).toString());
   expect(r.status()).toBe(200);
-  expect(await r.text()).toContain("Chapter 01");
+  expect(await r.text()).toContain(`Chapter ${chapters.find((c) => c.href === "/about/")!.num}`);
 });
 
 test("every 'Visit live' product link responds", async ({ request }) => {
@@ -507,4 +506,42 @@ test("official logo: header and footer use the SVG at 120px or wider; favicon an
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
   expect(ld.logo).toMatch(/\/brand\/aakruti-logo\.png$/);
   expect((await page.request.get(new URL(ld.logo).pathname)).ok()).toBe(true);
+});
+
+/* ---------------------------------------------------------------- real estate */
+
+test("real estate: gallery filters by project, opens a lightbox and says whose work it is", async ({ page }) => {
+  await page.goto("./real-estate/", { waitUntil: "networkidle" });
+  const gallery = page.locator("#re-work");
+  await expect(gallery).toContainText("created before Aakruti Branding");
+  const total = realEstateWork.reduce((n, p) => n + p.creatives.length, 0);
+  await expect(gallery.locator("[data-re-tile]")).toHaveCount(total);
+  const p = realEstateWork[1];
+  await gallery.getByRole("button", { name: p.name, exact: true }).click();
+  await expect(gallery.locator("[data-re-tile]")).toHaveCount(p.creatives.length);
+  // no rupee prices in any alt text
+  for (const alt of await gallery.locator("img").evaluateAll((im) => im.map((i) => (i as HTMLImageElement).alt))) {
+    expect(alt).not.toMatch(/₹|lacs?|lakh|crore|AED/i);
+  }
+  await gallery.locator("[data-re-tile] button").first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText(p.name);
+  const first = await dialog.locator("img").getAttribute("src");
+  await page.keyboard.press("ArrowRight");
+  await expect(dialog.locator("img")).not.toHaveAttribute("src", first!);
+  await dialog.getByRole("button", { name: "Close" }).click();
+  await expect(dialog).toBeHidden();
+  // these developers are team history, not Aakruti clients
+  for (const proj of realEstateWork) expect(clients).not.toContain(proj.name);
+});
+
+test("real estate: Dubai band shows both clocks and a WhatsApp link with a developer message", async ({ page }) => {
+  await page.goto("./real-estate/", { waitUntil: "networkidle" });
+  const band = page.getByRole("region", { name: /From Vadodara to Dubai/i });
+  await expect(band).toContainText("Dubai · GST");
+  await expect(band.locator("text=/^\\d{2}:\\d{2}$/")).toHaveCount(2);
+  const href = await band.getByRole("link", { name: /Talk about your project/ }).getAttribute("href");
+  expect(href).toContain("https://wa.me/919714846982?text=");
+  expect(decodeURIComponent(href!.split("text=")[1])).toContain("real estate developer");
 });

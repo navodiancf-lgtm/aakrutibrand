@@ -46,6 +46,7 @@ export default function Explore() {
   const about = ch("/about/");
   const svc = ch("/services/");
   const cl = ch("/clients/");
+  const re = ch("/real-estate/");
 
   const tile =
     "group relative block h-full overflow-hidden rounded-[30px] rounded-br-[8px] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5";
@@ -68,7 +69,7 @@ export default function Explore() {
             </h2>
           </div>
           <p className="max-w-sm text-aakruti-grey">
-            Five short chapters instead of one long scroll. Start with the work, or meet the people behind it.
+            Six chapters, one studio. Start with real estate, the work, or the people behind it.
           </p>
         </div>
 
@@ -161,18 +162,18 @@ export default function Explore() {
             </Link>
           </li>
 
-          {/* WEB & APPS: a live product screenshot */}
+          {/* REAL ESTATE: a launch creative, tilted like a hoarding */}
           <li data-tile-x>
-            <Link href="/work/apps/" className={`${tile} bg-aakruti-teal`}>
+            <Link href={re.href} className={`${tile} bg-aakruti-teal`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/apps/site-wedlink.webp"
+                src="/realestate/re-016.webp"
                 alt=""
                 loading="lazy"
-                className="absolute -right-4 top-6 w-[56%] rotate-[-6deg] md:-right-6 md:w-[72%] rounded-xl border-4 border-white/70 shadow-2xl transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[-2deg] group-hover:scale-105"
+                className="absolute -right-3 top-5 w-[52%] rotate-[-6deg] rounded-xl border-4 border-white/80 shadow-2xl transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[-2deg] group-hover:scale-105 md:-right-4 md:w-[60%]"
               />
               {go}
-              <ChapterLabel num={work.num} title="Web & apps" line="8 sites and apps, live." />
+              <ChapterLabel num={re.num} title={re.title} line="India & Dubai." />
             </Link>
           </li>
         </ul>
