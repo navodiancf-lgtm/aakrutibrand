@@ -17,8 +17,6 @@ const still = reduced();
 if (still) document.documentElement.classList.add("no-motion");
 smoothScroll();
 
-// nav turns solid once the hero is behind us
-ScrollTrigger.create({ trigger: "#story", start: "top 80px", end: "max", toggleClass: { targets: "[data-nav]", className: "is-solid" } });
 
 // the live palm frond in front of everything (keyed video, see frond.js)
 const frond = $("[data-frond]");
@@ -148,3 +146,6 @@ if (!still) {
 
   gsap.from(".enquire__card", { y: 90, scale: 0.94, opacity: 0, duration: 1.3, ease: "power3.out", scrollTrigger: { trigger: ".enquire", start: "top 80%" } });
 }
+
+// nav turns solid once the hero is behind us (created after the hero pin, so its start includes the pin's extra length)
+ScrollTrigger.create({ trigger: "#story", start: "top 80px", end: "max", toggleClass: { targets: "[data-nav]", className: "is-solid" } });

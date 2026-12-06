@@ -130,8 +130,14 @@ em {
   object-fit: cover;
   object-position: 30% 30%;
 }
+/* one unit drives both the name and the villa, so the roof always overlaps the name the same way.
+   At 1440x900 1vw equals 1.6vh; on wide, short windows the height wins. */
+.stage {
+  --u: min(1vw, 1.6vh, 24px);
+}
 .layer--word {
-  top: clamp(110px, 21vh, 230px);
+  /* the bottom of the name sits just under the villa's roof line */
+  bottom: calc(35.9 * var(--u) - 6vh);
   left: 0;
   right: 0;
   display: flex;
@@ -141,7 +147,7 @@ em {
   margin: 0;
   overflow: hidden;
   padding: 0 0.04em 0.02em;
-  font: 800 clamp(84px, 19.5vw, 360px) / 0.86 var(--sans);
+  font: 800 calc(19.5 * var(--u)) / 0.86 var(--sans);
   letter-spacing: -0.045em;
   white-space: nowrap;
   color: #fff;
@@ -174,8 +180,8 @@ em {
 .layer--villa {
   left: 50%;
   bottom: -6vh;
-  width: min(80vw, 1400px);
-  margin-left: calc(min(80vw, 1400px) / -2);
+  width: calc(80 * var(--u));
+  margin-left: calc(-40 * var(--u));
   transform-origin: 50% 100%;
 }
 .layer--villa img {
@@ -275,6 +281,7 @@ em {
   .layer--word {
     z-index: 2;
     top: max(104px, 15vh);
+    bottom: auto;
   }
   .layer--villa {
     z-index: 3;
