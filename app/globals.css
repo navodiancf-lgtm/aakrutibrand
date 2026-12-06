@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
-/* Brand tokens (CLAUDE.md 3.1) */
+/* Brand tokens (CLAUDE.md 3.1): the logo file's own colours */
 :root {
-  --yellow: #fbed21;
-  --orange: #faaf3b;
-  --teal: #44c0c6;
+  --yellow: #fff200;
+  --orange: #fbb03b;
+  --teal: #02d3d3;
   --cyan: #02d3d3;
-  --grey: #676767;
+  --grey: #666666;
   --ink: #2e2e2e;
   --cloud: #f4f4f2;
   --line: #e3e3e0;
@@ -14,16 +14,16 @@
 }
 
 @theme {
-  --color-aakruti-yellow: #fbed21;
-  --color-aakruti-orange: #faaf3b;
-  --color-aakruti-teal: #44c0c6;
+  --color-aakruti-yellow: #fff200;
+  --color-aakruti-orange: #fbb03b;
+  --color-aakruti-teal: #02d3d3;
   --color-aakruti-cyan: #02d3d3;
-  --color-aakruti-grey: #676767;
+  --color-aakruti-grey: #666666;
   --color-aakruti-ink: #2e2e2e;
   --color-aakruti-cloud: #f4f4f2;
   --color-aakruti-line: #e3e3e0;
-  /* darker teal for small text on white (AA) */
-  --color-aakruti-teal-ink: #1f7f84;
+  /* darker cyan for small text on white or cloud (5.2:1 / 4.7:1, AA) */
+  --color-aakruti-teal-ink: #007a7a;
 
   --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-urbanist), var(--font-outfit), ui-sans-serif, sans-serif;

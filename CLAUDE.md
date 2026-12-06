@@ -42,29 +42,31 @@ Do not add other stats, awards, testimonials or client quotes unless the owner p
 
 | Token | Name | HEX | RGB | Use |
 |---|---|---|---|---|
-| `--yellow` | Spark Yellow | `#FBED21` | 251 237 33 | Highlights, accents. Text on it = Ink, never white |
-| `--orange` | Energy Orange | `#FAAF3B` | 250 175 59 | CTAs, key words, warmth |
-| `--teal` | Trust Teal | `#44C0C6` | 68 192 198 | Links, numbers, secondary headlines |
-| `--grey` | Aakruti Grey | `#676767` | 103 103 103 | Wordmark, section headings |
+| `--yellow` | Spark Yellow | `#FFF200` | 255 242 0 | Highlights, accents. Text on it = Ink, never white |
+| `--orange` | Energy Orange | `#FBB03B` | 251 176 59 | CTAs, key words, warmth |
+| `--teal` | Trust Cyan | `#02D3D3` | 2 211 211 | Links, numbers, secondary headlines (the "u" drop in the logo) |
+| `--teal-ink` | Deep Cyan | `#007A7A` | 0 122 122 | Small cyan text on white/Cloud (AA). Never use `#02D3D3` for text on white |
+| `--grey` | Aakruti Grey | `#666666` | 102 102 102 | Wordmark, section headings |
 | `--ink` | Ink | `#2E2E2E` | 46 46 46 | Body text, dark backgrounds |
-| `--cyan` | Pop Cyan | `#02D3D3` | 2 211 211 | Hero accent only ("Brands"). Sparingly |
+| `--cyan` | Pop Cyan | `#02D3D3` | 2 211 211 | Same as Trust Cyan; hero accent ("Brands") |
 | `--cloud` | Cloud | `#F4F4F2` | — | Light panels |
 | `--line` | Line | `#E3E3E0` | — | Borders, dividers |
 
+Since Dec 2026 the website uses the logo file's own colours (owner's request); older material may show the earlier yellow `#FBED21`, orange `#FAAF3B` and teal `#44C0C6`.
 Balance: white ~55%, ink/grey ~20%, teal ~10%, orange ~8%, yellow ~7%.
 The three drop colours always appear together in the order **yellow → orange → teal**.
 
 ```css
 :root{
-  --yellow:#FBED21; --orange:#FAAF3B; --teal:#44C0C6; --cyan:#02D3D3;
-  --grey:#676767; --ink:#2E2E2E; --cloud:#F4F4F2; --line:#E3E3E0; --white:#FFFFFF;
+  --yellow:#FFF200; --orange:#FBB03B; --teal:#02D3D3; --teal-ink:#007A7A; --cyan:#02D3D3;
+  --grey:#666666; --ink:#2E2E2E; --cloud:#F4F4F2; --line:#E3E3E0; --white:#FFFFFF;
 }
 ```
 
 ```js
 // tailwind.config theme.extend.colors
-aakruti: { yellow:'#FBED21', orange:'#FAAF3B', teal:'#44C0C6', cyan:'#02D3D3',
-           grey:'#676767', ink:'#2E2E2E', cloud:'#F4F4F2', line:'#E3E3E0' }
+aakruti: { yellow:'#FFF200', orange:'#FBB03B', teal:'#02D3D3', 'teal-ink':'#007A7A', cyan:'#02D3D3',
+           grey:'#666666', ink:'#2E2E2E', cloud:'#F4F4F2', line:'#E3E3E0' }
 ```
 
 ### 3.2 Typography
@@ -79,11 +81,11 @@ aakruti: { yellow:'#FBED21', orange:'#FAAF3B', teal:'#44C0C6', cyan:'#02D3D3',
 ### 3.3 Logo
 
 - Lowercase rounded wordmark "aakruti" in Aakruti Grey with "branding" in light, widely spaced letters below.
-- Three colour drops fill the letter counters: **yellow** (1st "a") = spark, **orange** (2nd "a") = energy, **teal** ("u") = trust.
+- Three colour drops fill the letter counters: **yellow** (1st "a") = spark, **orange** (2nd "a") = energy, **cyan** ("u") = trust.
 - Versions: full colour on white (primary) · white on Ink (reversed) · full colour on Cloud.
 - Clear space = height of the letter "a" on all sides. Min size: 120px wide (digital), 30mm (print). Below that, drop "branding".
 - **Never:** stretch, rotate, recolour, add effects or place on busy backgrounds. Never re-type the logo in a font.
-- **On the website:** `public/brand/aakruti-logo.svg` (owner's SVG export, cropped to the artwork), `aakruti-logo-white.svg` (reversed, for Ink). Note: the logo file uses its own fills (yellow `#FFF200`, orange `#FBB03B`, cyan `#02D3D3` in the "u", grey `#666`); keep them as supplied.
+- **On the website:** `public/brand/aakruti-logo.svg` (owner's SVG export, cropped to the artwork), `aakruti-logo-white.svg` (reversed, for Ink). The site palette now matches the logo's fills.
 - **Source files (owner's PC):** `D:\Work\Aakruti\Logo\` → `Aakruti Logo.ai`, `Aakruti Logo.pdf` (vector; export SVG from here), `Aakruti-Logo.png`, `01.ai`, `Whatsapp cover.psd`.
 - Existing website images: `D:\Work\Aakruti\Website\` → `desktop-image.jpg/.psd/.webp`, `mobile-image.jpg/.psd`, `wallpaper.jpg/.psd`, `wallpaper 2.jpg/.psd`. Check with the owner before using.
 
