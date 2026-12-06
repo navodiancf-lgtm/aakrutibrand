@@ -6,14 +6,58 @@ at 900px for phones) and live in `concepts/<site>/public/img/` and `/video/`.
 Rules for any new asset: no text, no logos, no watermarks, no real brands or landmarks, photoreal, same light within one site.
 
 ### Sharpness
-- **Send originals as a ZIP (or a Drive link), not as pictures in the chat.** Pictures pasted into the chat arrive
-  shrunk to about 1.5 megapixels (1672x941 for 16:9); videos and ZIP files arrive untouched.
+- **The limit is the image tool, not the upload.** The owner's Drive originals (Dec 2026) are exactly the size of the
+  pictures sent in the chat: 1672x941 for 16:9, 1536x1024 for 3:2, 1254x1254 for 1:1. Re-encoding the site files from
+  those PNGs gains only 1 to 3 dB, which the eye does not see, so it was not deployed. Sharper pages need bigger
+  pictures (see "Sharper set" below). A Drive link or ZIP is still the best way to send them.
 - Export every image at the highest resolution the tool offers. A full-screen 16:9 picture needs about 2560px wide to be
   sharp on a 1920 screen, and phones crop the middle of it, so height matters as much as width.
 - `node tools/prep-images.cjs <folder>` (with `NODE_PATH=../node_modules`) turns a folder of originals named like the
   uploads (11.webp, 24.png ...) into the site files: WebP up to 2560px is copied as it is, anything bigger is scaled to
   2560px, and a 900px `-sm` copy is made for phones.
 - Zooms in the pages are kept small (1.05 to 1.3x), because a still has no extra detail to zoom into.
+
+## Sharper set (asked for Dec 2026, not received yet)
+Why pages still look soft: a 1672x941 picture is stretched about 1.2x across a 1920 screen, and on a phone (portrait,
+3x pixels) its 941px height is stretched to about 2500px, roughly 2.7x. Two fixes, both needed:
+1. **Bigger files.** Make them in Google Flow (Nano Banana Pro) and download at 2K (4K if the plan offers it). The
+   ChatGPT web app gives about 1672x941 for 16:9 even when 4K is asked for. Send one test picture first and check its
+   pixel size before making the rest.
+2. **A portrait copy for phones.** Each full-screen picture as 16:9 for screens and 9:16 for phones; the page switches by
+   orientation with `<picture>` (to be added when the files arrive). A 9:16 picture is sharp on a phone even at 1K.
+
+How to make them: upload the current site picture to Flow as a reference image, set the aspect ratio, and use this prompt
+with the subject filled in. This keeps the look the page was designed around; the cut-outs and `mist.webp` are left
+alone because they must match the villa cut-out set and the first frame of the Sahrova film.
+
+> Use the uploaded image as the reference. Recreate the same scene as a {16:9 landscape | 9:16 vertical} frame: same
+> camera height and angle, same light, colours, materials and furniture. Keep {subject} in the centre of the frame.
+> Where the new frame is taller or wider than the reference, extend the scene naturally ({extend}). Photoreal
+> architectural photography, crisp fine detail, sharp focus everywhere, no people, no text, no logos, no watermark.
+
+| Name for Drive | Reference (site file) | {subject} | {extend} | Sizes |
+|---|---|---|---|---|
+| `verandor-hero` | `verandor/img/hero.webp` | the glowing glass living room of the villa, with its reflection in the pool below | more blue-hour sky above, more still pool water below | 16:9, 9:16 |
+| `verandor-interior` | `verandor/img/interior.webp` | the sofa and round coffee table under the brass pendants | more ceiling with the pendants above, more oak floor and rug below | 16:9, 9:16 |
+| `verandor-terrace` | `verandor/img/terrace.webp` | the round fire pit | more night sky above, more stone floor below | 16:9, 9:16 |
+| `verandor-stone` | `verandor/img/stone.webp` | the travertine grain, filling the whole frame | more of the same stone surface | 16:9, 9:16 |
+| `verandor-oak` | `verandor/img/oak.webp` | the oak grain, filling the whole frame | more of the same oak surface | 16:9, 9:16 |
+| `verandor-brass` | `verandor/img/brass.webp` | the brushed brass edge | more of the dark surroundings and warm candle glow | 16:9, 9:16 |
+| `sahrova-crown` | `sahrova/img/crown.webp` | the long stone dining table with the olive trees, sun on the horizon | more sunrise sky above, more stone terrace below | 16:9, 9:16 |
+| `sahrova-dune` | `sahrova/img/dune.webp` | the sofa beside the edge of the plunge pool, dunes in the mist beyond | more sky above, more pool deck below | 16:9, 9:16 |
+| `sahrova-sky-loft` | `sahrova/img/sky-loft.webp` | the sofa in front of the tall glass wall, dunes in the mist outside | more double-height ceiling above, more stone floor below | 16:9, 9:16 |
+| `sahrova-dusk` | `sahrova/img/dusk.webp` | the twisting tower, its full height visible | more dusk sky above, more dunes below | 16:9, 9:16 |
+| `sahrova-lounge` | `sahrova/img/lounge.webp` | the tall window with the olive tree in front of it | more ceiling above, more floor below | 9:16 only (arch) |
+| `lumarah-interior` | `lumarah/img/interior.webp` | the sofa in front of the glass wall to the pool and palms | more double-height ceiling above, more travertine floor below | 16:9, 9:16 |
+
+Name the downloads `<name>-16x9.png` and `<name>-9x16.png` and put them in one Drive folder.
+Left as they are: `lumarah/img/sky.webp` (a soft gradient shows no stretch), the villa cards (shown at card size), the
+villa and palm cut-outs, `lifestyle.webp`, `mist.webp`.
+
+Sahrova film on phones: the phone frames are a 608px-wide centre crop of the 16:9 film. For a sharp phone version,
+make a 9:16 first frame from `mist.webp` with the prompt above (subject: "the distant tower, exactly in the centre",
+extend: "more sky above, more rippled sand below"), then in Flow image-to-video, 9:16, 8 to 10 s, with prompt #2 of the
+Sahrova table. The desktop film stays as it is (it is already shown at its own 1080p).
 
 ## Sahrova (desert tower in mist): all in
 The page is built around the owner's drone flythrough, scrubbed by the scroll on a canvas, plus five stills.
