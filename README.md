@@ -56,6 +56,25 @@ plays the tri-stripe sweep on each page change. Asset paths are root-absolute (`
 - Work: clip-path reveals with inner parallax, filterable film wall with hover previews and a player, scrolling social columns, stacking app cards
 - Clients: marquees that speed up and skew with scroll velocity
 
+## Dubai concept sites (`concepts/`)
+
+Three pitch websites for fictional Dubai projects, a separate Vite project (three.js, GSAP, Lenis). Each page carries a
+"Concept design by Aakruti Branding · not a real project" badge, is `noindex`, shows no prices and ends on WhatsApp.
+
+| Concept | Idea | Live |
+|---|---|---|
+| Sahrova | 3D desert tower, WebGL flythrough on scroll | https://sahrova-concept.vercel.app |
+| Lumarah | giant name behind a villa, layered parallax, live palm frond | https://lumarah-concept.vercel.app |
+| Verandor | dark and cinematic, scroll walks through the glass doors | https://verandor-concept.vercel.app |
+
+```bash
+cd concepts && npm install && npm run build   # dist/<slug>/ for each concept
+npm run smoke                                 # checks the build at 360, 768, 1440 and reduced motion
+```
+
+Deploy: copy `dist/<slug>` to a folder named `<slug>-concept` and run `vercel deploy --prod` there (one Vercel project
+each). Assets and their prompts: `concepts/IMAGE-PROMPTS.md`.
+
 ## To do with the owner
 
 - Aakruti's LinkedIn (address, hours, Instagram and Facebook are in)

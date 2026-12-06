@@ -1,6 +1,7 @@
 // Smoke test for the three concept sites. Run after `npm run build`:
 //   node smoke.mjs              (serves dist/ itself)
-//   node smoke.mjs https://x/   (checks deployed copies; pass a base URL whose /<slug>/ paths exist)
+//   node smoke.mjs https://x/                          (deployed copies under https://x/<slug>/)
+//   node smoke.mjs "https://{slug}-concept.vercel.app/"  (one deployment per concept)
 // Uses the Playwright that the main site already installs (resolved from the repo root).
 import { chromium } from "@playwright/test";
 import { createServer } from "node:http";
@@ -46,7 +47,7 @@ for (const slug of SLUGS) {
       page.on("pageerror", (e) => errors.push(e.message));
       page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
       page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
-      await page.goto(`${base}${slug}/`, { waitUntil: "networkidle" });
+      await page.goto(base.includes("{slug}") ? base.replace("{slug}", slug) : `${base}${slug}/`, { waitUntil: "networkidle" });
       await page.waitForTimeout(2500);
       // scroll through the whole page with the wheel (smooth scroll listens to it), then check again
       for (let i = 0; i < 80; i++) {
