@@ -67,6 +67,7 @@ const jsonLd = {
   telephone: "+91-97148-46982",
   email: company.email,
   image: `${siteUrl}/og.png`,
+  logo: `${siteUrl}/brand/aakruti-logo.png`,
   address: {
     "@type": "PostalAddress",
     streetAddress: company.street,

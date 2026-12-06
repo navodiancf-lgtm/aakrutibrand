@@ -26,7 +26,7 @@ export default function Footer() {
     <footer ref={root} className="relative overflow-hidden border-t border-white/10 bg-aakruti-ink pt-16 text-white">
       <div className="mx-auto grid max-w-[1240px] gap-10 px-5 md:grid-cols-[1.2fr_1fr_1fr] md:px-8">
         <div>
-          <BrandMark inverse />
+          <BrandMark inverse width={168} />
           <p className="mt-5 max-w-xs text-white/60">
             We don&apos;t create Brands, We build Legacies. A branding, design, film and digital studio in Vadodara.
           </p>

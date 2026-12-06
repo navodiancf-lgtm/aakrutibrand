@@ -41,6 +41,7 @@ plays the tri-stripe sweep on each page change. Asset paths are root-absolute (`
 | `public/films` | `fNN.webp` poster · `fNN-p.mp4` 4s hover preview · `fNN.mp4` full film (854px, H.264) |
 | `public/social` | Instagram creatives per client |
 | `public/apps` | Website & software screenshots |
+| `public/brand` | Official logo: `aakruti-logo.svg` (colour), `aakruti-logo-white.svg` (on Ink), `aakruti-logo.png` (schema). Favicon `app/icon.svg` and `app/apple-icon.png` use the first "a" of the logo |
 
 ## Scroll motion
 
@@ -55,6 +56,5 @@ plays the tri-stripe sweep on each page change. Asset paths are root-absolute (`
 
 ## To do with the owner
 
-- Official logo SVG → `/public/brand/aakruti-logo.svg`, then swap `BrandMark` in `components/Brand.tsx`
 - Aakruti's LinkedIn (address, hours, Instagram and Facebook are in)
 - Set `NEXT_PUBLIC_SITE_URL` once the domain is live (and use it instead of `build:vercel`)

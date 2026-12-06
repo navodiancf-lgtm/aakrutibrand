@@ -489,3 +489,22 @@ test("every 'Visit live' product link responds", async ({ request }) => {
     expect(r.status(), p.link).toBeLessThan(400);
   }
 });
+
+test("official logo: header and footer use the SVG at 120px or wider; favicon and schema logo are set", async ({ page }) => {
+  for (const width of [360, 1440]) {
+    await page.setViewportSize({ width, height: 860 });
+    await page.goto("./", { waitUntil: "networkidle" });
+    for (const [sel, file] of [["header img", "/brand/aakruti-logo.svg"], ["footer img[alt='Aakruti Branding']", "/brand/aakruti-logo-white.svg"]]) {
+      const img = page.locator(sel).first();
+      await expect(img).toHaveAttribute("src", file);
+      const [w, natural] = await img.evaluate((i: HTMLImageElement) => [i.getBoundingClientRect().width, i.naturalWidth]);
+      expect(natural, `${file} loaded`).toBeGreaterThan(0);
+      expect(w, `${sel} at ${width}px`).toBeGreaterThanOrEqual(120);
+    }
+  }
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", /icon\.svg/);
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
+  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
+  expect(ld.logo).toMatch(/\/brand\/aakruti-logo\.png$/);
+  expect((await page.request.get(new URL(ld.logo).pathname)).ok()).toBe(true);
+});

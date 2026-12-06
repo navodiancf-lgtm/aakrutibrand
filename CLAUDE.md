@@ -83,6 +83,7 @@ aakruti: { yellow:'#FBED21', orange:'#FAAF3B', teal:'#44C0C6', cyan:'#02D3D3',
 - Versions: full colour on white (primary) · white on Ink (reversed) · full colour on Cloud.
 - Clear space = height of the letter "a" on all sides. Min size: 120px wide (digital), 30mm (print). Below that, drop "branding".
 - **Never:** stretch, rotate, recolour, add effects or place on busy backgrounds. Never re-type the logo in a font.
+- **On the website:** `public/brand/aakruti-logo.svg` (owner's SVG export, cropped to the artwork), `aakruti-logo-white.svg` (reversed, for Ink). Note: the logo file uses its own fills (yellow `#FFF200`, orange `#FBB03B`, cyan `#02D3D3` in the "u", grey `#666`); keep them as supplied.
 - **Source files (owner's PC):** `D:\Work\Aakruti\Logo\` → `Aakruti Logo.ai`, `Aakruti Logo.pdf` (vector; export SVG from here), `Aakruti-Logo.png`, `01.ai`, `Whatsapp cover.psd`.
 - Existing website images: `D:\Work\Aakruti\Website\` → `desktop-image.jpg/.psd/.webp`, `mobile-image.jpg/.psd`, `wallpaper.jpg/.psd`, `wallpaper 2.jpg/.psd`. Check with the owner before using.
 

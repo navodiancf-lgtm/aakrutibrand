@@ -1,9 +1,8 @@
-// Reusable brand bits: tri-stripe, drops and the logo slot.
+// Reusable brand bits: tri-stripe, drops and the official logo.
 //
-// LOGO: the official wordmark lives on the owner's PC (D:\Work\Aakruti\Logo\Aakruti Logo.ai).
-// CLAUDE.md forbids re-typing the logo in a font, so until the SVG export is added at
-// /public/brand/aakruti-logo.svg this renders a neutral name lock-up (three drops + studio name),
-// not an imitation of the wordmark. Swap <BrandMark/> to an <img> of the SVG once it arrives.
+// LOGO: /public/brand/aakruti-logo.svg is the owner's Illustrator export (Aakruti Logo.ai),
+// cropped to the artwork and otherwise untouched. aakruti-logo-white.svg is the reversed version
+// for Ink backgrounds (white wordmark, drops keep their colours). Never re-type or recolour it.
 
 export function TriStripe({ className = "", width = 132 }: { className?: string; width?: number }) {
   return (
@@ -25,21 +24,21 @@ export function Drops({ size = 10, className = "" }: { size?: number; className?
   );
 }
 
-export function BrandMark({ inverse = false }: { inverse?: boolean }) {
+// logo artwork is 876 x 336 (2.607 : 1); CLAUDE.md keeps it at 120px wide or more with "branding"
+const LOGO_RATIO = 876 / 336;
+
+export function BrandMark({ inverse = false, width = 128, className = "" }: { inverse?: boolean; width?: number; className?: string }) {
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <Drops size={12} />
-      <span className="flex flex-col leading-none">
-        <span className={`text-[19px] font-semibold tracking-tight ${inverse ? "text-white" : "text-aakruti-grey"}`}>
-          Aakruti
-        </span>
-        <span
-          className={`mt-1 text-[9px] font-light uppercase tracking-[0.42em] ${inverse ? "text-white/70" : "text-aakruti-grey"}`}
-        >
-          Branding
-        </span>
-      </span>
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={inverse ? "/brand/aakruti-logo-white.svg" : "/brand/aakruti-logo.svg"}
+      alt="Aakruti Branding"
+      width={width}
+      height={Math.round(width / LOGO_RATIO)}
+      decoding="async"
+      className={`block h-auto max-w-none ${className}`}
+      style={{ width }}
+    />
   );
 }
 
