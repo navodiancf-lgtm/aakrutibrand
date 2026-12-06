@@ -44,11 +44,26 @@ for (const slug of SLUGS) {
       const tag = `${slug} ${w}x${h}${motion === "reduce" ? " reduced" : ""}`;
       const page = await browser.newPage({ viewport: { width: w, height: h }, reducedMotion: motion });
       const errors = [];
+      const frameRequests = [];
+      page.on("request", (q) => /\/frames\//.test(q.url()) && frameRequests.push(q.url()));
       page.on("pageerror", (e) => errors.push(e.message));
       page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
       page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
       await page.goto(base.includes("{slug}") ? base.replace("{slug}", slug) : `${base}${slug}/`, { waitUntil: "networkidle" });
       await page.waitForTimeout(2500);
+      // Sahrova: the film must move with the scroll inside its pin (a frame well past the first one)
+      let filmMid = null;
+      if (slug === "sahrova" && motion === "no-preference") {
+        for (let i = 0; i < 4; i++) {
+          await page.mouse.wheel(0, 500);
+          await page.waitForTimeout(250);
+        }
+        await page.waitForTimeout(900);
+        filmMid = await page.evaluate(() => {
+          const c = document.querySelector("[data-film-canvas]");
+          return { frame: +(c?.dataset.frame ?? -1), live: !!c?.classList.contains("is-live"), pinned: scrollY < innerHeight * 3 };
+        });
+      }
       // scroll through the whole page with the wheel (smooth scroll listens to it), then check again
       for (let i = 0; i < 80; i++) {
         const done = await page.evaluate(() => innerHeight + scrollY >= document.documentElement.scrollHeight - 4);
@@ -72,7 +87,7 @@ for (const slug of SLUGS) {
           return s.visibility !== "hidden" && +s.opacity > 0.9;
         })(),
         frond: document.querySelector("[data-frond]")?.className ?? null,
-        gl: document.documentElement.classList.contains("no-gl") ? "no-gl" : document.querySelector("#scene") ? "gl" : null,
+        filmEnd: +(document.querySelector("[data-film-canvas]")?.dataset.frame ?? -1),
       }));
       check(!errors.length, `${tag}: errors ${errors.slice(0, 3).join(" | ")}`);
       check(r.overflow <= 0, `${tag}: horizontal overflow ${r.overflow}px`);
@@ -83,7 +98,11 @@ for (const slug of SLUGS) {
       check(!/AED|₹|\bRs\.?\s?\d|\$\s?\d|price[sd]? (from|start)/i.test(r.text), `${tag}: price-like text on page`);
       check(r.enquireVisible, `${tag}: enquiry heading not visible at the end`);
       if (slug === "lumarah" && motion === "no-preference") check(/is-live/.test(r.frond || ""), `${tag}: palm frond video not drawing (${r.frond})`);
-      if (slug === "sahrova") check(r.gl === "gl", `${tag}: WebGL scene not running (${r.gl})`);
+      if (slug === "sahrova" && motion === "no-preference") {
+        check(filmMid?.live && filmMid.pinned && filmMid.frame >= 8, `${tag}: flythrough not scrubbing inside its pin (${JSON.stringify(filmMid)})`);
+        check(r.filmEnd >= 100, `${tag}: flythrough did not reach the crown (frame ${r.filmEnd})`);
+      }
+      if (slug === "sahrova" && motion === "reduce") check(frameRequests.length === 0, `${tag}: reduced motion fetched ${frameRequests.length} film frames`);
       console.log(`${fails.length ? "…" : "ok"} ${tag}`);
       await page.close();
     }

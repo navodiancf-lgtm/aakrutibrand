@@ -58,12 +58,12 @@ plays the tri-stripe sweep on each page change. Asset paths are root-absolute (`
 
 ## Dubai concept sites (`concepts/`)
 
-Three pitch websites for fictional Dubai projects, a separate Vite project (three.js, GSAP, Lenis). Each page carries a
+Three pitch websites for fictional Dubai projects, a separate Vite project (GSAP, Lenis). Each page carries a
 "Concept design by Aakruti Branding · not a real project" badge, is `noindex`, shows no prices and ends on WhatsApp.
 
 | Concept | Idea | Live |
 |---|---|---|
-| Sahrova | 3D desert tower, WebGL flythrough on scroll | https://sahrova-concept.vercel.app |
+| Sahrova | drone flythrough scrubbed by the scroll, then a lift ride up through the residences | https://sahrova-concept.vercel.app |
 | Lumarah | giant name behind a villa, layered parallax, live palm frond | https://lumarah-concept.vercel.app |
 | Verandor | dark and cinematic, scroll walks through the glass doors | https://verandor-concept.vercel.app |
 

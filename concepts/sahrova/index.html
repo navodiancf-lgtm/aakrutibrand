@@ -7,37 +7,18 @@
     <title>Sahrova Residences, Dubai · Concept by Aakruti Branding</title>
     <meta
       name="description"
-      content="Sahrova is a concept website for a fictional desert-edge tower in Dubai, designed by Aakruti Branding to show an immersive 3D scroll experience. Not a real project."
+      content="Sahrova is a concept website for a fictional desert-edge tower in Dubai, designed by Aakruti Branding to show a cinematic scroll experience: fly in with the scroll, then ride up through the residences. Not a real project."
     />
-    <meta name="theme-color" content="#ecE8e1" />
+    <meta name="theme-color" content="#ece4d8" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1b19'/%3E%3Cpath d='M6 22c4-6 8-6 10-3s6 3 10-3' stroke='%23d9b98a' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <canvas id="scene" aria-hidden="true"></canvas>
-    <div class="fallback-bg" aria-hidden="true">
-      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-        <defs>
-          <linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#f3f0ea" />
-            <stop offset="1" stop-color="#ddd5c7" />
-          </linearGradient>
-        </defs>
-        <rect width="1600" height="900" fill="url(#fsky)" />
-        <g fill="#cfc6b6" opacity="0.7">
-          <rect x="980" y="380" width="26" height="300" /><rect x="1020" y="300" width="34" height="380" /><rect x="1064" y="420" width="22" height="260" />
-          <rect x="560" y="440" width="24" height="240" /><rect x="600" y="400" width="30" height="280" />
-        </g>
-        <path d="M790 680 V180 l18 -60 18 60 V680z" fill="#b9ad98" />
-        <path d="M0 700 Q300 600 620 690 T1200 660 T1600 690 V900 H0z" fill="#e2d9c9" />
-        <path d="M0 780 Q420 700 800 770 T1600 760 V900 H0z" fill="#d6cab5" />
-      </svg>
-    </div>
 
     <header class="nav">
       <a class="nav__logo" href="#top" aria-label="Sahrova, back to top">SAHROVA</a>
       <nav aria-label="Sections">
-        <a href="#tower">The tower</a>
+        <a href="#top">The tower</a>
         <a href="#residences">Residences</a>
         <a href="#amenities">Amenities</a>
         <a href="#location">Location</a>
@@ -46,86 +27,182 @@
     </header>
 
     <main id="main">
-      <section id="top" class="hero">
-        <p class="kicker" data-rise>A concept residence · Dubai</p>
-        <h1 class="sr-only">Sahrova Residences, Dubai</h1>
-        <div class="marquee" aria-hidden="true">
-          <div class="marquee__track">
-            <span>SAHROVA</span><span class="dot">·</span><span>RESIDENCES</span><span class="dot">·</span><span>DUBAI</span><span class="dot">·</span>
-            <span>SAHROVA</span><span class="dot">·</span><span>RESIDENCES</span><span class="dot">·</span><span>DUBAI</span><span class="dot">·</span>
+      <!-- The flythrough: the drone film is scrubbed by the scroll, frame by frame, on a canvas.
+           Without motion (or without JS) this is a still, and the three lines read as a short story below it. -->
+      <section id="top" class="film" data-film>
+        <div class="film__stage">
+          <img
+            class="film__still"
+            src="./img/mist.webp"
+            srcset="./img/mist-sm.webp 900w, ./img/mist.webp 1672w"
+            sizes="100vw"
+            alt="The Sahrova tower rising out of the morning mist over the dunes"
+            loading="lazy"
+          />
+          <canvas class="film__canvas" data-film-canvas aria-hidden="true"></canvas>
+          <div class="film__mist" aria-hidden="true"></div>
+
+          <h1 class="sr-only">Sahrova Residences, Dubai</h1>
+          <div class="film__word" aria-hidden="true">
+            <span class="half half--l"><span data-half>SAH</span></span>
+            <span class="half half--r"><span data-half>ROVA</span></span>
+          </div>
+          <div class="film__hud">
+            <p class="film__kicker" data-hero>A concept residence · Dubai</p>
+            <p class="film__line" data-hero>Where the desert <em>meets</em> the sky.</p>
+            <p class="scrollcue" data-hero aria-hidden="true"><span>Scroll to fly in</span><i></i></p>
+          </div>
+
+          <div class="altimeter" aria-hidden="true">
+            <ol>
+              <li data-alt="2">Crown</li>
+              <li data-alt="1">Mist</li>
+              <li data-alt="0">Dunes</li>
+            </ol>
+            <i class="altimeter__fill"></i>
           </div>
         </div>
-        <p class="hero__line" data-rise>Where the desert <em>meets</em> the sky.</p>
-        <a class="scrollcue" href="#tower"><span>Scroll to enter</span><i aria-hidden="true"></i></a>
+
+        <div class="film__beats">
+          <div class="beat beat--l" data-beat>
+            <p class="eyebrow">01 · The tower</p>
+            <h2 class="display" data-chars>Immersive.</h2>
+            <p class="lede">A tower that rises out of the dunes, wrapped in mist at dawn and gold at dusk.</p>
+          </div>
+          <div class="beat beat--r" data-beat>
+            <p class="eyebrow">02 · The turn</p>
+            <h2 class="title" data-chars>Every floor turns toward the sun.</h2>
+            <p class="lede">Each level sits a few degrees round from the one below, so no two homes see the same horizon.</p>
+          </div>
+          <div class="beat beat--l" data-beat>
+            <p class="eyebrow">03 · The crown</p>
+            <h2 class="title" data-chars>Live above the mist.</h2>
+            <p class="lede">At dawn the desert fills with cloud. From the top floors, you watch it burn away.</p>
+          </div>
+        </div>
       </section>
 
-      <section id="tower" class="panel panel--center">
-        <p class="eyebrow" data-rise>01 · The tower</p>
-        <h2 class="display" data-split>Immersive.</h2>
-        <p class="lede" data-rise>
-          A tower that rises out of the dunes, wrapped in mist at dawn and gold at dusk. Every floor turns a little more toward the
-          sun, so no two homes see the same horizon.
-        </p>
-      </section>
+      <section id="residences" class="res">
+        <header class="res__head">
+          <p class="eyebrow" data-rise>04 · Residences</p>
+          <h2 class="title" data-words>Three ways to live above the sand.</h2>
+          <p class="lede" data-rise>Ride up through the tower. At every level the doors open on a different way of living.</p>
+        </header>
 
-      <section class="panel panel--left">
-        <p class="eyebrow" data-rise>02 · The arrival</p>
-        <h2 class="title" data-split-words>Leave the city behind the dune.</h2>
-        <p class="lede" data-rise>
-          A long, quiet road through the sand. Then the gate, the palms and the lobby lit like late afternoon, all year round.
-        </p>
-      </section>
-
-      <section id="residences" class="panel panel--wide">
-        <p class="eyebrow" data-rise>03 · Residences</p>
-        <h2 class="title" data-split-words>Three ways to live above the sand.</h2>
-        <ul class="cards">
-          <li class="card" data-card>
-            <span class="card__n">I</span>
-            <h3>Sky Lofts</h3>
-            <p>Double-height living rooms with a wall of glass facing the dunes.</p>
-            <span class="card__meta">1 &amp; 2 bedrooms</span>
-          </li>
-          <li class="card" data-card>
-            <span class="card__n">II</span>
-            <h3>Dune Residences</h3>
-            <p>Wide family homes with a wrap-around terrace and a private plunge pool.</p>
-            <span class="card__meta">3 &amp; 4 bedrooms</span>
-          </li>
-          <li class="card" data-card>
-            <span class="card__n">III</span>
-            <h3>Crown Penthouses</h3>
-            <p>The top floors, open on every side, with a roof garden under the stars.</p>
-            <span class="card__meta">Penthouses</span>
-          </li>
-        </ul>
+        <div class="lift" data-lift>
+          <article class="floor" data-floor>
+            <img
+              class="floor__img"
+              src="./img/dune.webp"
+              srcset="./img/dune-sm.webp 900w, ./img/dune.webp 1672w"
+              sizes="100vw"
+              alt="A residence terrace with a sofa, sun loungers and an infinity pool looking out over the dunes at sunset"
+              loading="lazy"
+              style="--pos: 62% 50%"
+            />
+            <div class="floor__card">
+              <p class="floor__level"><span class="floor__n">I</span> Lower levels</p>
+              <h3>Dune Residences</h3>
+              <p>Wide family homes with a wrap-around terrace and a pool that runs to the edge of the view.</p>
+              <span class="floor__meta">3 &amp; 4 bedrooms</span>
+            </div>
+          </article>
+          <article class="floor" data-floor>
+            <img
+              class="floor__img"
+              src="./img/sky-loft.webp"
+              srcset="./img/sky-loft-sm.webp 900w, ./img/sky-loft.webp 1671w"
+              sizes="100vw"
+              alt="A double-height living room with a wall of glass facing the desert at sunrise, an olive tree by the window"
+              loading="lazy"
+              style="--pos: 34% 50%"
+            />
+            <div class="floor__card">
+              <p class="floor__level"><span class="floor__n">II</span> Middle levels</p>
+              <h3>Sky Lofts</h3>
+              <p>Double-height living rooms with a wall of glass facing the dunes.</p>
+              <span class="floor__meta">1 &amp; 2 bedrooms</span>
+            </div>
+          </article>
+          <article class="floor" data-floor>
+            <img
+              class="floor__img"
+              src="./img/crown.webp"
+              srcset="./img/crown-sm.webp 900w, ./img/crown.webp 1671w"
+              sizes="100vw"
+              alt="A roof garden with olive trees and a long dining table, the sun rising over a sea of mist"
+              loading="lazy"
+              style="--pos: 30% 50%"
+            />
+            <div class="floor__card">
+              <p class="floor__level"><span class="floor__n">III</span> Top floors</p>
+              <h3>Crown Penthouses</h3>
+              <p>The top floors, open on every side, with a roof garden for long breakfasts above the clouds.</p>
+              <span class="floor__meta">Penthouses</span>
+            </div>
+          </article>
+          <i class="lift__seam" aria-hidden="true"></i>
+          <div class="lift__rail" aria-hidden="true">
+            <div class="lift__track">
+              <ol>
+                <li data-stop="2">Crown</li>
+                <li data-stop="1">Sky</li>
+                <li data-stop="0">Dune</li>
+              </ol>
+              <i class="lift__car"></i>
+            </div>
+          </div>
+        </div>
         <p class="note">Prices and availability on request.</p>
       </section>
 
-      <section id="amenities" class="panel panel--right">
-        <p class="eyebrow" data-rise>04 · Amenities</p>
-        <h2 class="title" data-split-words>Slow days, by design.</h2>
-        <ol class="list">
-          <li data-li><span>01</span>Infinity pool on the edge of the dunes</li>
-          <li data-li><span>02</span>Desert observatory on the roof</li>
-          <li data-li><span>03</span>Spa, hammam and cold plunge</li>
-          <li data-li><span>04</span>Residents' lounge and private cinema</li>
-          <li data-li><span>05</span>Shaded walks through a palm garden</li>
-        </ol>
+      <section id="amenities" class="amen">
+        <figure class="amen__arch" data-arch>
+          <img
+            src="./img/lounge.webp"
+            srcset="./img/lounge-sm.webp 900w, ./img/lounge.webp 1671w"
+            sizes="(max-width: 860px) 100vw, 40vw"
+            alt="Morning sun through a tall glass wall over the dunes, an olive tree beside a white armchair"
+            loading="lazy"
+          />
+        </figure>
+        <div class="amen__copy">
+          <p class="eyebrow" data-rise>05 · Amenities</p>
+          <h2 class="title" data-words>Slow days, by design.</h2>
+          <ol class="list">
+            <li data-li><span>01</span>Infinity pool on the edge of the dunes</li>
+            <li data-li><span>02</span>Desert observatory on the roof</li>
+            <li data-li><span>03</span>Spa, hammam and cold plunge</li>
+            <li data-li><span>04</span>Residents' lounge and private cinema</li>
+            <li data-li><span>05</span>Shaded walks through a palm garden</li>
+          </ol>
+        </div>
       </section>
 
-      <section id="location" class="panel panel--center">
-        <p class="eyebrow" data-rise>05 · Location</p>
-        <h2 class="display display--sm" data-split>Between city &amp; sand.</h2>
-        <p class="lede" data-rise>Close enough for the skyline at night. Far enough for silence in the morning.</p>
+      <section id="location" class="loc">
+        <div class="loc__frame">
+          <img
+            class="loc__img"
+            src="./img/dusk.webp"
+            srcset="./img/dusk-sm.webp 900w, ./img/dusk.webp 1672w"
+            sizes="100vw"
+            alt="The Sahrova tower at dusk, its terraces lit gold, with city lights on the far horizon"
+            loading="lazy"
+          />
+        </div>
+        <div class="loc__copy">
+          <p class="eyebrow" data-rise>06 · Location</p>
+          <h2 class="display display--sm" data-chars>Between city &amp; sand.</h2>
+          <p class="lede" data-rise>Close enough for the skyline at night. Far enough for silence in the morning.</p>
+        </div>
       </section>
 
-      <section id="enquire" class="panel panel--end">
+      <section id="enquire" class="enquire">
         <div class="end">
           <p class="eyebrow">Register interest</p>
           <h2 class="title">This could be your project.</h2>
           <p class="lede">
-            Sahrova is a concept by Aakruti Branding: a fictional tower, built to show how an immersive 3D website can sell a launch
+            Sahrova is a concept by Aakruti Branding: a fictional tower, built to show how a cinematic scroll website can sell a launch
             before the first brick is laid.
           </p>
           <a class="btn" data-wa href="#">Talk to Aakruti on WhatsApp</a>
