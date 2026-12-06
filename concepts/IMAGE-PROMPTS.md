@@ -5,11 +5,21 @@ the pictures and clips with ChatGPT and Google Flow from the prompts below; they
 at 900px for phones) and live in `concepts/<site>/public/img/` and `/video/`.
 Rules for any new asset: no text, no logos, no watermarks, no real brands or landmarks, photoreal, same light within one site.
 
+### Sharpness
+- **Send originals as a ZIP (or a Drive link), not as pictures in the chat.** Pictures pasted into the chat arrive
+  shrunk to about 1.5 megapixels (1672x941 for 16:9); videos and ZIP files arrive untouched.
+- Export every image at the highest resolution the tool offers. A full-screen 16:9 picture needs about 2560px wide to be
+  sharp on a 1920 screen, and phones crop the middle of it, so height matters as much as width.
+- `node tools/prep-images.cjs <folder>` (with `NODE_PATH=../node_modules`) turns a folder of originals named like the
+  uploads (11.webp, 24.png ...) into the site files: WebP up to 2560px is copied as it is, anything bigger is scaled to
+  2560px, and a 900px `-sm` copy is made for phones.
+- Zooms in the pages are kept small (1.05 to 1.3x), because a still has no extra detail to zoom into.
+
 ## Sahrova (desert tower in mist): all in
 The page is built around the owner's drone flythrough, scrubbed by the scroll on a canvas, plus five stills.
 The film is cut into 120 WebP frames (every 2nd frame of the 10 s, 24 fps clip, audio dropped):
-`public/frames/d/001-120.webp` at 1600x900 for landscape screens and `public/frames/m/` as a 608x1080 centre crop for
-phones (about 3 MB and 2.4 MB). Reduced motion shows `mist.webp` instead and loads no frames.
+`public/frames/d/001-120.webp` at the clip's own 1920x1080 for landscape screens and `public/frames/m/` as a 608x1080
+centre crop for phones (about 4.4 MB and 2.7 MB). A 9:16 version of the same flight (1080x1920) would make phones sharp. Reduced motion shows `mist.webp` instead and loads no frames.
 
 | File | Where it is used | Prompt used |
 |---|---|---|
@@ -23,8 +33,8 @@ phones (about 3 MB and 2.4 MB). Reduced motion shows `mist.webp` instead and loa
 
 To recut the frames from a new clip:
 ```bash
-ffmpeg -i flythrough.mp4 -an -vf "select=not(mod(n\,2)),scale=1600:900" -fps_mode vfr -c:v libwebp -quality 58 frames/d/%03d.webp
-ffmpeg -i flythrough.mp4 -an -vf "select=not(mod(n\,2)),crop=608:1080:656:0" -fps_mode vfr -c:v libwebp -quality 58 frames/m/%03d.webp
+ffmpeg -i flythrough.mp4 -an -vf "select=not(mod(n\,2))" -fps_mode vfr -c:v libwebp -quality 75 frames/d/%03d.webp
+ffmpeg -i flythrough.mp4 -an -vf "select=not(mod(n\,2)),crop=608:1080:656:0" -fps_mode vfr -c:v libwebp -quality 68 frames/m/%03d.webp
 ```
 `main.js` expects 120 frames; change `COUNT` there if the clip is longer.
 
@@ -61,6 +71,8 @@ Prompts, for reference or for more shots in the same look. Every Sahrova prompt 
 How the frond clip was made web-ready: the 10s green-screen clip was looped with a 1.5s crossfade (8.5s seamless loop),
 keyed with ffmpeg `chromakey=0x1BC140:0.11:0.06` (no despill, it turned the leaves grey), premultiplied, and packed as
 colour on top / alpha mask below in one 1024x1152 video (H.264 for Safari and iPhone, VP9 for the rest, about 1.4MB each).
+The closing palms also have a sharper cut for screens 900px and wider, keyed straight from the 1080p clip:
+`palms-hd.mp4|webm`, 1440x1620 (about 4 MB and 3 MB), fetched only when the last section comes near.
 `lumarah/frond.js` puts the halves back together with a small WebGL shader, so it is transparent on every browser.
 The second clip (two palm crowns) is not used yet.
 
@@ -72,7 +84,8 @@ The second clip (two palm crowns) is not used yet.
 | `img/terrace.webp` | roof terrace at night, fire pit, desert and distant city lights |
 | `img/stone.webp`, `oak.webp`, `brass.webp` | material close-ups |
 
-The walk-through is built from the two stills (zoom into the glass, then a soft iris opens into the living room).
-Optional upgrade: a real push-in clip.
+The walk-through is built from the two stills: a short push toward the glass (1.3x) while the house goes out of focus,
+then a soft iris opens into the living room. A still cannot take a deep zoom without breaking up, so the real upgrade is
+a push-in clip, scrubbed like the Sahrova flythrough:
 - `video/push-in.mp4` (Flow, image-to-video from `hero`, 8s, 16:9, 1080p): one continuous slow dolly push forward through the
   open glass doors into the living room, no cuts, no people, steady camera.

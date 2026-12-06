@@ -31,7 +31,7 @@ function motion() {
   const portrait = innerWidth / innerHeight < 0.62;
   const set = portrait
     ? { dir: "./frames/m", width: 608, height: 1080, tower: 120 }
-    : { dir: "./frames/d", width: 1600, height: 900, tower: 100 };
+    : { dir: "./frames/d", width: 1920, height: 1080, tower: 120 };
   const COUNT = 120;
   const film = filmSequence(document.querySelector("[data-film-canvas]"), {
     ...set,
@@ -131,7 +131,7 @@ function motion() {
     .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: lift, start: "top 80%", end: "top top", scrub: 0.6 } })
     .to(seams[0], { scaleY: 1, duration: 0.25 })
     .to(floors[0], { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power2.inOut" }, 0.25)
-    .fromTo(img(floors[0]), { scale: 1.22 }, { scale: 1, duration: 0.75 }, 0.25)
+    .fromTo(img(floors[0]), { scale: 1.08 }, { scale: 1, duration: 0.75 }, 0.25)
     .to(seams[0], { opacity: 0, duration: 0.1 }, 0.3)
     .to(card(floors[0]), { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 0.8);
 
@@ -158,7 +158,7 @@ function motion() {
       .to(car, { top: `${100 - ((k + 1) * 100) / (floors.length - 1)}%`, duration: 0.7, ease: "power2.inOut" }, at + 0.05)
       .to(img(prev), { scale: 0.94, filter: "brightness(0.55)", duration: 0.6 }, at + 0.3)
       .to(f, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power2.inOut" }, at + 0.3)
-      .fromTo(img(f), { scale: 1.22 }, { scale: 1, duration: 0.7 }, at + 0.3)
+      .fromTo(img(f), { scale: 1.08 }, { scale: 1, duration: 0.7 }, at + 0.3)
       .to(seams[k + 1], { opacity: 0, duration: 0.1 }, at + 0.34)
       .to(card(f), { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, at + 0.76);
   });
@@ -190,7 +190,7 @@ function motion() {
   /* ---------- 4. Location ---------- */
   gsap.fromTo(
     ".loc__img",
-    { scale: 1.22 },
+    { scale: 1.08 },
     { scale: 1, ease: "none", scrollTrigger: { trigger: ".loc", start: "top bottom", end: "bottom bottom", scrub: true } },
   );
   rise(".loc [data-rise]");

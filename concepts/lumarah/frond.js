@@ -14,10 +14,11 @@ void main(){
 
 /**
  * @param {HTMLCanvasElement} canvas
- * @param {{ sources: [string, string][], still: boolean }} opts
+ * @param {{ sources: [string, string][], still: boolean, lazy?: boolean }} opts
+ *   lazy: fetch the clip only when the canvas comes near the screen
  * @returns {boolean} false when it cannot run (the caller hides the layer)
  */
-export function keyedVideo(canvas, { sources, still }) {
+export function keyedVideo(canvas, { sources, still, lazy = false }) {
   const gl = canvas.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false });
   if (!gl) return false;
 
@@ -25,7 +26,8 @@ export function keyedVideo(canvas, { sources, still }) {
   video.muted = true;
   video.loop = true;
   video.playsInline = true;
-  video.preload = "auto";
+  // set before the sources go in: adding a <source> starts loading straight away
+  video.preload = lazy ? "none" : "auto";
   video.setAttribute("muted", "");
   video.setAttribute("playsinline", "");
   for (const [src, type] of sources) {
@@ -36,6 +38,31 @@ export function keyedVideo(canvas, { sources, still }) {
     video.appendChild(s);
   }
   if (!video.children.length) return false;
+  // draw at the clip's own resolution (the colour half), so a sharper clip is not squeezed into a small canvas
+  video.addEventListener("loadedmetadata", () => {
+    const w = video.videoWidth;
+    const h = video.videoHeight / 2;
+    if (w && (canvas.width !== w || canvas.height !== h)) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+  });
+  const begin = () => {
+    const go = () => {
+      video.preload = "auto";
+      video.load();
+    };
+    if (!lazy) return go();
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        near.disconnect();
+        go();
+      },
+      { rootMargin: "120% 0px" },
+    );
+    near.observe(canvas);
+  };
 
   const sh = (type, src) => {
     const s = gl.createShader(type);
@@ -82,7 +109,7 @@ export function keyedVideo(canvas, { sources, still }) {
     // reduced motion: one frame, no movement
     video.addEventListener("loadeddata", () => (video.currentTime = 2), { once: true });
     video.addEventListener("seeked", draw);
-    video.load();
+    begin();
     return true;
   }
 
@@ -111,6 +138,6 @@ export function keyedVideo(canvas, { sources, still }) {
     sync();
   }).observe(canvas);
   document.addEventListener("visibilitychange", sync);
-  video.load();
+  begin();
   return true;
 }

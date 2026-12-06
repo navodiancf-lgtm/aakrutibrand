@@ -29,15 +29,23 @@ const frondOk = keyedVideo(frond, {
 });
 if (!frondOk) frond.classList.add("is-off");
 
-// two palm crowns swaying at the very end, same technique
+// two palm crowns swaying at the very end, same technique; a sharper 1440px cut on bigger screens,
+// fetched only as the section comes near
 const palms = $("[data-palms]");
+const palmsHd = window.innerWidth >= 900;
 if (
   !keyedVideo(palms, {
     still,
-    sources: [
-      ["./video/palms.mp4", 'video/mp4; codecs="avc1.640028"'],
-      ["./video/palms.webm", 'video/webm; codecs="vp9"'],
-    ],
+    lazy: true,
+    sources: palmsHd
+      ? [
+          ["./video/palms-hd.mp4", 'video/mp4; codecs="avc1.640032"'],
+          ["./video/palms-hd.webm", 'video/webm; codecs="vp9"'],
+        ]
+      : [
+          ["./video/palms.mp4", 'video/mp4; codecs="avc1.640028"'],
+          ["./video/palms.webm", 'video/webm; codecs="vp9"'],
+        ],
   })
 )
   palms.classList.add("is-off");
@@ -47,7 +55,7 @@ if (!still) {
   const chars = split($("[data-word]"), "chars");
   const intro = gsap
     .timeline({ paused: true, defaults: { ease: "expo.out" } })
-    .from(".layer--sky img", { scale: 1.22, duration: 2.6 }, 0)
+    .from(".layer--sky img", { scale: 1.08, duration: 2.6 }, 0)
     .from(chars, { yPercent: 110, duration: 1.7, stagger: 0.06 }, 0.15)
     .from(".layer--villa img", { yPercent: 26, opacity: 0, duration: 2 }, 0.3)
     .from(".layer--palm-l img", { xPercent: -45, rotate: -5, transformOrigin: "50% 100%", duration: 2.2 }, 0.25)
@@ -144,7 +152,7 @@ if (!still) {
       });
     });
     cards.forEach((v) =>
-      gsap.fromTo($(".villa__img", v), { scale: 1.15 }, { scale: 1, ease: "none", scrollTrigger: { trigger: v, start: "top bottom", end: "top 20%", scrub: true } }),
+      gsap.fromTo($(".villa__img", v), { scale: 1.06 }, { scale: 1, ease: "none", scrollTrigger: { trigger: v, start: "top bottom", end: "top 20%", scrub: true } }),
     );
   });
 
@@ -156,7 +164,7 @@ if (!still) {
       scrollTrigger: { trigger: frame, start: "top top", end: "+=100%", scrub: 0.7, pin: true, anticipatePin: 1 },
     })
     .fromTo(frame, { clipPath: "inset(16% 20% 16% 20% round 40px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)" }, 0)
-    .fromTo($("img", frame), { scale: 1.32 }, { scale: 1 }, 0)
+    .fromTo($("img", frame), { scale: 1.1 }, { scale: 1 }, 0)
     .from(".inside__copy > *", { y: 50, opacity: 0, stagger: 0.12, duration: 0.4 }, 0.55);
   gsap.from(".facts li", { y: 40, opacity: 0, stagger: 0.12, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".facts", start: "top 85%" } });
 
