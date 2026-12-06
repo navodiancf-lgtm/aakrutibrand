@@ -88,6 +88,11 @@ test("home keeps a budget: at most 10 screens at 1440x900", async ({ page }) => 
   expect(screens).toBeLessThanOrEqual(10);
 });
 
+test("home: the real estate skyline says the ads are team work from before Aakruti", async ({ page }) => {
+  await page.goto("./", { waitUntil: "networkidle" });
+  await expect(page.locator("[data-reel-credit]")).toContainText("created before Aakruti Branding");
+});
+
 test("home hub links to every chapter", async ({ page }) => {
   await page.goto("./", { waitUntil: "networkidle" });
   const hub = page.locator("[data-explore-grid]");

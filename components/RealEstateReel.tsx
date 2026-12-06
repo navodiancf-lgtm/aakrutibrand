@@ -74,6 +74,9 @@ export default function RealEstateReel() {
           </div>
           <p className="max-w-sm text-aakruti-grey">
             Teasers, amenity posts, festive greetings and possession ads that make buyers want to visit the site. Scroll the skyline.
+            <span data-reel-credit className="mt-2 block text-xs text-aakruti-grey">
+              Shown: earlier work by our team, created before Aakruti Branding.
+            </span>
           </p>
         </div>
       </div>
@@ -108,7 +111,7 @@ export default function RealEstateReel() {
             </span>
             <span>
               <span className="block font-display text-4xl font-black uppercase italic leading-none">{total} ads</span>
-              <span className="mt-2 block text-white/70">See every real estate campaign</span>
+              <span className="mt-2 block text-white/70">See every real estate campaign by our team</span>
             </span>
           </Link>
         </div>
