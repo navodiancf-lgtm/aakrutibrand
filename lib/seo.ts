@@ -31,6 +31,12 @@ export const routes = [
   "/work/films/",
   "/work/social/",
   "/work/apps/",
+  "/work/projects/",
+  "/work/projects/truevalue-holidays/",
+  "/work/projects/justnature/",
+  "/work/projects/sahrova/",
+  "/work/projects/lumarah/",
+  "/work/projects/verandor/",
   "/clients/",
   "/contact/",
 ] as const;

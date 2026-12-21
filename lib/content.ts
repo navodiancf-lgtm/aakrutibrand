@@ -54,6 +54,7 @@ export const workPages = [
   { href: "/work/films/", label: "Films & motion", line: "Brand ads, motion graphics, reels, AI cinema" },
   { href: "/work/social/", label: "Social", line: "Feeds we plan, design and run" },
   { href: "/work/apps/", label: "Web & apps", line: "Websites, apps and software, live" },
+  { href: "/work/projects/", label: "Projects", line: "Whole websites, from first scroll to enquiry" },
 ];
 
 export const stats = [
@@ -415,3 +416,165 @@ export const realEstateWork: ReProject[] = [
   },
 ];
 export const reImg = (id: string) => `/realestate/re-${id}.webp`;
+
+// Website case studies (/work/projects/ and /work/projects/<slug>/). Screenshots in /public/projects/<slug>/.
+// No prices in copy or screenshots (CLAUDE.md rule 1). Concept work is always labelled as concept work.
+export type Project = {
+  slug: string;
+  name: string;
+  kind: string; // what it is, said plainly
+  sector: string;
+  place: string;
+  live: string; // host only, opened as https://
+  concept: boolean; // true = pitch or fictional project, not a commissioned site
+  line: string;
+  intro: string[];
+  features: { title: string; text: string }[];
+  shots: { src: string; alt: string }[]; // desktop, first one is the cover
+  mobile: { src: string; alt: string };
+};
+
+const shot = (slug: string, file: string, alt: string) => ({ src: `/projects/${slug}/${file}.webp`, alt });
+
+export const projects: Project[] = [
+  {
+    slug: "truevalue-holidays",
+    name: "TrueValue Holidays",
+    kind: "Website redesign",
+    sector: "Travel",
+    place: "Vadodara, Gujarat",
+    live: "truevalue-holidays.vercel.app",
+    concept: false,
+    line: "A travel site that feels like the trip has already started.",
+    intro: [
+      "TrueValue Holidays is a Vadodara travel brand, travelling since 2015, best known for its Dubai tours. Families come to it for honest advice and packages where nothing is hidden.",
+      "We redesigned the website around that promise: a hero you scroll straight into, seven destinations you flip through like postcards, every package laid out as a ticket, and a WhatsApp button that is never more than a thumb away.",
+    ],
+    features: [
+      { title: "Scroll into Dubai", text: "The hero word is filled with the city. Scroll and you zoom through it into the skyline." },
+      { title: "Seven destinations", text: "Dubai, Bali, Singapore, Vietnam, Goa, Kashmir and Kerala, as cards that open into their packages." },
+      { title: "Packages as tickets", text: "Every itinerary is a ticket that opens the full brochure, dates and day plan." },
+      { title: "Everything included", text: "Eight promises, from premium stays to tour managers, told on a dusk-blue parallax band." },
+      { title: "About and memories", text: "A separate About page with vision and mission, and a wall of real guest photos from the trips." },
+      { title: "Enquiry on WhatsApp", text: "Plan My Trip opens a WhatsApp chat, on every screen and every device." },
+    ],
+    shots: [
+      shot("truevalue-holidays", "d1", "TrueValue Holidays home page: the word Dubai filled with the skyline and a traveller with a backpack"),
+      shot("truevalue-holidays", "d2", "Scrolling through the Dubai skyline at sunset"),
+      shot("truevalue-holidays", "d3", "Why TrueValue section: everything included, nothing hidden"),
+      shot("truevalue-holidays", "d4", "About TrueValue section: your journey begins with trust"),
+      shot("truevalue-holidays", "d5", "Memories wall with guest photos from Dubai trips"),
+    ],
+    mobile: shot("truevalue-holidays", "m1", "TrueValue Holidays home page on a phone"),
+  },
+  {
+    slug: "justnature",
+    name: "Just Nature",
+    kind: "Website redesign concept",
+    sector: "Food & FMCG",
+    place: "India",
+    live: "justnature-pitch.vercel.app",
+    concept: true,
+    line: "Seven cold pressed oils, poured one by one as you scroll.",
+    intro: [
+      "Just Nature makes cold pressed, wood pressed oils by the Kachi Ghani method: no heat, no chemicals, no preservatives. We built this redesign as a pitch, to show how the online store could feel as honest as the oil.",
+      "The page slows down on purpose. Each oil gets the whole screen in its own colour, the process scrolls sideways like a walk through the mill, and the shop is quick: pick a size, add to cart, done.",
+    ],
+    features: [
+      { title: "Parallax hero", text: "Peanuts, sunflowers, almonds and a splash of oil float at different depths around the headline." },
+      { title: "Pour through the range", text: "A pinned showcase where each of the seven oils takes over the screen in its own colour." },
+      { title: "The process, sideways", text: "Four steps of the Kachi Ghani method in a horizontal scroll, with photographs of the farm and the mill." },
+      { title: "A store that is quick", text: "Size chips, add to cart with a fly-to-cart animation, and a cart drawer that opens the live store at checkout." },
+      { title: "Answers up front", text: "Why does cold pressed oil foam? The FAQ answers the questions buyers actually ask." },
+    ],
+    shots: [
+      shot("justnature", "d1", "Just Nature home page: The true taste of Nature, with nuts, seeds and a splash of oil"),
+      shot("justnature", "d2", "Process step one, sourced with care, with a farmer holding groundnuts"),
+      shot("justnature", "d3", "Process step three, no heat and no machine filtration, with oil pouring into a brass bowl"),
+      shot("justnature", "d4", "FAQ section: Why does it fizz?"),
+    ],
+    mobile: shot("justnature", "m1", "Just Nature home page on a phone"),
+  },
+  {
+    slug: "sahrova",
+    name: "Sahrova",
+    kind: "Real estate concept",
+    sector: "Real estate",
+    place: "Dubai (fictional project)",
+    live: "sahrova-concept.vercel.app",
+    concept: true,
+    line: "A tower that rises out of the dunes, and a website you fly into.",
+    intro: [
+      "Sahrova is a fictional residential tower in the Dubai desert. We designed it to show developers how a launch website can sell a building before the first brick is laid.",
+      "The scroll drives a drone flythrough up the twisting tower, then a lift ride through three ways of living, from the dune residences to the crown penthouses.",
+    ],
+    features: [
+      { title: "Drone flythrough", text: "The scroll scrubs a film of the tower rising out of mist and sand." },
+      { title: "Lift ride", text: "Floor buttons take you up through the residences, one way of living per level." },
+      { title: "Amenities and location", text: "Pool, observatory, spa and the city at night, told in short lines and big pictures." },
+      { title: "Ends on an enquiry", text: "Register interest goes straight to WhatsApp. Prices stay on request." },
+    ],
+    shots: [
+      shot("sahrova", "d1", "Sahrova home page: the twisting tower between the letters of its name"),
+      shot("sahrova", "d2", "The crown of the tower above the clouds"),
+      shot("sahrova", "d3", "Dune residence terrace with an infinity pool over the desert"),
+      shot("sahrova", "d4", "Double height living room looking out over the dunes"),
+      shot("sahrova", "d5", "The tower at dusk between city and sand"),
+    ],
+    mobile: shot("sahrova", "m1", "Sahrova home page on a phone"),
+  },
+  {
+    slug: "lumarah",
+    name: "Lumarah",
+    kind: "Real estate concept",
+    sector: "Real estate",
+    place: "Dubai (fictional project)",
+    live: "lumarah-concept.vercel.app",
+    concept: true,
+    line: "Beachfront villas, built in layers of sky, palms and glass.",
+    intro: [
+      "Lumarah is a fictional line of beachfront villas on the Dubai coast. The site shows how layered parallax can make a project feel real: the name sits behind the villa, the palms move in front of it.",
+      "Three villa types, The Shore, The Garden and The Sky, each get their own card, then the page walks you inside and out to the water at golden hour.",
+    ],
+    features: [
+      { title: "Layered hero", text: "A giant name behind the villa, with a live palm frond moving in front." },
+      { title: "Three homes, three moods", text: "Villa cards for the shore, the garden and the skyline." },
+      { title: "Materials", text: "Travertine, oak and glass, each with one line on why it was chosen." },
+      { title: "Private viewing", text: "The page ends on a WhatsApp enquiry. Prices and availability on request." },
+    ],
+    shots: [
+      shot("lumarah", "d1", "Lumarah home page: the name behind a white villa under palm trees"),
+      shot("lumarah", "d2", "Villa cards: The Shore, The Garden and The Sky"),
+      shot("lumarah", "d3", "Double height living room open to the pool and the skyline"),
+      shot("lumarah", "d4", "Amenities list next to a sunset infinity pool"),
+    ],
+    mobile: shot("lumarah", "m1", "Lumarah home page on a phone"),
+  },
+  {
+    slug: "verandor",
+    name: "Verandor",
+    kind: "Real estate concept",
+    sector: "Real estate",
+    place: "Dubai (fictional project)",
+    live: "verandor-concept.vercel.app",
+    concept: true,
+    line: "A private desert villa, walked through after dark.",
+    intro: [
+      "Verandor is a fictional private villa at the edge of the Dubai desert. It is the dark, cinematic one of our three concepts: scroll to walk through the glass doors and into the house.",
+      "Materials get the stage. Travertine and brass fill the letters of their own names, then the evening terrace and its fire pit close the story.",
+    ],
+    features: [
+      { title: "Scroll to explore", text: "The camera moves from the reflecting pool through the doors and into the living room." },
+      { title: "Materials in the type", text: "Travertine and brass textures fill giant headlines, one material per screen." },
+      { title: "Evenings, outdoors", text: "A fire terrace with the city lights far away." },
+      { title: "Private viewing", text: "One WhatsApp button, on every screen. Prices on request." },
+    ],
+    shots: [
+      shot("verandor", "d1", "Verandor home page: a glass villa glowing at dusk over a reflecting pool"),
+      shot("verandor", "d2", "Living room with a fireplace and warm lighting"),
+      shot("verandor", "d3", "The word travertine filled with stone texture"),
+      shot("verandor", "d4", "Evening terrace with a fire pit and the city on the horizon"),
+    ],
+    mobile: shot("verandor", "m1", "Verandor home page on a phone"),
+  },
+];
