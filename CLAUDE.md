@@ -7,7 +7,7 @@ Read it fully before writing code or copy. Everything here is the single source 
 
 ## 1. Project
 
-- **Goal:** the official website for Aakruti Branding, to be hosted on **aakrutibranding.com** (domain currently parked on GoDaddy, not live).
+- **Goal:** the official website for Aakruti Branding, live at **https://www.aakrutibranding.com** (Vercel project `aakruti-branding`; DNS on GoDaddy, apex redirects to www; live since Dec 2026).
 - **Type:** marketing website, mobile-first, fast, SEO-friendly. Main conversion = WhatsApp / call / email enquiry.
 - **Target audience (owner, Dec 2026):** real estate developers, in India and in Dubai/UAE. Real estate leads the site (chapter 01, home sections). Dubai is a market we serve: never claim Dubai clients, a Dubai office, a Dubai number or AED figures unless the owner provides them.
 - **Design reference:** the owner will share a reference design. Follow the reference for layout and interaction, but always apply this brand system (colours, type, logo, tone).
@@ -119,7 +119,7 @@ aakruti: { yellow:'#FFF200', orange:'#FBB03B', teal:'#02D3D3', 'teal-ink':'#007A
 6. Performance: optimised images (WebP/AVIF), lazy loading, fonts with `display=swap`, Lighthouse 90+.
 7. SEO: proper title/description per page, Open Graph image, LocalBusiness schema (Vadodara), sitemap, robots.txt.
 8. Accessibility: alt text on all images, visible focus states, colour contrast AA (never white text on yellow).
-9. Do not print aakrutibranding.com as a live link until the site is deployed there.
+9. The canonical site URL is https://www.aakrutibranding.com (set as the default in `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts`; override with `NEXT_PUBLIC_SITE_URL`).
 
 ## 5. Site map (suggested — adapt to the reference)
 

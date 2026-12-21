@@ -7,10 +7,9 @@ Scroll-driven, motion-graphics marketing site for Aakruti Branding. Brand, conte
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # static site in ./out (deploy to Vercel or Cloudflare Pages)
-npm run build:vercel   # same, with the vercel.app URL baked into OG, canonicals and sitemap
+npm run build    # static site in ./out, with https://www.aakrutibranding.com in OG, canonicals and sitemap
 npm run e2e            # Playwright suite against ./out
-E2E_URL=https://aakruti-branding.vercel.app/ npm run e2e   # same suite against the live site
+E2E_URL=https://www.aakrutibranding.com/ npm run e2e   # same suite against the live site
 ```
 
 ## Pages (chapters)
@@ -78,4 +77,3 @@ each). Assets and their prompts: `concepts/IMAGE-PROMPTS.md`.
 ## To do with the owner
 
 - Aakruti's LinkedIn (address, hours, Instagram and Facebook are in)
-- Set `NEXT_PUBLIC_SITE_URL` once the domain is live (and use it instead of `build:vercel`)
