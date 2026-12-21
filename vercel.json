@@ -7,8 +7,8 @@
       "permanent": true
     },
     {
-      "source": "/truevalue-holidays",
-      "destination": "/truevalue-holidays/",
+      "source": "/truevalueholidays",
+      "destination": "/truevalueholidays/",
       "permanent": true
     },
     {
@@ -42,11 +42,11 @@
       "destination": "https://umang-portfolio-woad.vercel.app/:path+"
     },
     {
-      "source": "/truevalue-holidays/",
+      "source": "/truevalueholidays/",
       "destination": "https://truevalue-holidays.vercel.app/"
     },
     {
-      "source": "/truevalue-holidays/:path+",
+      "source": "/truevalueholidays/:path+",
       "destination": "https://truevalue-holidays.vercel.app/:path+"
     },
     {

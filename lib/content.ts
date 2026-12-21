@@ -443,7 +443,7 @@ export const projects: Project[] = [
     kind: "Website redesign",
     sector: "Travel",
     place: "Vadodara, Gujarat",
-    live: "www.aakrutibranding.com/truevalue-holidays/",
+    live: "www.aakrutibranding.com/truevalueholidays/",
     concept: false,
     line: "A travel site that feels like the trip has already started.",
     intro: [
