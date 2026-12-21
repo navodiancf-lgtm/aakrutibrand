@@ -425,7 +425,7 @@ export type Project = {
   kind: string; // what it is, said plainly
   sector: string;
   place: string;
-  live: string; // host only, opened as https://
+  live: string; // host and path, opened as https:// (served from our domain via vercel.json rewrites)
   concept: boolean; // true = pitch or fictional project, not a commissioned site
   line: string;
   intro: string[];
@@ -443,7 +443,7 @@ export const projects: Project[] = [
     kind: "Website redesign",
     sector: "Travel",
     place: "Vadodara, Gujarat",
-    live: "truevalue-holidays.vercel.app",
+    live: "www.aakrutibranding.com/truevalue-holidays/",
     concept: false,
     line: "A travel site that feels like the trip has already started.",
     intro: [
@@ -473,7 +473,7 @@ export const projects: Project[] = [
     kind: "Website redesign concept",
     sector: "Food & FMCG",
     place: "India",
-    live: "justnature-pitch.vercel.app",
+    live: "www.aakrutibranding.com/justnature/",
     concept: true,
     line: "Seven cold pressed oils, poured one by one as you scroll.",
     intro: [
@@ -501,7 +501,7 @@ export const projects: Project[] = [
     kind: "Real estate concept",
     sector: "Real estate",
     place: "Dubai (fictional project)",
-    live: "sahrova-concept.vercel.app",
+    live: "www.aakrutibranding.com/sahrova/",
     concept: true,
     line: "A tower that rises out of the dunes, and a website you fly into.",
     intro: [
@@ -529,7 +529,7 @@ export const projects: Project[] = [
     kind: "Real estate concept",
     sector: "Real estate",
     place: "Dubai (fictional project)",
-    live: "lumarah-concept.vercel.app",
+    live: "www.aakrutibranding.com/lumarah/",
     concept: true,
     line: "Beachfront villas, built in layers of sky, palms and glass.",
     intro: [
@@ -556,7 +556,7 @@ export const projects: Project[] = [
     kind: "Real estate concept",
     sector: "Real estate",
     place: "Dubai (fictional project)",
-    live: "verandor-concept.vercel.app",
+    live: "www.aakrutibranding.com/verandor/",
     concept: true,
     line: "A private desert villa, walked through after dark.",
     intro: [

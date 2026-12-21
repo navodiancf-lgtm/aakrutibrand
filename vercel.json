@@ -5,6 +5,31 @@
       "source": "/umangpatel",
       "destination": "/umangpatel/",
       "permanent": true
+    },
+    {
+      "source": "/truevalue-holidays",
+      "destination": "/truevalue-holidays/",
+      "permanent": true
+    },
+    {
+      "source": "/justnature",
+      "destination": "/justnature/",
+      "permanent": true
+    },
+    {
+      "source": "/sahrova",
+      "destination": "/sahrova/",
+      "permanent": true
+    },
+    {
+      "source": "/lumarah",
+      "destination": "/lumarah/",
+      "permanent": true
+    },
+    {
+      "source": "/verandor",
+      "destination": "/verandor/",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -15,6 +40,46 @@
     {
       "source": "/umangpatel/:path+",
       "destination": "https://umang-portfolio-woad.vercel.app/:path+"
+    },
+    {
+      "source": "/truevalue-holidays/",
+      "destination": "https://truevalue-holidays.vercel.app/"
+    },
+    {
+      "source": "/truevalue-holidays/:path+",
+      "destination": "https://truevalue-holidays.vercel.app/:path+"
+    },
+    {
+      "source": "/justnature/",
+      "destination": "https://justnature-pitch.vercel.app/"
+    },
+    {
+      "source": "/justnature/:path+",
+      "destination": "https://justnature-pitch.vercel.app/:path+"
+    },
+    {
+      "source": "/sahrova/",
+      "destination": "https://sahrova-concept.vercel.app/"
+    },
+    {
+      "source": "/sahrova/:path+",
+      "destination": "https://sahrova-concept.vercel.app/:path+"
+    },
+    {
+      "source": "/lumarah/",
+      "destination": "https://lumarah-concept.vercel.app/"
+    },
+    {
+      "source": "/lumarah/:path+",
+      "destination": "https://lumarah-concept.vercel.app/:path+"
+    },
+    {
+      "source": "/verandor/",
+      "destination": "https://verandor-concept.vercel.app/"
+    },
+    {
+      "source": "/verandor/:path+",
+      "destination": "https://verandor-concept.vercel.app/:path+"
     }
   ],
   "headers": [
