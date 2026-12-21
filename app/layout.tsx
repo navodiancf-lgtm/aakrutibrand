@@ -17,7 +17,7 @@ const urbanist = Urbanist({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aakrutibranding.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.aakrutibranding.com";
 const description =
   "Aakruti Branding is a full-service branding, design, film and digital studio in Vadodara, Gujarat. Brand identity, packaging, films, social media, websites and software under one roof.";
 

@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// E2E_URL=https://aakruti-branding.vercel.app npm run e2e   -> test the live site
+// E2E_URL=https://www.aakrutibranding.com npm run e2e   -> test the live site
 // npm run e2e                                                -> test the local static build in ./out
 const external = process.env.E2E_URL;
 const local = "http://127.0.0.1:4321/";

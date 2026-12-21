@@ -7,7 +7,6 @@
     "build": "next build",
     "start": "npx serve out",
     "lint": "tsc --noEmit",
-    "build:vercel": "NEXT_PUBLIC_SITE_URL=https://aakruti-branding.vercel.app next build",
     "e2e": "playwright test --trace off"
   },
   "dependencies": {
