@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useSectionMotion } from "@/lib/gsap";
-import { films, products, socialClients, workPages } from "@/lib/content";
+import { films, products, projects, socialClients, workPages } from "@/lib/content";
 import { Arrow } from "./Brand";
 
 const previews: Record<string, React.ReactNode> = {
@@ -44,6 +44,14 @@ const previews: Record<string, React.ReactNode> = {
       <img src="/apps/pramukh.webp" alt="" loading="lazy" className="absolute bottom-5 right-5 w-[70%] rotate-[3deg] rounded-xl border border-aakruti-line shadow-xl" />
     </span>
   ),
+  "/work/projects/": (
+    <span className="absolute inset-0 grid grid-cols-3 gap-2 p-3 sm:grid-cols-5">
+      {projects.map((p, i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={p.slug} src={p.mobile.src} alt="" loading="lazy" className={`h-full w-full rounded-2xl object-cover object-top ${i > 2 ? "hidden sm:block" : ""}`} />
+      ))}
+    </span>
+  ),
 };
 
 const counts: Record<string, string> = {
@@ -51,6 +59,7 @@ const counts: Record<string, string> = {
   "/work/films/": `${films.length} of 51 films`,
   "/work/social/": `${socialClients.length} brand feeds`,
   "/work/apps/": `${products.length} live products`,
+  "/work/projects/": `${projects.length} website case studies`,
 };
 
 // /work/: four doors, one per kind of work
@@ -71,13 +80,15 @@ export default function WorkHub() {
   return (
     <section ref={root} aria-label="Kinds of work" className="bg-white pb-6">
       <ul className="mx-auto grid max-w-[1240px] gap-4 px-5 sm:grid-cols-2 md:gap-6 md:px-8">
-        {workPages.map((w, i) => (
-          <li key={w.href} data-door>
+        {workPages.map((w, i) => {
+          const wide = i === workPages.length - 1 && workPages.length % 2 === 1;
+          return (
+          <li key={w.href} data-door className={wide ? "sm:col-span-2" : ""}>
             <Link
               href={w.href}
               className="group block overflow-hidden rounded-[30px] rounded-br-[8px] border border-aakruti-line bg-aakruti-cloud transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5"
             >
-              <span className="relative block aspect-[16/10] overflow-hidden bg-aakruti-ink/5 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
+              <span className={`relative block aspect-[16/10] overflow-hidden ${wide ? "sm:aspect-[16/6]" : ""} bg-aakruti-ink/5 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]`}>
                 {previews[w.href]}
               </span>
               <span className="flex items-end justify-between gap-4 p-6 md:p-7">
@@ -96,7 +107,8 @@ export default function WorkHub() {
               </span>
             </Link>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </section>
   );
