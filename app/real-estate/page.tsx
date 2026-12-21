@@ -5,7 +5,7 @@ import RealEstateGallery from "@/components/RealEstateGallery";
 import DubaiBand from "@/components/DubaiBand";
 import NextChapter from "@/components/NextChapter";
 import { Arrow, Drops } from "@/components/Brand";
-import { chapter, nextChapter } from "@/lib/content";
+import { chapter, nextChapter, projects } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -53,6 +53,41 @@ export default function RealEstatePage() {
                 </Link>
               </li>
             ))}
+          </ul>
+        </div>
+      </section>
+      <section aria-labelledby="re-concepts-title" className="bg-white py-16 md:py-24">
+        <div className="mx-auto max-w-[1240px] px-5 md:px-8">
+          <p className="eyebrow">
+            <Drops size={8} /> Dubai concept sites
+          </p>
+          <h2 id="re-concepts-title" className="h-section mt-4 text-[clamp(32px,4vw,56px)]">
+            Launch websites
+          </h2>
+          <p className="mt-4 max-w-2xl text-aakruti-grey">
+            Three fictional Dubai projects we built to show how a website can sell a launch before the first brick is laid.
+          </p>
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {projects
+              .filter((p) => p.sector === "Real estate")
+              .map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/work/projects/${p.slug}/`}
+                    className="group block overflow-hidden rounded-[24px] rounded-br-[6px] border border-aakruti-line bg-aakruti-cloud transition-colors hover:border-aakruti-ink"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.shots[0].src} alt="" loading="lazy" width={1440} height={900} className="aspect-[16/10] w-full object-cover object-top" />
+                    <span className="flex items-end justify-between gap-3 p-5">
+                      <span>
+                        <span className="block font-display text-xl font-black uppercase italic leading-tight text-aakruti-ink">{p.name}</span>
+                        <span className="mt-1 block text-sm text-aakruti-grey">{p.line}</span>
+                      </span>
+                      <Arrow className="h-4 w-4 shrink-0 text-aakruti-ink transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
           </ul>
         </div>
       </section>
