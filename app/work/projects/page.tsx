@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
   "/work/projects/",
   "Website projects",
-  "Website projects by Aakruti Branding: a travel site for TrueValue Holidays, a store redesign concept for Just Nature, and three Dubai real estate concept sites.",
+  "Website projects by Aakruti Branding: TrueValue Holidays, PSM100, a cab booking website, a store redesign concept for Just Nature and three Dubai real estate concept sites.",
 );
 
 export default function Page() {

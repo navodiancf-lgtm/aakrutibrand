@@ -426,12 +426,13 @@ export type Project = {
   sector: string;
   place: string;
   live: string; // host and path, opened as https:// (served from our domain via vercel.json rewrites)
-  concept: boolean; // true = pitch or fictional project, not a commissioned site
+  concept: boolean; // true = pitch, fictional or sample-data project, not a commissioned site
+  note?: string; // shown next to the Concept tag on the project page
   line: string;
   intro: string[];
   features: { title: string; text: string }[];
   shots: { src: string; alt: string }[]; // desktop, first one is the cover
-  mobile: { src: string; alt: string };
+  mobile?: { src: string; alt: string };
 };
 
 const shot = (slug: string, file: string, alt: string) => ({ src: `/projects/${slug}/${file}.webp`, alt });
@@ -576,5 +577,62 @@ export const projects: Project[] = [
       shot("verandor", "d4", "Evening terrace with a fire pit and the city on the horizon"),
     ],
     mobile: shot("verandor", "m1", "Verandor home page on a phone"),
+  },
+  {
+    slug: "onewaycab",
+    name: "One Way Cab Booking",
+    kind: "Booking website",
+    sector: "Travel & cabs",
+    place: "Gujarat",
+    live: "www.aakrutibranding.com/onewaycab/",
+    concept: true,
+    note: "Built as a ready template: brand, numbers and reviews are sample data",
+    line: "Pick two cities, see the fare, book on WhatsApp.",
+    intro: [
+      "A one-way and outstation cab booking website, built as a ready template for a cab operator. Everything a customer needs fits on the first screen: where from, where to, when, and what it costs.",
+      "There is no server and no monthly bill. Bookings and enquiries go straight to the operator on WhatsApp, every popular route gets its own search page, and a chat box answers the usual questions in English, Hinglish and Gujarati.",
+    ],
+    features: [
+      { title: "Four kinds of trip", text: "One way, round trip, airport and local, with a fare estimate before anyone signs up." },
+      { title: "Book on WhatsApp", text: "Pick a car, see the fare breakdown, and the whole booking opens as a WhatsApp message." },
+      { title: "A page per route", text: "Popular routes like Ahmedabad to Udaipur get their own page with a fare table and FAQ, made for search." },
+      { title: "Any two cities", text: "Routes that are not on the list still get an approximate fare from the distance between the cities." },
+      { title: "Chat box, no API", text: "A rule-based assistant that understands English, Hinglish and everyday Gujarati, with no running cost." },
+      { title: "Made for phones", text: "A sticky Call, WhatsApp and Chat bar on mobile, and a fleet page with every car." },
+    ],
+    shots: [
+      shot("onewaycab", "d1", "Cab booking home page: Outstation cabs, made effortless, with the booking form"),
+      shot("onewaycab", "d2", "What we do: one-way, round trip, airport and local rides"),
+      shot("onewaycab", "d3", "About page with the company story and promises"),
+      shot("onewaycab", "d4", "Contact page with an enquiry form that opens WhatsApp"),
+    ],
+    mobile: shot("onewaycab", "m1", "Cab booking home page on a phone"),
+  },
+  {
+    slug: "psm100au",
+    name: "PSM100",
+    kind: "Corporate website",
+    sector: "Industrial machinery",
+    place: "Australia",
+    live: "www.aakrutibranding.com/psm100au/",
+    concept: false,
+    line: "A machinery supplier's whole catalogue, one click from a quote.",
+    intro: [
+      "PSM100 supplies industrial machines in Australia: digital printers, CNC routers, laser machines, robotic systems and cutting plotters, with offices in Dandenong South and Berri.",
+      "We built their website to work like a showroom: a bold hero slider for each machine line, a product portfolio that opens into each range, and a Get a Quote button that is always in reach.",
+    ],
+    features: [
+      { title: "Hero slider", text: "One full-screen slide per machine line, from CNC routers to digital printers." },
+      { title: "Product portfolio", text: "Six ranges, each with its own page: printers, CNC routers, lasers, robotics, plotters and consumables." },
+      { title: "Get a quote", text: "A quote and appointment page, linked from the header and every slide." },
+      { title: "Why PSM100", text: "Innovation, quality, customer focus and global reach, told in one band." },
+      { title: "Blog and industries", text: "Articles and industry pages that help the site rank for the machines it sells." },
+      { title: "Live chat", text: "A chat widget on every page, plus phone and email in the header." },
+    ],
+    shots: [
+      shot("psm100au", "d1", "PSM100 home page: CNC Routers slide with a router cutting metal"),
+      shot("psm100au", "d2", "Why choose PSM100 band and the About section"),
+      shot("psm100au", "d3", "Product portfolio: digital printers, CNC routers, robotics, lasers, consumables and plotters"),
+    ],
   },
 ];

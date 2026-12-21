@@ -53,7 +53,7 @@ export default async function ProjectPage({ params }: Props) {
           </a>
           {p.concept && (
             <span className="rounded-full border border-aakruti-line bg-white px-4 py-2 text-sm text-aakruti-grey">
-              {p.sector === "Real estate" ? "Concept: a fictional project, not a real development" : "Concept: an unsolicited redesign pitch"}
+              {p.note ?? (p.sector === "Real estate" ? "Concept: a fictional project, not a real development" : "Concept: an unsolicited redesign pitch")}
             </span>
           )}
         </div>
@@ -127,7 +127,7 @@ export default async function ProjectPage({ params }: Props) {
           <h2 id="screens-title" className="h-section mt-4 text-[clamp(32px,4vw,56px)]">
             Scroll by scroll
           </h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-[1fr_280px] md:items-start md:gap-8">
+          <div className={`mt-10 grid gap-6 md:items-start md:gap-8 ${p.mobile ? "md:grid-cols-[1fr_280px]" : ""}`}>
             <ul className="grid gap-6">
               {rest.map((s) => (
                 <li key={s.src}>
@@ -135,6 +135,7 @@ export default async function ProjectPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            {p.mobile && (
             <figure className="mx-auto w-full max-w-[280px] md:sticky md:top-32">
               <div className="overflow-hidden rounded-[36px] border-[6px] border-aakruti-ink bg-aakruti-ink shadow-[0_40px_80px_-50px_rgba(46,46,46,0.6)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -142,6 +143,7 @@ export default async function ProjectPage({ params }: Props) {
               </div>
               <figcaption className="mt-3 text-center text-sm text-aakruti-grey">On a phone</figcaption>
             </figure>
+            )}
           </div>
 
           <div className="mt-14 flex flex-wrap items-center gap-3">
