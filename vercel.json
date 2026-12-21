@@ -30,6 +30,16 @@
       "source": "/verandor",
       "destination": "/verandor/",
       "permanent": true
+    },
+    {
+      "source": "/onewaycab",
+      "destination": "/onewaycab/",
+      "permanent": true
+    },
+    {
+      "source": "/psm100au",
+      "destination": "/psm100au/",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -80,6 +90,10 @@
     {
       "source": "/verandor/:path+",
       "destination": "https://verandor-concept.vercel.app/:path+"
+    },
+    {
+      "source": "/psm100au/",
+      "destination": "https://psm100au.com/"
     }
   ],
   "headers": [

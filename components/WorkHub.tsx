@@ -46,9 +46,9 @@ const previews: Record<string, React.ReactNode> = {
   ),
   "/work/projects/": (
     <span className="absolute inset-0 grid grid-cols-3 gap-2 p-3 sm:grid-cols-5">
-      {projects.map((p, i) => (
+      {projects.filter((p) => p.mobile).map((p, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={p.slug} src={p.mobile.src} alt="" loading="lazy" className={`h-full w-full rounded-2xl object-cover object-top ${i > 2 ? "hidden sm:block" : ""}`} />
+        <img key={p.slug} src={p.mobile!.src} alt="" loading="lazy" className={`h-full w-full rounded-2xl object-cover object-top ${i > 2 ? "hidden sm:block" : ""}`} />
       ))}
     </span>
   ),
