@@ -1,6 +1,31 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "redirects": [{ "source": "/umangpatel", "destination": "/umangpatel/", "permanent": true }],
-  "rewrites": [{ "source": "/umangpatel/:path*", "destination": "https://umang-portfolio-woad.vercel.app/:path*" }],
-  "headers": [{ "source": "/umangpatel/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
+  "redirects": [
+    {
+      "source": "/umangpatel",
+      "destination": "/umangpatel/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/umangpatel/",
+      "destination": "https://umang-portfolio-woad.vercel.app/"
+    },
+    {
+      "source": "/umangpatel/:path+",
+      "destination": "https://umang-portfolio-woad.vercel.app/:path+"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/umangpatel/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
 }
