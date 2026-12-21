@@ -94,6 +94,10 @@
     {
       "source": "/psm100au/",
       "destination": "https://psm100au.com/"
+    },
+    {
+      "source": "/cdn-cgi/:path+",
+      "destination": "https://psm100au.com/cdn-cgi/:path+"
     }
   ],
   "headers": [
