@@ -312,6 +312,25 @@ export const faqs = [
   },
 ];
 
+export const realEstateFaqs = [
+  {
+    q: "What does a real estate branding agency do?",
+    a: "It gives a property project its name lock-up, logo and look, then carries that look through the brochure, site banners, launch film, social media, ads and website, so buyers see one clear story from teaser to possession.",
+  },
+  {
+    q: "When should a developer start branding a project?",
+    a: "Before the first teaser. The project logo and identity come first, because the brochure, site banners and launch creatives are all built on them.",
+  },
+  {
+    q: "Can you work with developers in Dubai?",
+    a: "Yes. Our studio is in Vadodara, India, and we can work with developers in Dubai and the UAE remotely. Our day covers 7:30am to 4:30pm Dubai time, and approvals happen over email or WhatsApp.",
+  },
+  {
+    q: "What can you make for a project launch?",
+    a: "Project logo and identity, brochures with 2D planning drawings, banners and standees, launch event branding, exhibition stalls, brand films, drone shoots, social media, Google Ads and the project website.",
+  },
+];
+
 /* ---------------------------------------------------------------- real estate (target audience) */
 
 // Who we build for. Dubai is a market we serve, not a client claim: no Dubai client is listed in CLAUDE.md.

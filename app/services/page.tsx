@@ -4,7 +4,8 @@ import PageHead from "@/components/PageHead";
 import NextChapter from "@/components/NextChapter";
 import JsonLd from "@/components/JsonLd";
 import { chapter, nextChapter, services } from "@/lib/content";
-import { businessId, pageMeta } from "@/lib/seo";
+import { businessId, pageMeta, siteUrl } from "@/lib/seo";
+import { servicePageFor } from "@/lib/servicePages";
 
 export const metadata = pageMeta(
   "/services/",
@@ -16,11 +17,20 @@ const servicesLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "Aakruti Branding services",
-  itemListElement: services.map((s, i) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    item: { "@type": "Service", name: s.title, description: s.items.join(", "), provider: { "@id": businessId } },
-  })),
+  itemListElement: services.map((s, i) => {
+    const page = servicePageFor(s.title);
+    return {
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Service",
+        name: s.title,
+        description: s.items.join(", "),
+        provider: { "@id": businessId },
+        ...(page ? { url: `${siteUrl}/services/${page.slug}/` } : {}),
+      },
+    };
+  }),
 };
 
 export default function ServicesPage() {

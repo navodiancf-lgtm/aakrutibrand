@@ -60,6 +60,7 @@ const business = {
   "@type": "ProfessionalService",
   "@id": businessId,
   name: company.name,
+  alternateName: "Aakruti",
   slogan: company.tagline,
   description,
   url: siteUrl,

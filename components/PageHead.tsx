@@ -32,6 +32,8 @@ export default function PageHead({
       ...(c.href ? { item: `${siteUrl}${c.href}` } : {}),
     })),
   };
+  // a ten-letter word at 56px runs off a 360px phone
+  const longWord = title.split(" ").some((w) => w.length > 9);
   return (
     <header className="page-head relative overflow-hidden bg-[radial-gradient(110%_90%_at_90%_0%,#eefafa_0%,#ffffff_60%)] pt-[72px]">
       <div
@@ -74,7 +76,7 @@ export default function PageHead({
         <p className="eyebrow anim-fade-up mt-8" style={{ animationDelay: "0.05s" }}>
           <Drops size={8} /> Chapter {num}
         </p>
-        <h1 className="mt-3 text-[clamp(56px,10vw,150px)] leading-[0.9]">
+        <h1 className={`mt-3 leading-[0.9] ${longWord ? "text-[clamp(46px,10vw,150px)]" : "text-[clamp(56px,10vw,150px)]"}`}>
           <span className="line-mask !overflow-visible">
             <span className="h-section layer-type" style={{ animationDelay: "0.1s" }}>
               {title}
