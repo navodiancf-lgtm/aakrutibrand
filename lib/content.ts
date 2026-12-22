@@ -254,7 +254,7 @@ export const products: { name: string; img: string; type: string; link?: string;
 ];
 
 export const clients = [
-  "PhysioMove", "Foreign Buddy", "A4 Power Strikers", "iAimHigh.ai", "Jupiter Enterprise", "KB's Scoops & Bakes",
+  "PhysioMove", "Foreign Buddy", "A4 Power Strikers", "Jupiter Enterprise", "KB's Scoops & Bakes",
   "SRP Private Limited", "Kidney Care Hospital", "Canstar Light", "Sanjay Mehta Associates", "Total Health Solutions",
   "GoCharge", "Ovio", "Raas Ni Raat", "Ketan Decorators", "Siesta Farm", "Aadhar Housing Finance", "Indian Weekender",
   "Unbox Tunes", "Arris Concepts", "Bagline", "Cambridge", "Boss", "Atithi", "Arcedior", "Alpha Mortal",
@@ -269,7 +269,7 @@ export const industries = [
   { name: "Education & Immigration", clients: "Foreign Buddy, High Glow Immigrations, Cambridge" },
   { name: "Manufacturing & Industrial", clients: "SRP Private Limited, Aeron Composite, Immense Industry" },
   { name: "Food & Hospitality", clients: "KB's Scoops & Bakes USA, Atithi" },
-  { name: "Technology & Apps", clients: "iAimHigh.ai, Ovio" },
+  { name: "Technology & Apps", clients: "Ovio" },
   { name: "EV, Energy & Lighting", clients: "GoCharge, Canstar Light Canada, Pramukh Solar" },
   { name: "Sports & Nutrition", clients: "A4 Power Strikers, Riddhi Sports Nutrition, Athlento" },
   { name: "Retail, Lifestyle & Interiors", clients: "Bagline, Arcedior, Arris Concepts, Ketan Decorators" },
