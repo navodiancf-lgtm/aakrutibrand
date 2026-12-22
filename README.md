@@ -20,6 +20,8 @@ E2E_URL=https://www.aakrutibranding.com/ npm run e2e   # same suite against the 
 | `/real-estate/` | Launch journey with deliverables, real estate gallery (filter + lightbox), current property clients, Dubai band |
 | `/about/` | About, founder, values, vision & mission, LEGACIES text effect, Why Aakruti |
 | `/services/` | Nine services rail, six-step process |
+| `/guides/`, `/guides/<slug>/` | Practical guides (`lib/guides.ts`); legal points carry their sources |
+| `/work/social/<slug>/` | Client case studies built from social posts (`lib/caseStudies.ts`); no results unless the owner supplies them |
 | `/services/<slug>/`, `/real-estate/<slug>/` | Seven service and two real estate pages (`lib/servicePages.ts`), each written for one search such as "logo design company in Vadodara" |
 | `/llms.txt` | Plain-text summary for AI assistants, built from the same copy |
 | `/work/` | Hub with four doors: `/work/design/`, `/work/films/`, `/work/social/`, `/work/apps/` (shared sticky sub-nav) |
@@ -38,7 +40,7 @@ plays the tri-stripe sweep on each page change. Asset paths are root-absolute (`
 | `lib/gsap.ts` | GSAP setup + `useSectionMotion` (respects reduced motion, reverts on unmount) |
 | `components/` | One file per section: Hero, Stats, Explore, About, TextFx, Services, Process, DesignGrid, Films, Social, Apps, Clients, Why (+ Ways, Faq), Contact, Footer |
 | `lib/seo.ts` | Site URL, per-page metadata helper and the route list (sitemap, E2E). Titles up to 65 characters with the brand, descriptions up to 160 |
-| `.claude/skills/` | `seo-audit` and `schema` skills for Claude Code, from skills.sh |
+| `.claude/skills/` | `seo-audit`, `schema`, `ai-seo` and `content-strategy` skills for Claude Code, from skills.sh |
 | `e2e/site.spec.ts` | End-to-end tests |
 | `public/work` | Design portfolio (WebP) |
 | `public/films` | `fNN.webp` poster · `fNN-p.mp4` 4s hover preview · `fNN.mp4` full film (854px, H.264) |

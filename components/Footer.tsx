@@ -38,7 +38,7 @@ export default function Footer() {
         <nav aria-label="Footer">
           <p className="text-xs uppercase tracking-[0.2em] text-white/50">Explore</p>
           <ul className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-1">
-            {[{ label: "Home", href: "/" }, ...nav].map((n) => (
+            {[{ label: "Home", href: "/" }, ...nav, { label: "Guides", href: "/guides/" }].map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="text-white/80 hover:text-aakruti-yellow">
                   {n.label}

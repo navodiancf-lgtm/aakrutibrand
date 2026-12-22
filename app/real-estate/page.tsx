@@ -18,7 +18,7 @@ export const metadata = pageMeta(
 
 // property and interiors brands on Aakruti's own client list (CLAUDE.md 6.6), with where to see the work
 const current = [
-  { name: "Siesta Farm", what: "Social media", href: "/work/social/" },
+  { name: "Siesta Farm", what: "Social media case study", href: "/work/social/siesta-farm/" },
   { name: "Aadhar Housing Finance", what: "Motion explainer", href: "/work/films/" },
   { name: "Arris Concepts", what: "Showroom film", href: "/work/films/" },
   { name: "Arcedior", what: "Workspace furniture film", href: "/work/films/" },
@@ -95,7 +95,7 @@ export default function RealEstatePage() {
       </section>
       <DubaiBand />
       <FaqList faqs={realEstateFaqs} title="Developers ask" />
-      <RelatedLinks title="Go deeper" paths={["/real-estate/brochure-design/", "/real-estate/social-media/", "/services/video-production/", "/services/website-design/"]} />
+      <RelatedLinks title="Go deeper" paths={["/guides/real-estate-launch-checklist/", "/real-estate/brochure-design/", "/real-estate/social-media/", "/services/video-production/", "/services/website-design/"]} />
       <NextChapter href={next.href} num={next.num} title={next.title} line={next.line} />
     </>
   );

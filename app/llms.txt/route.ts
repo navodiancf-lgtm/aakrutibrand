@@ -1,4 +1,6 @@
 import { company, faqs, industries, realEstateFaqs, stats } from "@/lib/content";
+import { caseStudies } from "@/lib/caseStudies";
+import { guides } from "@/lib/guides";
 import { siteUrl } from "@/lib/seo";
 import { realEstatePages, servicePages } from "@/lib/servicePages";
 
@@ -25,9 +27,12 @@ export function GET() {
       ...[...realEstatePages, ...servicePages].map((p) => link(p.title, p.path, p.seo)),
       link("All services", "/services/", "Nine services and the six-step process."),
     ].join("\n"),
+    "## Guides",
+    guides.map((g) => link(g.metaTitle, g.path, g.seo)).join("\n"),
     "## Work and company",
     [
       link("Work", "/work/", "Design, films, social media, websites and apps."),
+      ...caseStudies.map((c) => link(`${c.client} case study`, c.path, c.seo)),
       link("Clients", "/clients/", "Client list and industries."),
       link("About", "/about/", "The studio, its founder and values."),
       link("Contact", "/contact/", "WhatsApp, phone, email and address."),
