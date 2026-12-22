@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import { chapters, clients, company, films, filmCats, nav, products, realEstateWork, socialClients, stats } from "../lib/content";
+import { chapters, clients, company, films, filmCats, nav, products, projects, realEstateWork, socialClients, stats } from "../lib/content";
 import { routes } from "../lib/seo";
+import vercel from "../vercel.json" with { type: "json" };
 
 // Scroll the whole page in steps so every scroll-triggered animation, lazy image and pin runs.
 async function scrollThrough(page: Page, step = 700) {
@@ -67,7 +68,9 @@ for (const route of routes) {
     expect(noAlt, "every image needs an alt attribute").toEqual([]);
     // CLAUDE.md rule 9 and rule 1 on every page
     const hrefs = await page.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href")!));
-    expect(hrefs.filter((h) => /aakrutibranding\.com/.test(h) && !h.startsWith("mailto:"))).toEqual([]);
+    // our own domain is linked in full only for the project sites it serves (vercel.json rewrites)
+    const liveSites = projects.map((p) => `https://${p.live}`);
+    expect(hrefs.filter((h) => /aakrutibranding\.com/.test(h) && !h.startsWith("mailto:") && !liveSites.includes(h))).toEqual([]);
     expect(await page.evaluate(() => document.body.innerText)).not.toMatch(/₹\s?\d|\bRs\.?\s?\d|\bINR\b|\$\s?\d/);
     expect(problems).toEqual([]);
 
@@ -102,6 +105,42 @@ test("home hub links to every chapter", async ({ page }) => {
   await expect(page.locator('a[href="/contact/"]').first()).toBeVisible();
 });
 
+/* ---------------------------------------------------------------- search engines */
+
+test("every page has its own title, description, canonical and breadcrumb", async ({ page }) => {
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
+  for (const route of routes) {
+    await page.goto(path(route), { waitUntil: "domcontentloaded" });
+    const title = await page.title();
+    const description = (await page.locator('meta[name="description"]').getAttribute("content"))!;
+    expect(title.length, `${route} title length`).toBeLessThanOrEqual(65);
+    expect(description.length, `${route} description length`).toBeLessThanOrEqual(160);
+    titles.add(title);
+    descriptions.add(description);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://www.aakrutibranding.com${route}`);
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+    const types = (await page.locator('script[type="application/ld+json"]').allTextContents())
+      .map((t) => JSON.parse(t))
+      .flatMap((b) => b["@graph"] ?? [b])
+      .map((b) => b["@type"]);
+    expect(types).toEqual(expect.arrayContaining(["ProfessionalService", "WebSite", ...(route === "/" ? [] : ["BreadcrumbList"])]));
+  }
+  expect(titles.size).toBe(routes.length);
+  expect(descriptions.size).toBe(routes.length);
+});
+
+test("sitemap lists only our own pages; demo sites and the hidden portfolio stay out of search", async ({ request }) => {
+  const xml = await (await request.get("./sitemap.xml")).text();
+  const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  expect(locs).toEqual(routes.map((r) => `https://www.aakrutibranding.com${r}`));
+  const noindex = vercel.headers.filter((h) => h.headers.some((x) => x.key === "X-Robots-Tag" && x.value.includes("noindex"))).map((h) => h.source);
+  for (const p of ["umangpatel", "onewaycab", "psm100au", "justnature", "sahrova", "lumarah", "verandor"]) {
+    expect(noindex).toContain(`/${p}/(.*)`);
+    expect(xml).not.toContain(`.com/${p}/`);
+  }
+});
+
 /* ---------------------------------------------------------------- navigation */
 
 test("header nav: every chapter opens at the top with its own title, and Back/Forward work", async ({ page }) => {
@@ -118,7 +157,7 @@ test("header nav: every chapter opens at the top with its own title, and Back/Fo
     await page.waitForTimeout(500);
     expect(await page.evaluate(() => window.scrollY), `${n.href} opens at the top`).toBeLessThan(5);
     const title = await page.title();
-    expect(title).toContain(n.label);
+    expect(title.toLowerCase()).toContain(n.label.toLowerCase());
   }
   await page.goBack();
   await expect(page).toHaveURL(/\/clients\/$/);
@@ -361,7 +400,8 @@ test("contact page: WhatsApp, call, email, address, hours and socials; FAQ toggl
   await expect(footer.locator("address")).toContainText("390025");
   await expect(footer).toContainText(company.hours);
   for (const name of ["Instagram", "Facebook", "Behance"]) await expect(footer.getByRole("link", { name, exact: true })).toHaveCount(1);
-  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
+  const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
+  const ld = blocks.flatMap((b) => b["@graph"] ?? [b]).find((b) => b["@type"] === "ProfessionalService");
   expect(ld.address.postalCode).toBe("390025");
   expect(ld.sameAs).toEqual(expect.arrayContaining([company.instagram, company.facebook]));
   expect(ld.openingHoursSpecification[0]).toMatchObject({ opens: "09:00", closes: "18:00" });
@@ -474,8 +514,9 @@ test("SEO: each page has its own title, description and canonical; sitemap lists
   }
   expect(titles.size, "titles are unique").toBe(routes.length);
 
-  const ld = await page.locator("script[type='application/ld+json']").first().textContent();
-  expect(JSON.parse(ld!).address?.addressLocality).toBe("Vadodara");
+  const blocks = (await page.locator("script[type='application/ld+json']").allTextContents()).map((t) => JSON.parse(t));
+  const ld = blocks.flatMap((b) => b["@graph"] ?? [b]).find((b) => b["@type"] === "ProfessionalService");
+  expect(ld.address?.addressLocality).toBe("Vadodara");
   const sitemap = await (await request.get(new URL("sitemap.xml", baseURL).toString())).text();
   for (const r of routes) expect(sitemap, `sitemap has ${r}`).toContain(`${r}</loc>`);
   for (const p of ["robots.txt", "og.png"]) expect((await request.get(new URL(p, baseURL).toString())).status(), p).toBe(200);
@@ -508,7 +549,8 @@ test("official logo: header and footer use the SVG at 120px or wider; favicon an
   }
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", /icon\.svg/);
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
-  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
+  const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
+  const ld = blocks.flatMap((b) => b["@graph"] ?? [b]).find((b) => b["@type"] === "ProfessionalService");
   expect(ld.logo).toMatch(/\/brand\/aakruti-logo\.png$/);
   expect((await page.request.get(new URL(ld.logo).pathname)).ok()).toBe(true);
 });

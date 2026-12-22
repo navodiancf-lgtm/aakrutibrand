@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
-  return pageMeta(`/work/projects/${p.slug}/`, `${p.name}: ${p.kind.toLowerCase()}`, `${p.line} ${p.intro[0]}`);
+  return pageMeta(`/work/projects/${p.slug}/`, `${p.name}: ${p.kind.toLowerCase()}`, p.seo);
 }
 
 export default async function ProjectPage({ params }: Props) {

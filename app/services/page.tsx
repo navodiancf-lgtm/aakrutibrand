@@ -2,21 +2,34 @@ import Services from "@/components/Services";
 import Process from "@/components/Process";
 import PageHead from "@/components/PageHead";
 import NextChapter from "@/components/NextChapter";
-import { chapter, nextChapter } from "@/lib/content";
-import { pageMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { chapter, nextChapter, services } from "@/lib/content";
+import { businessId, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/services/",
-  "Services",
-  "Brand identity, print, packaging, illustration, social media, films, photography, websites and software, plus a six-step process from discovery to growth.",
+  "Branding & Design Services in Vadodara",
+  "Logo design, brochures, packaging, social media marketing, films, photography, websites, software and SEO from one studio in Vadodara. See how we work.",
 );
+
+const servicesLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Aakruti Branding services",
+  itemListElement: services.map((s, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: { "@type": "Service", name: s.title, description: s.items.join(", "), provider: { "@id": businessId } },
+  })),
+};
 
 export default function ServicesPage() {
   const c = chapter("/services/");
   const next = nextChapter("/services/");
   return (
     <>
-      <PageHead num={c.num} title={c.title} line={c.line} />
+      <PageHead num={c.num} title={c.title} line="Branding, design, film, social media and web services from one studio in Vadodara: nine crafts, step by step." />
+      <JsonLd data={servicesLd} />
       <Services />
       <Process />
       <NextChapter href={next.href} num={next.num} title={next.title} line={next.line} />

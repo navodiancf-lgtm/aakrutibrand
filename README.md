@@ -35,7 +35,8 @@ plays the tri-stripe sweep on each page change. Asset paths are root-absolute (`
 | `lib/content.ts` | All copy, services, clients, films, apps (single source for text) |
 | `lib/gsap.ts` | GSAP setup + `useSectionMotion` (respects reduced motion, reverts on unmount) |
 | `components/` | One file per section: Hero, Stats, Explore, About, TextFx, Services, Process, DesignGrid, Films, Social, Apps, Clients, Why (+ Ways, Faq), Contact, Footer |
-| `lib/seo.ts` | Per-page metadata helper and the route list (sitemap, E2E) |
+| `lib/seo.ts` | Site URL, per-page metadata helper and the route list (sitemap, E2E). Titles up to 65 characters with the brand, descriptions up to 160 |
+| `.claude/skills/` | `seo-audit` and `schema` skills for Claude Code, from skills.sh |
 | `e2e/site.spec.ts` | End-to-end tests |
 | `public/work` | Design portfolio (WebP) |
 | `public/films` | `fNN.webp` poster · `fNN-p.mp4` 4s hover preview · `fNN.mp4` full film (854px, H.264) |

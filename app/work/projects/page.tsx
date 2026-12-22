@@ -7,15 +7,15 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/work/projects/",
-  "Website projects",
-  "Website projects by Aakruti Branding: TrueValue Holidays, PSM100, a cab booking website, a store redesign concept for Just Nature and three Dubai real estate concept sites.",
+  "Website Design Projects",
+  "Website design case studies by Aakruti Branding: travel, machinery, cab booking and store sites, plus three Dubai real estate launch concepts.",
 );
 
 export default function Page() {
   const w = workPages[4];
   return (
     <>
-      <PageHead num={chapter("/work/").num} title={w.label} line={w.line} crumbs={[{ href: "/work/", label: "Work" }]} />
+      <PageHead num={chapter("/work/").num} title={w.label} line="Website design case studies, from first scroll to enquiry." crumbs={[{ href: "/work/", label: "Work" }]} />
       <WorkNav />
       <ProjectCards />
       <NextChapter {...nextChapter("/work/")} />

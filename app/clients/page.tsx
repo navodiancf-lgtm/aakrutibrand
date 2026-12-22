@@ -6,8 +6,8 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/clients/",
-  "Clients",
-  "40+ brands across India, the USA and Canada trust Aakruti Branding, from healthcare and real estate to food, EV, sports and travel.",
+  "Clients & Industries We Work With",
+  "40+ brands in India, the USA and Canada work with Aakruti Branding, from healthcare and real estate to food, energy, sports and travel.",
 );
 
 export default function ClientsPage() {

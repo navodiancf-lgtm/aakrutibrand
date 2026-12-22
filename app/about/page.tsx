@@ -8,8 +8,8 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/about/",
-  "About",
-  "Aakruti Branding gives ideas a form: a founder-led branding, design, film and digital studio in Vadodara, Gujarat, led by Umang Patel.",
+  "About Our Branding Studio in Vadodara",
+  "Meet Aakruti Branding, a founder-led design, film and digital studio in Vadodara, Gujarat. Led by Umang Patel, with 10+ years in graphic design.",
 );
 
 export default function AboutPage() {

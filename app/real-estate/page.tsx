@@ -10,8 +10,8 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/real-estate/",
-  "Real estate branding & marketing",
-  "Project branding, brochures with 2D plans, launch films, drone shoots, social media and Google Ads for real estate developers in India and Dubai. Aakruti Branding, Vadodara.",
+  "Real Estate Branding & Marketing Agency",
+  "Real estate branding and marketing for developers in India and Dubai: project logos, brochures with 2D plans, launch films, drone shoots, social and Google Ads.",
 );
 
 // property and interiors brands on Aakruti's own client list (CLAUDE.md 6.6), with where to see the work

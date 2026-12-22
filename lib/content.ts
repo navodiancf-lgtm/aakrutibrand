@@ -428,6 +428,7 @@ export type Project = {
   concept: boolean; // true = pitch, fictional or sample-data project, not a commissioned site
   note?: string; // shown next to the Concept tag on the project page
   line: string;
+  seo: string; // meta description, 160 characters at most
   intro: string[];
   features: { title: string; text: string }[];
   shots: { src: string; alt: string }[]; // desktop, first one is the cover
@@ -446,6 +447,7 @@ export const projects: Project[] = [
     live: "www.aakrutibranding.com/truevalueholidays/",
     concept: false,
     line: "A travel site that feels like the trip has already started.",
+    seo: "How we redesigned the TrueValue Holidays website: a scroll into Dubai, seven destinations, packages shown as tickets and enquiries on WhatsApp.",
     intro: [
       "TrueValue Holidays is a Vadodara travel brand, travelling since 2015, best known for its Dubai tours. Families come to it for honest advice and packages where nothing is hidden.",
       "We redesigned the website around that promise: a hero you scroll straight into, seven destinations you flip through like postcards, every package laid out as a ticket, and a WhatsApp button that is never more than a thumb away.",
@@ -476,6 +478,7 @@ export const projects: Project[] = [
     live: "www.aakrutibranding.com/justnature/",
     concept: true,
     line: "Seven cold pressed oils, poured one by one as you scroll.",
+    seo: "Website redesign concept for Just Nature cold pressed oils: a scroll-led online store that pours through the range, with quick shopping and clear answers.",
     intro: [
       "Just Nature makes cold pressed, wood pressed oils by the Kachi Ghani method: no heat, no chemicals, no preservatives. We built this redesign as a pitch, to show how the online store could feel as honest as the oil.",
       "The page slows down on purpose. Each oil gets the whole screen in its own colour, the process scrolls sideways like a walk through the mill, and the shop is quick: pick a size, add to cart, done.",
@@ -504,6 +507,7 @@ export const projects: Project[] = [
     live: "www.aakrutibranding.com/sahrova/",
     concept: true,
     line: "A tower that rises out of the dunes, and a website you fly into.",
+    seo: "Sahrova is a fictional Dubai tower. This real estate launch website concept uses a drone flythrough and a lift ride to sell a building before it exists.",
     intro: [
       "Sahrova is a fictional residential tower in the Dubai desert. We designed it to show developers how a launch website can sell a building before the first brick is laid.",
       "The scroll drives a drone flythrough up the twisting tower, then a lift ride through three ways of living, from the dune residences to the crown penthouses.",
@@ -532,6 +536,7 @@ export const projects: Project[] = [
     live: "www.aakrutibranding.com/lumarah/",
     concept: true,
     line: "Beachfront villas, built in layers of sky, palms and glass.",
+    seo: "Lumarah is a fictional Dubai villa project. This real estate website concept layers sky, palms and glass to make beachfront homes feel real.",
     intro: [
       "Lumarah is a fictional line of beachfront villas on the Dubai coast. The site shows how layered parallax can make a project feel real: the name sits behind the villa, the palms move in front of it.",
       "Three villa types, The Shore, The Garden and The Sky, each get their own card, then the page walks you inside and out to the water at golden hour.",
@@ -559,6 +564,7 @@ export const projects: Project[] = [
     live: "www.aakrutibranding.com/verandor/",
     concept: true,
     line: "A private desert villa, walked through after dark.",
+    seo: "Verandor is a fictional Dubai desert villa. A dark, cinematic real estate website concept where you scroll through the glass doors and into the house.",
     intro: [
       "Verandor is a fictional private villa at the edge of the Dubai desert. It is the dark, cinematic one of our three concepts: scroll to walk through the glass doors and into the house.",
       "Materials get the stage. Travertine and brass fill the letters of their own names, then the evening terrace and its fire pit close the story.",
@@ -587,6 +593,7 @@ export const projects: Project[] = [
     concept: true,
     note: "Built as a ready template: brand, numbers and reviews are sample data",
     line: "Pick two cities, see the fare, book on WhatsApp.",
+    seo: "A cab booking website template for one-way and outstation taxi operators: pick two cities, see the fare and book on WhatsApp. Built by Aakruti Branding.",
     intro: [
       "A one-way and outstation cab booking website, built as a ready template for a cab operator. Everything a customer needs fits on the first screen: where from, where to, when, and what it costs.",
       "There is no server and no monthly bill. Bookings and enquiries go straight to the operator on WhatsApp, every popular route gets its own search page, and a chat box answers the usual questions in English, Hinglish and Gujarati.",
@@ -616,6 +623,7 @@ export const projects: Project[] = [
     live: "www.aakrutibranding.com/psm100au/",
     concept: false,
     line: "A machinery supplier's whole catalogue, one click from a quote.",
+    seo: "Corporate website for PSM100, an industrial machine supplier in Australia: hero slider, full product portfolio, quote requests, blog and live chat.",
     intro: [
       "PSM100 supplies industrial machines in Australia: digital printers, CNC routers, laser machines, robotic systems and cutting plotters, with offices in Dandenong South and Berri.",
       "We built their website to work like a showroom: a bold hero slider for each machine line, a product portfolio that opens into each range, and a Get a Quote button that is always in reach.",

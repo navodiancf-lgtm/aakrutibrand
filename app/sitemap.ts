@@ -1,9 +1,16 @@
 import type { MetadataRoute } from "next";
-import { routes } from "@/lib/seo";
+import { designWork, projects, realEstateWork, reImg } from "@/lib/content";
+import { routes, siteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
+// Portfolio pictures per page, so image search can find them
+const images: Record<string, string[]> = {
+  "/work/design/": designWork.map((w) => w.src),
+  "/real-estate/": realEstateWork.flatMap((p) => p.creatives.map((c) => reImg(c.id))),
+  ...Object.fromEntries(projects.map((p) => [`/work/projects/${p.slug}/`, p.shots.map((s) => s.src)])),
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.aakrutibranding.com";
-  return routes.map((r) => ({ url: `${site}${r}`, changeFrequency: "monthly", priority: r === "/" ? 1 : 0.7 }));
+  return routes.map((r) => ({ url: `${siteUrl}${r}`, images: images[r]?.map((src) => `${siteUrl}${src}`) }));
 }
