@@ -185,7 +185,7 @@ export default function Explore() {
 function ChapterLabel({ num, title, line }: { num: string; title: string; line: string }) {
   return (
     <span className="absolute inset-x-5 bottom-5 md:inset-x-6 md:bottom-6">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-aakruti-ink/60">Chapter {num}</span>
+      <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-aakruti-ink/75">Chapter {num}</span>
       <span className="mt-1 block font-display text-[clamp(26px,2.6vw,38px)] font-black uppercase italic leading-none text-aakruti-ink">
         {title}
       </span>

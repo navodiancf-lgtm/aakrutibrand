@@ -61,7 +61,7 @@ export default function Clients() {
               <li key={c} className="flex items-center">
                 <span
                   className={`whitespace-nowrap px-6 font-display text-[clamp(30px,4.2vw,60px)] font-black uppercase italic leading-none ${
-                    i % 4 === 1 ? "text-aakruti-ink" : "text-aakruti-grey/60"
+                    i % 4 === 1 ? "text-aakruti-ink" : "text-aakruti-grey"
                   }`}
                 >
                   {c}
