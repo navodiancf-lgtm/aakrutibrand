@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useSectionMotion } from "@/lib/gsap";
 import { services, waLink } from "@/lib/content";
+import { servicePageFor } from "@/lib/servicePages";
 import { Arrow, Drops, cycle, dropBg } from "./Brand";
 
 export default function Services() {
@@ -73,6 +75,7 @@ export default function Services() {
       >
         {services.map((s, i) => {
           const c = cycle[i % 3];
+          const page = servicePageFor(s.title);
           return (
             <article key={s.title} data-svc className="w-[82vw] shrink-0 snap-start sm:w-[380px] md:w-[400px]">
               <div
@@ -94,17 +97,24 @@ export default function Services() {
                     </li>
                   ))}
                 </ul>
+                <div className="relative mt-auto flex flex-wrap items-center justify-between gap-3 pt-8 text-sm font-semibold text-aakruti-ink">
+                {page && (
+                  <Link href={`/services/${page.slug}/`} className="underline decoration-aakruti-orange decoration-2 underline-offset-4">
+                    More on {page.title.toLowerCase()}
+                  </Link>
+                )}
                 <a
                   href={waLink(`Hi Aakruti! I'd like to talk about ${s.title}.`)}
                   target="_blank"
                   rel="noopener"
-                  className="relative mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-aakruti-ink"
+                  className="inline-flex items-center gap-2"
                 >
                   Ask about this
                   <span className="grid h-8 w-8 place-items-center rounded-full bg-aakruti-ink text-white transition-transform group-hover:translate-x-1">
                     <Arrow className="h-3.5 w-3.5" />
                   </span>
                 </a>
+                </div>
               </div>
             </article>
           );

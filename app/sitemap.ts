@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { designWork, projects, realEstateWork, reImg } from "@/lib/content";
 import { routes, siteUrl } from "@/lib/seo";
+import { servicePages } from "@/lib/servicePages";
 
 export const dynamic = "force-static";
 
@@ -8,6 +9,7 @@ export const dynamic = "force-static";
 const images: Record<string, string[]> = {
   "/work/design/": designWork.map((w) => w.src),
   "/real-estate/": realEstateWork.flatMap((p) => p.creatives.map((c) => reImg(c.id))),
+  ...Object.fromEntries(servicePages.map((p) => [`/services/${p.slug}/`, p.work.map((w) => w.src)])),
   ...Object.fromEntries(projects.map((p) => [`/work/projects/${p.slug}/`, p.shots.map((s) => s.src)])),
 };
 

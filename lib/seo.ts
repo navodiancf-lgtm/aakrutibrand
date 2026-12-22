@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { servicePages } from "./servicePages";
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.aakrutibranding.com";
 export const businessId = `${siteUrl}/#business`;
@@ -25,11 +26,12 @@ export function pageMeta(path: string, title: string, description: string): Meta
   };
 }
 
-export const routes = [
+export const routes: string[] = [
   "/",
   "/real-estate/",
   "/about/",
   "/services/",
+  ...servicePages.map((p) => `/services/${p.slug}/`),
   "/work/",
   "/work/design/",
   "/work/films/",
@@ -45,4 +47,4 @@ export const routes = [
   "/work/projects/psm100au/",
   "/clients/",
   "/contact/",
-] as const;
+];

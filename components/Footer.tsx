@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useSectionMotion } from "@/lib/gsap";
 import { company, nav, waLink } from "@/lib/content";
+import { servicePages } from "@/lib/servicePages";
 import { BrandMark, TriStripe, WhatsAppIcon } from "./Brand";
 
 export default function Footer() {
@@ -24,7 +25,7 @@ export default function Footer() {
 
   return (
     <footer ref={root} className="relative overflow-hidden border-t border-white/10 bg-aakruti-ink pt-16 text-white">
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-5 md:grid-cols-[1.2fr_1fr_1fr] md:px-8">
+      <div className="mx-auto grid max-w-[1240px] gap-10 px-5 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.7fr_1fr_1fr] md:px-8">
         <div>
           <BrandMark inverse width={168} />
           <p className="mt-5 max-w-xs text-white/60">
@@ -36,11 +37,23 @@ export default function Footer() {
         </div>
         <nav aria-label="Footer">
           <p className="text-xs uppercase tracking-[0.2em] text-white/50">Explore</p>
-          <ul className="mt-4 grid grid-cols-2 gap-2">
+          <ul className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-1">
             {[{ label: "Home", href: "/" }, ...nav].map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="text-white/80 hover:text-aakruti-yellow">
                   {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="Services">
+          <p className="text-xs uppercase tracking-[0.2em] text-white/50">Services</p>
+          <ul className="mt-4 grid gap-2">
+            {servicePages.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/services/${p.slug}/`} className="text-white/80 hover:text-aakruti-yellow">
+                  {p.title}
                 </Link>
               </li>
             ))}

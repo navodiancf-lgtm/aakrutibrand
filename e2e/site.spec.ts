@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { chapters, clients, company, films, filmCats, nav, products, projects, realEstateWork, socialClients, stats } from "../lib/content";
 import { routes } from "../lib/seo";
+import { servicePages } from "../lib/servicePages";
 import vercel from "../vercel.json" with { type: "json" };
 
 // Scroll the whole page in steps so every scroll-triggered animation, lazy image and pin runs.
@@ -105,6 +106,20 @@ test("home hub links to every chapter", async ({ page }) => {
   await expect(page.locator('a[href="/contact/"]').first()).toBeVisible();
 });
 
+test("page titles fit a 360px phone", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const route of routes.filter((r) => r !== "/")) {
+    await page.goto(path(route), { waitUntil: "load" });
+    const right = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector("h1")!);
+      return range.getBoundingClientRect().right;
+    });
+    expect(right, route).toBeLessThanOrEqual(360);
+  }
+});
+
 /* ---------------------------------------------------------------- search engines */
 
 test("every page has its own title, description, canonical and breadcrumb", async ({ page }) => {
@@ -139,6 +154,27 @@ test("sitemap lists only our own pages; demo sites and the hidden portfolio stay
     expect(noindex).toContain(`/${p}/(.*)`);
     expect(xml).not.toContain(`.com/${p}/`);
   }
+});
+
+test("service pages: linked from the services rail and the footer, with answer, work and questions in the HTML", async ({ page, request }) => {
+  await page.goto("./services/", { waitUntil: "domcontentloaded" });
+  for (const p of servicePages) {
+    const href = `/services/${p.slug}/`;
+    await expect(page.locator(`#services a[href="${href}"]`)).toHaveCount(1);
+    await expect(page.locator(`footer a[href="${href}"]`)).toHaveCount(1);
+  }
+  for (const p of servicePages) {
+    await page.goto(`./services/${p.slug}/`, { waitUntil: "domcontentloaded" });
+    await expect(page).toHaveTitle(/Vadodara/);
+    await expect(page.locator("[data-answer]")).toContainText("Vadodara, Gujarat");
+    for (const f of p.faqs) await expect(page.getByText(f.a, { exact: true })).toBeVisible();
+    const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
+    expect(ld.find((b) => b["@type"] === "Service")?.name).toBe(p.title);
+  }
+  // what AI assistants read: every service page is there, and no price is
+  const llms = await (await request.get("./llms.txt")).text();
+  for (const p of servicePages) expect(llms).toContain(`/services/${p.slug}/`);
+  expect(llms).not.toMatch(/₹|\bRs\b|\bINR\b|\$\s?\d|umangpatel/i);
 });
 
 /* ---------------------------------------------------------------- navigation */

@@ -3,9 +3,10 @@ import PageHead from "@/components/PageHead";
 import LaunchJourney from "@/components/LaunchJourney";
 import RealEstateGallery from "@/components/RealEstateGallery";
 import DubaiBand from "@/components/DubaiBand";
+import FaqList from "@/components/FaqList";
 import NextChapter from "@/components/NextChapter";
 import { Arrow, Drops } from "@/components/Brand";
-import { chapter, nextChapter, projects } from "@/lib/content";
+import { chapter, nextChapter, projects, realEstateFaqs } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -92,6 +93,7 @@ export default function RealEstatePage() {
         </div>
       </section>
       <DubaiBand />
+      <FaqList faqs={realEstateFaqs} title="Developers ask" />
       <NextChapter href={next.href} num={next.num} title={next.title} line={next.line} />
     </>
   );
