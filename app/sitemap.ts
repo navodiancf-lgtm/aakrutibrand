@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { designWork, projects, realEstateWork, reImg } from "@/lib/content";
+import { caseStudies } from "@/lib/caseStudies";
 import { routes, siteUrl } from "@/lib/seo";
 import { realEstatePages, servicePages } from "@/lib/servicePages";
 
@@ -10,6 +11,7 @@ const images: Record<string, string[]> = {
   "/work/design/": designWork.map((w) => w.src),
   "/real-estate/": realEstateWork.flatMap((p) => p.creatives.map((c) => reImg(c.id))),
   ...Object.fromEntries([...servicePages, ...realEstatePages].map((p) => [p.path, p.work.map((w) => w.src)])),
+  ...Object.fromEntries(caseStudies.map((c) => [c.path, c.posts.map((p) => p.src)])),
   ...Object.fromEntries(projects.map((p) => [`/work/projects/${p.slug}/`, p.shots.map((s) => s.src)])),
 };
 

@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { chapters, clients, company, films, filmCats, nav, products, projects, realEstateWork, socialClients, stats } from "../lib/content";
+import { caseStudies } from "../lib/caseStudies";
+import { guides } from "../lib/guides";
 import { routes } from "../lib/seo";
 import { realEstatePages, servicePages } from "../lib/servicePages";
 import vercel from "../vercel.json" with { type: "json" };
@@ -182,6 +184,28 @@ test("service pages: linked from the services rail and the footer, with answer, 
   const llms = await (await request.get("./llms.txt")).text();
   for (const p of [...servicePages, ...realEstatePages]) expect(llms).toContain(p.path);
   expect(llms).not.toMatch(/₹|\bRs\b|\bINR\b|\$\s?\d|umangpatel/i);
+});
+
+test("guides and case studies: linked from their hubs, complete in the HTML, no prices", async ({ page }) => {
+  await page.goto("./guides/", { waitUntil: "domcontentloaded" });
+  for (const g of guides) await expect(page.locator(`main a[href="${g.path}"]`)).toHaveCount(1);
+  await expect(page.locator('footer a[href="/guides/"]')).toHaveCount(1);
+  await page.goto("./work/social/", { waitUntil: "domcontentloaded" });
+  for (const c of caseStudies) await expect(page.locator(`main a[href="${c.path}"]`)).toHaveCount(1);
+  for (const p of [...guides, ...caseStudies]) {
+    await page.goto(path(p.path), { waitUntil: "domcontentloaded" });
+    await expect(page).toHaveTitle(`${p.metaTitle} | Aakruti Branding`);
+    await expect(page.locator("[data-answer]")).toHaveText(p.answer[0]);
+    for (const r of p.related) {
+      expect(routes, `${p.path} links to a real page`).toContain(r);
+      await expect(page.locator(`main a[href="${r}"]`).first()).toBeVisible();
+    }
+    const items = "sections" in p ? p.sections.flatMap((s) => s.items) : [...p.posts, ...p.lessons];
+    for (const i of items) await expect(page.getByText(i.text, { exact: true })).toBeVisible();
+    expect(await page.locator("main").innerText()).not.toMatch(/₹|\bRs\b|\bINR\b|\$\s?\d/);
+    const types = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t)["@type"]);
+    expect(types).toContain("sections" in p ? "Article" : "CreativeWork");
+  }
 });
 
 /* ---------------------------------------------------------------- navigation */

@@ -1,5 +1,7 @@
 // One page per main service (/services/<slug>/) and per real estate service (/real-estate/<slug>/), each written for one Google search.
 // Facts only from CLAUDE.md: no prices, invented numbers, delivery times or client quotes.
+import { caseStudies } from "./caseStudies";
+import { guides } from "./guides";
 import { designWork, films, products, projects, realEstateWork, reImg, socialClients } from "./content";
 
 export type Faq = { q: string; a: string };
@@ -87,7 +89,7 @@ export const servicePages: ServicePage[] = [
       { q: "Can you redesign our existing logo?", a: "Yes. Rebranding is part of our brand identity service. We start with what your customers already recognise, then decide with you what to keep and what to change." },
       { q: "Do I have to visit the studio?", a: "No. You are welcome at our Waghodia Road studio, but feedback and approvals can happen over email or WhatsApp." },
     ],
-    related: ["/services/graphic-design/", "/services/packaging-design/", "/services/website-design/"],
+    related: ["/guides/logo-checklist/", "/services/graphic-design/", "/services/packaging-design/", "/services/website-design/"],
   },
   {
     slug: "brochure-design",
@@ -197,7 +199,7 @@ export const servicePages: ServicePage[] = [
       { q: "Do you make posts in Gujarati and Hindi?", a: "We have made Gujarati posts, for example for Kidney Care Hospital. Tell us which languages your customers use and we will plan the content around them." },
       { q: "Will I approve posts before they go live?", a: "Yes. You get a monthly content planner, and approvals happen over email or WhatsApp." },
     ],
-    related: ["/real-estate/social-media/", "/services/video-production/", "/services/graphic-design/"],
+    related: ["/work/social/kidney-care-hospital/", "/work/social/canstar-light/", "/real-estate/social-media/", "/services/video-production/"],
   },
   {
     slug: "video-production",
@@ -304,7 +306,7 @@ export const servicePages: ServicePage[] = [
       { q: "How much does graphic design cost in Vadodara?", a: "It depends on how many pieces you need, their size and whether it is a one-time project or monthly work. We share it in a written proposal." },
       { q: "Do you make illustrations and mascots?", a: "Yes. We draw pop art, portraits, sketches, theme-based artwork, characters and mascots." },
     ],
-    related: ["/services/logo-design/", "/services/brochure-design/", "/services/social-media-marketing/"],
+    related: ["/guides/choose-branding-agency/", "/services/logo-design/", "/services/brochure-design/", "/services/social-media-marketing/"],
   },
 ];
 
@@ -344,7 +346,7 @@ export const realEstatePages: ServicePage[] = [
         { title: "RERA and contact", text: "Registration number, the authority's website, site address and phone number." },
       ],
       note: {
-        text: "In India, section 11(2) of the RERA Act, 2016 asks the promoter's advertisement or prospectus to mention the authority's website address and the project's registration number prominently. State rules can add more, so check the final text with your RERA consultant.",
+        text: "In India, section 11(2) of the RERA Act, 2016 asks the promoter's advertisement or prospectus to mention the authority's website address and the project's registration number prominently. In Gujarat, GujRERA is also reported to require a QR code block in the top right corner of the first page. State rules change, so check the final text with your RERA consultant.",
         source: "Read the Act",
         href: "https://lddashboard.legislative.gov.in/sites/default/files/A2016-16_0.pdf",
       },
@@ -360,7 +362,7 @@ export const realEstatePages: ServicePage[] = [
       { q: "Can you make a WhatsApp version of the brochure?", a: "Yes. The same design can be prepared as a PDF for WhatsApp as well as print-ready files." },
       { q: "Do you design brochures for Dubai projects?", a: "Yes, we can. Our studio is in Vadodara and we can work with developers in Dubai and the UAE remotely, with approvals over email or WhatsApp." },
     ],
-    related: ["/real-estate/social-media/", "/services/video-production/", "/services/logo-design/"],
+    related: ["/guides/real-estate-launch-checklist/", "/real-estate/social-media/", "/services/video-production/", "/services/logo-design/"],
   },
   {
     slug: "social-media",
@@ -407,12 +409,12 @@ export const realEstatePages: ServicePage[] = [
       { q: "Can you promise a number of leads?", a: "No. Leads depend on the location, the price, the ad budget and how quickly your team calls back. We plan the content and ads, report every month and improve from what the numbers show." },
       { q: "Do you also make the brochure and website?", a: "Yes. The project logo, brochure, films, ads and website can come from the same team, so buyers see one look everywhere." },
     ],
-    related: ["/real-estate/brochure-design/", "/services/video-production/", "/services/website-design/"],
+    related: ["/work/social/siesta-farm/", "/guides/real-estate-launch-checklist/", "/real-estate/brochure-design/", "/services/video-production/"],
   },
 ];
 
 /** label for any path used in `related` */
 const others: Record<string, string> = { "/real-estate/": "Real estate branding", "/work/projects/": "Website projects" };
-export const labelFor = (path: string) => [...servicePages, ...realEstatePages].find((p) => p.path === path)?.title ?? others[path] ?? path;
+export const labelFor = (path: string) => [...servicePages, ...realEstatePages, ...guides, ...caseStudies].find((p) => p.path === path)?.title ?? others[path] ?? path;
 
 export const servicePageFor = (service: string) => servicePages.find((p) => p.service === service);

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { caseStudies } from "./caseStudies";
+import { guides } from "./guides";
 import { realEstatePages, servicePages } from "./servicePages";
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.aakrutibranding.com";
@@ -26,6 +28,20 @@ export function pageMeta(path: string, title: string, description: string): Meta
   };
 }
 
+// Article schema for guides; the studio is both author and publisher
+export const articleLd = (a: { path: string; headline: string; description: string; published: string; updated: string }) => ({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: a.headline,
+  description: a.description,
+  datePublished: a.published,
+  dateModified: a.updated,
+  mainEntityOfPage: `${siteUrl}${a.path}`,
+  image: `${siteUrl}${ogImage.url}`,
+  author: { "@type": "Organization", "@id": businessId, name: "Aakruti Branding", url: siteUrl },
+  publisher: { "@id": businessId },
+});
+
 export const routes: string[] = [
   "/",
   "/real-estate/",
@@ -33,10 +49,13 @@ export const routes: string[] = [
   "/about/",
   "/services/",
   ...servicePages.map((p) => p.path),
+  "/guides/",
+  ...guides.map((g) => g.path),
   "/work/",
   "/work/design/",
   "/work/films/",
   "/work/social/",
+  ...caseStudies.map((c) => c.path),
   "/work/apps/",
   "/work/projects/",
   "/work/projects/truevalue-holidays/",
