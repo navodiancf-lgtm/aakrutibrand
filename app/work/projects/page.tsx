@@ -1,6 +1,7 @@
 import ProjectCards from "@/components/ProjectCards";
 import WorkNav from "@/components/WorkNav";
 import PageHead from "@/components/PageHead";
+import RelatedLinks from "@/components/RelatedLinks";
 import NextChapter from "@/components/NextChapter";
 import { chapter, nextChapter, workPages } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
@@ -18,6 +19,7 @@ export default function Page() {
       <PageHead num={chapter("/work/").num} title={w.label} line="Website design case studies, from first scroll to enquiry." crumbs={[{ href: "/work/", label: "Work" }]} />
       <WorkNav />
       <ProjectCards />
+      <RelatedLinks title="Want work like this?" paths={["/services/website-design/"]} />
       <NextChapter {...nextChapter("/work/")} />
     </>
   );

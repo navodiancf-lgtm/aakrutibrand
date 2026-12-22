@@ -1,12 +1,13 @@
-// One page per main service (/services/<slug>/), each written for one Google search.
+// One page per main service (/services/<slug>/) and per real estate service (/real-estate/<slug>/), each written for one Google search.
 // Facts only from CLAUDE.md: no prices, invented numbers, delivery times or client quotes.
-import { designWork, films, products, projects, socialClients } from "./content";
+import { designWork, films, products, projects, realEstateWork, reImg, socialClients } from "./content";
 
 export type Faq = { q: string; a: string };
 type Work = { src: string; alt: string; label: string };
 
 export type ServicePage = {
   slug: string;
+  path: string;
   service: string; // title of the matching entry in `services`
   title: string; // H1 and link text
   metaTitle: string;
@@ -19,7 +20,10 @@ export type ServicePage = {
   workShape: "wide" | "tall" | "screen";
   work: Work[];
   workHref: { href: string; label: string };
+  workNote?: string; // who made the work, when it was not Aakruti Branding
+  guide?: { title: string; intro: string; items: { title: string; text: string }[]; note?: { text: string; source: string; href: string } };
   faqs: Faq[];
+  related: string[]; // paths of pages people often need next
 };
 
 const design = (n: number, alt: string): Work => {
@@ -30,9 +34,13 @@ const film = (id: string, alt: string): Work => {
   const f = films.find((x) => x.id === id)!;
   return { src: `/films/f${id}.webp`, alt, label: f.client ? `${f.title} · ${f.client}` : f.title };
 };
-const post = (slug: string, alt: string): Work => {
+const post = (slug: string, alt: string, n = 1): Work => {
   const c = socialClients.find((x) => x.slug === slug)!;
-  return { src: `/social/${slug}-1.webp`, alt, label: c.where ? `${c.name}, ${c.where}` : c.name };
+  return { src: `/social/${slug}-${n}.webp`, alt, label: c.where ? `${c.name}, ${c.where}` : c.name };
+};
+const reAd = (id: string): Work => {
+  const p = realEstateWork.find((x) => x.creatives.some((c) => c.id === id))!;
+  return { src: reImg(id), alt: p.creatives.find((c) => c.id === id)!.alt, label: `${p.name}, ${p.area}` };
 };
 const app = (name: string): Work => {
   const p = products.find((x) => x.name === name)!;
@@ -46,6 +54,7 @@ const site = (slug: string): Work => {
 export const servicePages: ServicePage[] = [
   {
     slug: "logo-design",
+    path: "/services/logo-design/",
     service: "Brand Identity",
     title: "Logo design",
     metaTitle: "Logo Design Company in Vadodara",
@@ -78,9 +87,11 @@ export const servicePages: ServicePage[] = [
       { q: "Can you redesign our existing logo?", a: "Yes. Rebranding is part of our brand identity service. We start with what your customers already recognise, then decide with you what to keep and what to change." },
       { q: "Do I have to visit the studio?", a: "No. You are welcome at our Waghodia Road studio, but feedback and approvals can happen over email or WhatsApp." },
     ],
+    related: ["/services/graphic-design/", "/services/packaging-design/", "/services/website-design/"],
   },
   {
     slug: "brochure-design",
+    path: "/services/brochure-design/",
     service: "Creative & Print Design",
     title: "Brochure design",
     metaTitle: "Brochure Design Company in Vadodara",
@@ -113,9 +124,11 @@ export const servicePages: ServicePage[] = [
       { q: "Will I get print-ready files?", a: "Yes. We deliver print-ready files at the end of the project." },
       { q: "What should I keep ready before we start?", a: "Your logo, any photographs or renders, product or project details, and one or two brochures you like. If you have none of these, we can start from a conversation." },
     ],
+    related: ["/real-estate/brochure-design/", "/services/graphic-design/", "/services/video-production/"],
   },
   {
     slug: "packaging-design",
+    path: "/services/packaging-design/",
     service: "Packaging & Product Design",
     title: "Packaging design",
     metaTitle: "Packaging Design Company in Vadodara",
@@ -147,9 +160,11 @@ export const servicePages: ServicePage[] = [
       { q: "Can I see the pack before it is printed?", a: "Yes. Concepts are shown as 3D mockups, so you can see the box, pouch or bottle before anything goes to the printer." },
       { q: "Can you design the brand as well as the pack?", a: "Yes. Logo, packaging, product films, social media and the website can all come from the same team." },
     ],
+    related: ["/services/logo-design/", "/services/graphic-design/", "/services/video-production/"],
   },
   {
     slug: "social-media-marketing",
+    path: "/services/social-media-marketing/",
     service: "Social Media Marketing",
     title: "Social media marketing",
     metaTitle: "Social Media Marketing Agency in Vadodara",
@@ -182,9 +197,11 @@ export const servicePages: ServicePage[] = [
       { q: "Do you make posts in Gujarati and Hindi?", a: "We have made Gujarati posts, for example for Kidney Care Hospital. Tell us which languages your customers use and we will plan the content around them." },
       { q: "Will I approve posts before they go live?", a: "Yes. You get a monthly content planner, and approvals happen over email or WhatsApp." },
     ],
+    related: ["/real-estate/social-media/", "/services/video-production/", "/services/graphic-design/"],
   },
   {
     slug: "video-production",
+    path: "/services/video-production/",
     service: "Films, Animation & Motion",
     title: "Video production",
     metaTitle: "Video Production Company in Vadodara",
@@ -217,9 +234,11 @@ export const servicePages: ServicePage[] = [
       { q: "Do you do drone shoots?", a: "Yes. Drone shoots and HD cinematography are part of our photography and film service. They are useful for real estate sites, factories and events." },
       { q: "Which formats do you deliver?", a: "Vertical 9:16 for reels, square 1:1 and widescreen 16:9. Our films page shows work in each of these formats." },
     ],
+    related: ["/services/social-media-marketing/", "/real-estate/", "/services/website-design/"],
   },
   {
     slug: "website-design",
+    path: "/services/website-design/",
     service: "Websites, Apps & Software",
     title: "Website design",
     metaTitle: "Website Design Company in Vadodara",
@@ -248,7 +267,152 @@ export const servicePages: ServicePage[] = [
       { q: "Will my website be ready for Google?", a: "SEO is one of our services. Tell us which searches matter to your business and we will plan the pages around them. No agency can promise a first position on Google." },
       { q: "Do you look after the website after launch?", a: "Yes. We offer hosting, server and maintenance support." },
     ],
+    related: ["/services/logo-design/", "/services/social-media-marketing/", "/work/projects/"],
+  },
+  {
+    slug: "graphic-design",
+    path: "/services/graphic-design/",
+    service: "Illustration",
+    title: "Graphic design",
+    metaTitle: "Graphic Design Company in Vadodara",
+    seo: "Graphic design in Vadodara for posters, events, calendars, banners, presentations, illustration and social media creatives. 10+ years of design experience.",
+    line: "Posters, events, calendars, illustration and everyday creatives from a studio in Vadodara.",
+    answerTitle: "Design for every day of the business",
+    answer: [
+      "Aakruti Branding is a graphic design company in Vadodara, Gujarat. We design posters, flyers, banners, standees, calendars, event branding, exhibition stalls, presentations, email newsletters, social media creatives and illustration. Director Umang Patel has 10+ years in graphic design, and the studio has worked with 40+ brands in India, the USA and Canada.",
+      "Most businesses do not need one big design. They need fifty small ones that look like they came from the same company. That is the part we care about.",
+    ],
+    includes: [
+      { title: "Posters & flyers", text: "Offers, launches and announcements people can read in a glance." },
+      { title: "Banners & standees", text: "Large-format design for shops, sites and exhibitions." },
+      { title: "Event branding", text: "One look for the stage, tickets, posters and social media." },
+      { title: "Calendars & newsletters", text: "Pieces that keep your name on the desk and in the inbox." },
+      { title: "Presentations", text: "Corporate slides, designed and animated." },
+      { title: "Illustration", text: "Pop art, portraits, sketches, characters and mascots." },
+    ],
+    workTitle: "Graphic design work",
+    workShape: "wide",
+    work: [
+      design(5, "Event poster for a Lok Dayro concert in Melbourne with a singer at the microphone"),
+      design(8, "Two desk calendars, one open on a page with a teal border"),
+      design(3, "Sports nutrition creative: an athlete with ropes and a row of supplement tubs"),
+    ],
+    workHref: { href: "/work/design/", label: "See all design work" },
+    faqs: [
+      { q: "Can I get design work every month?", a: "Yes. A monthly retainer covers regular work such as social media creatives and content. Single projects with a fixed scope are welcome too." },
+      { q: "What is the difference between graphic design and branding?", a: "Branding decides how your business should look and sound: logo, colours, type and rules. Graphic design uses those rules on real pieces, such as a poster, a standee or a post. If the rules do not exist yet, we suggest starting there." },
+      { q: "How much does graphic design cost in Vadodara?", a: "It depends on how many pieces you need, their size and whether it is a one-time project or monthly work. We share it in a written proposal." },
+      { q: "Do you make illustrations and mascots?", a: "Yes. We draw pop art, portraits, sketches, theme-based artwork, characters and mascots." },
+    ],
+    related: ["/services/logo-design/", "/services/brochure-design/", "/services/social-media-marketing/"],
   },
 ];
+
+export const realEstatePages: ServicePage[] = [
+  {
+    slug: "brochure-design",
+    path: "/real-estate/brochure-design/",
+    service: "Creative & Print Design",
+    title: "Real estate brochure design",
+    metaTitle: "Real Estate Brochure Design, Vadodara",
+    seo: "Real estate brochure design for builders and developers, with 2D planning drawings. Plus a checklist of what a project brochure should include in India.",
+    line: "Project brochures with 2D plans, for builders and developers.",
+    answerTitle: "The brochure on the sales desk",
+    answer: [
+      "Aakruti Branding designs real estate brochures for builders and developers from its studio in Vadodara, Gujarat. We plan the project story, design the pages and prepare the 2D planning drawings, so the buyer sees location, layout and amenities in one clear order. The same team makes the project logo, site banners, launch film and social media.",
+      "A buyer takes the brochure home and shows it to people who never visited the site. It has to answer their questions without a salesperson in the room.",
+    ],
+    includes: [
+      { title: "Project brochures", text: "The full story of the project, for the sales desk and site visits." },
+      { title: "2D planning drawings", text: "Unit and layout plans drawn to be read by families, not only by architects." },
+      { title: "Leaflets", text: "A short version for events, newspapers and channel partners." },
+      { title: "Project logo & identity", text: "Name lock-up, colours and type the brochure is built on." },
+      { title: "Hoardings & standees", text: "Site banners and standees that match the brochure." },
+      { title: "Print-ready files", text: "Final artwork for your printer, and a PDF to share on WhatsApp." },
+    ],
+    guide: {
+      title: "What to include",
+      intro: "A real estate brochure should include the project name and promise, location, layout and unit plans, amenities, specifications, developer details and RERA registration. This is the order we suggest:",
+      items: [
+        { title: "Cover", text: "Project name, one strong image and one line that says who it is for." },
+        { title: "Location", text: "A simple map with the roads, schools, hospitals and landmarks buyers ask about." },
+        { title: "Layout plan", text: "Where the buildings, gates, parking and open spaces sit." },
+        { title: "Unit plans", text: "2D plans with room sizes and carpet area, one unit type at a time." },
+        { title: "Amenities", text: "What is inside the campus, with renders marked as artist's impressions." },
+        { title: "Specifications", text: "Flooring, fittings, doors, electrical and structure, in plain words." },
+        { title: "The developer", text: "Who is building it, and earlier projects." },
+        { title: "RERA and contact", text: "Registration number, the authority's website, site address and phone number." },
+      ],
+      note: {
+        text: "In India, section 11(2) of the RERA Act, 2016 asks the promoter's advertisement or prospectus to mention the authority's website address and the project's registration number prominently. State rules can add more, so check the final text with your RERA consultant.",
+        source: "Read the Act",
+        href: "https://lddashboard.legislative.gov.in/sites/default/files/A2016-16_0.pdf",
+      },
+    },
+    workTitle: "Property ads by our team",
+    workShape: "tall",
+    work: [reAd("003"), reAd("034"), reAd("038")],
+    workNote: "Earlier work by our team, created before Aakruti Branding.",
+    workHref: { href: "/real-estate/", label: "See real estate work" },
+    faqs: [
+      { q: "How many pages should a real estate brochure have?", a: "As many as the buyer's questions need. A single tower with two unit types needs fewer pages than a township. We decide the page plan with you before design starts." },
+      { q: "Can you draw the floor plans?", a: "Yes. We make 2D planning drawings for brochures from the plans your architect shares." },
+      { q: "Can you make a WhatsApp version of the brochure?", a: "Yes. The same design can be prepared as a PDF for WhatsApp as well as print-ready files." },
+      { q: "Do you design brochures for Dubai projects?", a: "Yes, we can. Our studio is in Vadodara and we can work with developers in Dubai and the UAE remotely, with approvals over email or WhatsApp." },
+    ],
+    related: ["/real-estate/social-media/", "/services/video-production/", "/services/logo-design/"],
+  },
+  {
+    slug: "social-media",
+    path: "/real-estate/social-media/",
+    service: "Social Media Marketing",
+    title: "Real estate social media",
+    metaTitle: "Real Estate Social Media Marketing",
+    seo: "Social media marketing for builders and developers: what to post before launch, at launch, while selling and at possession, planned and designed in Vadodara.",
+    line: "Instagram and Facebook for builders and developers, from teaser to possession.",
+    answerTitle: "A feed that follows the project",
+    answer: [
+      "Aakruti Branding plans, designs and runs social media for real estate builders and developers from Vadodara, Gujarat. We make the monthly content plan, posts, carousels and reels, manage paid ads and send monthly reports. Siesta Farm in Vadodara is one of the property brands whose social media work we have made.",
+      "Property is a slow decision. A buyer may follow a project for months before calling, so the feed has to keep answering questions, not only announce offers.",
+    ],
+    includes: [
+      { title: "Monthly content plan", text: "Built around your project's stage, approved by you before it goes live." },
+      { title: "Posts & carousels", text: "Location, plans, amenities and buyer questions, one idea at a time." },
+      { title: "Reels & walkthroughs", text: "Sample flats, site progress and drone shots, edited for phones." },
+      { title: "Paid ads", text: "Set-up and management of ads on social media." },
+      { title: "Google & WhatsApp", text: "Google Ads and WhatsApp marketing alongside the feed." },
+      { title: "Monthly reports", text: "What we posted, how it did and what we do next." },
+    ],
+    guide: {
+      title: "What to post, and when",
+      intro: "Match the content to the stage of the project. Buyers ask different questions before launch, at launch, while units are selling and at possession.",
+      items: [
+        { title: "Before launch", text: "Teasers, the project name reveal, the location and what is coming to the area." },
+        { title: "At launch", text: "The launch film, layout and unit plans, amenities and an invitation to visit the site." },
+        { title: "While selling", text: "Sample flat walkthroughs, site progress, buyer questions answered and festival posts." },
+        { title: "At possession", text: "Handover moments with the families' permission, thank-you posts and the next project's teaser." },
+      ],
+    },
+    workTitle: "Siesta Farm, Vadodara",
+    workShape: "tall",
+    work: [
+      post("siesta-farm", "Siesta post: a family lying on the grass under the words Buying a plot?", 2),
+      post("siesta-farm", "Siesta question and answer post: is buying land a good long-term decision?", 4),
+      post("siesta-farm", "Siesta post: a pencil sketch turning into a finished house, Every plot is a canvas", 5),
+    ],
+    workHref: { href: "/work/social/", label: "See all social work" },
+    faqs: [
+      { q: "What should a real estate developer post on Instagram?", a: "Answer the questions buyers ask on site: where it is, how the plan works, what is included, how far the work has reached and who is building it. Mix these with reels of the sample flat and the site." },
+      { q: "When should social media start for a new project?", a: "Before the launch, once the project name and identity are ready, so people already know the project when bookings open. Check with your RERA consultant when you are allowed to advertise." },
+      { q: "Can you promise a number of leads?", a: "No. Leads depend on the location, the price, the ad budget and how quickly your team calls back. We plan the content and ads, report every month and improve from what the numbers show." },
+      { q: "Do you also make the brochure and website?", a: "Yes. The project logo, brochure, films, ads and website can come from the same team, so buyers see one look everywhere." },
+    ],
+    related: ["/real-estate/brochure-design/", "/services/video-production/", "/services/website-design/"],
+  },
+];
+
+/** label for any path used in `related` */
+const others: Record<string, string> = { "/real-estate/": "Real estate branding", "/work/projects/": "Website projects" };
+export const labelFor = (path: string) => [...servicePages, ...realEstatePages].find((p) => p.path === path)?.title ?? others[path] ?? path;
 
 export const servicePageFor = (service: string) => servicePages.find((p) => p.service === service);

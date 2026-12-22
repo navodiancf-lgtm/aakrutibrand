@@ -20,7 +20,7 @@ E2E_URL=https://www.aakrutibranding.com/ npm run e2e   # same suite against the 
 | `/real-estate/` | Launch journey with deliverables, real estate gallery (filter + lightbox), current property clients, Dubai band |
 | `/about/` | About, founder, values, vision & mission, LEGACIES text effect, Why Aakruti |
 | `/services/` | Nine services rail, six-step process |
-| `/services/<slug>/` | Six service pages (`lib/servicePages.ts`), each written for one search such as "logo design company in Vadodara" |
+| `/services/<slug>/`, `/real-estate/<slug>/` | Seven service and two real estate pages (`lib/servicePages.ts`), each written for one search such as "logo design company in Vadodara" |
 | `/llms.txt` | Plain-text summary for AI assistants, built from the same copy |
 | `/work/` | Hub with four doors: `/work/design/`, `/work/films/`, `/work/social/`, `/work/apps/` (shared sticky sub-nav) |
 | `/clients/` | Client marquee, industries |

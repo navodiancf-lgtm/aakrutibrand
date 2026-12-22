@@ -4,6 +4,7 @@ import LaunchJourney from "@/components/LaunchJourney";
 import RealEstateGallery from "@/components/RealEstateGallery";
 import DubaiBand from "@/components/DubaiBand";
 import FaqList from "@/components/FaqList";
+import RelatedLinks from "@/components/RelatedLinks";
 import NextChapter from "@/components/NextChapter";
 import { Arrow, Drops } from "@/components/Brand";
 import { chapter, nextChapter, projects, realEstateFaqs } from "@/lib/content";
@@ -11,8 +12,8 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/real-estate/",
-  "Real Estate Branding & Marketing Agency",
-  "Real estate branding and marketing for developers in India and Dubai: project logos, brochures with 2D plans, launch films, drone shoots, social and Google Ads.",
+  "Real Estate Branding Agency in Vadodara",
+  "Real estate branding and marketing from Vadodara, for developers across India and in Dubai: project logos, brochures, launch films, social media and ads.",
 );
 
 // property and interiors brands on Aakruti's own client list (CLAUDE.md 6.6), with where to see the work
@@ -94,6 +95,7 @@ export default function RealEstatePage() {
       </section>
       <DubaiBand />
       <FaqList faqs={realEstateFaqs} title="Developers ask" />
+      <RelatedLinks title="Go deeper" paths={["/real-estate/brochure-design/", "/real-estate/social-media/", "/services/video-production/", "/services/website-design/"]} />
       <NextChapter href={next.href} num={next.num} title={next.title} line={next.line} />
     </>
   );

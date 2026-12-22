@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { chapters, clients, company, films, filmCats, nav, products, projects, realEstateWork, socialClients, stats } from "../lib/content";
 import { routes } from "../lib/seo";
-import { servicePages } from "../lib/servicePages";
+import { realEstatePages, servicePages } from "../lib/servicePages";
 import vercel from "../vercel.json" with { type: "json" };
 
 // Scroll the whole page in steps so every scroll-triggered animation, lazy image and pin runs.
@@ -163,9 +163,16 @@ test("service pages: linked from the services rail and the footer, with answer, 
     await expect(page.locator(`#services a[href="${href}"]`)).toHaveCount(1);
     await expect(page.locator(`footer a[href="${href}"]`)).toHaveCount(1);
   }
-  for (const p of servicePages) {
-    await page.goto(`./services/${p.slug}/`, { waitUntil: "domcontentloaded" });
-    await expect(page).toHaveTitle(/Vadodara/);
+  await page.goto("./real-estate/", { waitUntil: "domcontentloaded" });
+  for (const p of realEstatePages) await expect(page.locator(`main a[href="${p.path}"]`)).toHaveCount(1);
+  for (const p of [...servicePages, ...realEstatePages]) {
+    await page.goto(path(p.path), { waitUntil: "domcontentloaded" });
+    await expect(page).toHaveTitle(`${p.metaTitle} | Aakruti Branding`);
+    for (const r of p.related) {
+      expect(routes, `${p.path} links to a real page`).toContain(r);
+      await expect(page.locator(`main a[href="${r}"]`).first()).toBeVisible();
+    }
+    if (p.guide) for (const g of p.guide.items) await expect(page.getByText(g.text, { exact: true })).toBeVisible();
     await expect(page.locator("[data-answer]")).toContainText("Vadodara, Gujarat");
     for (const f of p.faqs) await expect(page.getByText(f.a, { exact: true })).toBeVisible();
     const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
@@ -173,7 +180,7 @@ test("service pages: linked from the services rail and the footer, with answer, 
   }
   // what AI assistants read: every service page is there, and no price is
   const llms = await (await request.get("./llms.txt")).text();
-  for (const p of servicePages) expect(llms).toContain(`/services/${p.slug}/`);
+  for (const p of [...servicePages, ...realEstatePages]) expect(llms).toContain(p.path);
   expect(llms).not.toMatch(/₹|\bRs\b|\bINR\b|\$\s?\d|umangpatel/i);
 });
 
