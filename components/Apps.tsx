@@ -78,7 +78,7 @@ export default function Apps() {
                     <span className={`drop h-4 w-4 ${dropBg(cycle[i % 3])}`} aria-hidden="true" />
                     <span className="text-sm text-aakruti-grey">{p.type}</span>
                   </div>
-                  <h4 className="mt-4 text-3xl font-semibold text-aakruti-ink md:text-4xl">{p.name}</h4>
+                  <h3 className="mt-4 text-3xl font-semibold text-aakruti-ink md:text-4xl">{p.name}</h3>
                   <p className="mt-3 text-aakruti-ink/80">{p.text}</p>
                   <div className="mt-auto flex items-center justify-between gap-4 pt-8">
                     <span className="font-display text-5xl font-black italic text-aakruti-line">{String(i + 1).padStart(2, "0")}</span>

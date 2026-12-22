@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { chapters } from "@/lib/content";
+import { siteUrl } from "@/lib/seo";
 import { Drops, TriStripe } from "./Brand";
+import JsonLd from "./JsonLd";
 
 type Crumb = { href: string; label: string };
 
@@ -18,6 +20,18 @@ export default function PageHead({
   crumbs?: Crumb[];
   children?: React.ReactNode;
 }) {
+  // same trail as the visible breadcrumb; the current page needs no URL
+  const trail = [{ href: "/", label: "Home" }, ...crumbs, { href: null, label: title }];
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.label,
+      ...(c.href ? { item: `${siteUrl}${c.href}` } : {}),
+    })),
+  };
   return (
     <header className="page-head relative overflow-hidden bg-[radial-gradient(110%_90%_at_90%_0%,#eefafa_0%,#ffffff_60%)] pt-[72px]">
       <div
@@ -77,6 +91,7 @@ export default function PageHead({
           </div>
         )}
       </div>
+      <JsonLd data={breadcrumb} />
       <TriStripe className="absolute bottom-0 left-1/2 -translate-x-1/2" />
     </header>
   );

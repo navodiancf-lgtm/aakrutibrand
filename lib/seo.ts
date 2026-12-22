@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.aakrutibranding.com";
+export const businessId = `${siteUrl}/#business`;
+
 const ogImage = { url: "/og.png", width: 1200, height: 630, alt: "Aakruti Branding: We don't create Brands, We build Legacies" };
 
-// Per-page title, description, canonical and Open Graph (CLAUDE.md rule 7)
+// Per-page title, description, canonical and Open Graph (CLAUDE.md rule 7).
+// Keep title + " | Aakruti Branding" within 65 characters and the description within 160: Google cuts longer ones.
 export function pageMeta(path: string, title: string, description: string): Metadata {
   return {
     title,

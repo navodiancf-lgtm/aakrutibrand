@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Outfit, Urbanist } from "next/font/google";
 import "./globals.css";
 import { company } from "@/lib/content";
+import { businessId, siteUrl } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -17,14 +19,13 @@ const urbanist = Urbanist({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.aakrutibranding.com";
 const description =
-  "Aakruti Branding is a full-service branding, design, film and digital studio in Vadodara, Gujarat. Brand identity, packaging, films, social media, websites and software under one roof.";
+  "Branding and design agency in Vadodara, Gujarat: brand identity, real estate marketing, packaging, films, social media and websites under one roof.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Aakruti Branding | Branding, Design, Film & Digital Studio in Vadodara",
+    default: "Branding & Design Agency in Vadodara | Aakruti Branding",
     template: "%s | Aakruti Branding",
   },
   description,
@@ -37,7 +38,6 @@ export const metadata: Metadata = {
     "website development Vadodara",
     "packaging design",
   ],
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "Aakruti Branding",
@@ -56,10 +56,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
+const business = {
   "@type": "ProfessionalService",
-  "@id": `${siteUrl}/#business`,
+  "@id": businessId,
   name: company.name,
   slogan: company.tagline,
   description,
@@ -76,7 +75,7 @@ const jsonLd = {
     addressRegion: "Gujarat",
     addressCountry: "IN",
   },
-  areaServed: ["IN", "US", "CA"],
+  areaServed: ["IN", "AE", "US", "CA"].map((name) => ({ "@type": "Country", name })),
   founder: { "@type": "Person", name: "Umang Patel", jobTitle: "Director" },
   openingHoursSpecification: [
     {
@@ -100,6 +99,21 @@ const jsonLd = {
   ],
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    business,
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: company.name,
+      url: `${siteUrl}/`,
+      inLanguage: "en-IN",
+      publisher: { "@id": businessId },
+    },
+  ],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${outfit.variable} ${urbanist.variable}`}>
@@ -116,7 +130,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <FloatingWhatsApp />
         <LayerType />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd data={jsonLd} />
       </body>
     </html>
   );
