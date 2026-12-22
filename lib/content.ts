@@ -225,22 +225,21 @@ export const films: Film[] = [
 
 // Posts in /public/social/{slug}-{n}.webp
 export const socialClients: { name: string; handle: string; slug: string; posts: number; where?: string }[] = [
-  { name: "PhysioMove", handle: "physiomove.us", slug: "physiomove-us", posts: 3, where: "USA" },
-  { name: "Foreign Buddy", handle: "foreignbuddyofficial", slug: "foreignbuddyofficial", posts: 3 },
-  { name: "A4 Power Strikers", handle: "a4powerstrikers", slug: "a4powerstrikers", posts: 3 },
-  { name: "iAimHigh.ai", handle: "iaimhigh.ai", slug: "iaimhigh-ai", posts: 3 },
-  { name: "Jupiter Enterprise", handle: "jupiterenterprise", slug: "jupiterenterprise", posts: 3 },
-  { name: "KB's Scoops & Bakes", handle: "kbsscoops", slug: "kbsscoops", posts: 3, where: "Texas" },
-  { name: "SRP Private Limited", handle: "srp_private_limited", slug: "srp-private-limited", posts: 3 },
-  { name: "Kidney Care Hospital", handle: "kidneycare_hospital", slug: "kidneycare-hospital", posts: 3 },
-  { name: "Canstar Light", handle: "canstarlightca", slug: "canstarlightca", posts: 3, where: "Canada" },
-  { name: "Sanjay Mehta Associates", handle: "sanjay_mehta_associates", slug: "sanjay-mehta-associates", posts: 3 },
-  { name: "Total Health Solutions", handle: "total_health_solutions_", slug: "total-health-solutions", posts: 3 },
-  { name: "GoCharge", handle: "gocharge_evcharger", slug: "gocharge-evcharger", posts: 3 },
-  { name: "Ovio", handle: "ovio_official_", slug: "ovio-official", posts: 3 },
-  { name: "Ketan Decorators", handle: "ketandecoratorsvadodara", slug: "ketandecoratorsvadodara", posts: 3 },
-  { name: "Siesta Farm", handle: "siesta.farm", slug: "siesta-farm", posts: 3 },
-  { name: "Raas Ni Raat", handle: "raas_ni_raat", slug: "raas-ni-raat", posts: 1 },
+  { name: "PhysioMove", handle: "physiomove.us", slug: "physiomove-us", posts: 4, where: "USA" },
+  { name: "Foreign Buddy", handle: "foreignbuddyofficial", slug: "foreignbuddyofficial", posts: 5 },
+  { name: "A4 Power Strikers", handle: "a4powerstrikers", slug: "a4powerstrikers", posts: 4 },
+  { name: "Jupiter Enterprise", handle: "jupiterenterprise", slug: "jupiterenterprise", posts: 6 },
+  { name: "KB's Scoops & Bakes", handle: "kbsscoops", slug: "kbsscoops", posts: 5, where: "Texas" },
+  { name: "SRP Private Limited", handle: "srp_private_limited", slug: "srp-private-limited", posts: 5 },
+  { name: "Kidney Care Hospital", handle: "kidneycare_hospital", slug: "kidneycare-hospital", posts: 5 },
+  { name: "Canstar Light", handle: "canstarlightca", slug: "canstarlightca", posts: 6, where: "Canada" },
+  { name: "Sanjay Mehta Associates", handle: "sanjay_mehta_associates", slug: "sanjay-mehta-associates", posts: 5 },
+  { name: "Total Health Solutions", handle: "total_health_solutions_", slug: "total-health-solutions", posts: 5 },
+  { name: "GoCharge", handle: "gocharge_evcharger", slug: "gocharge-evcharger", posts: 5 },
+  { name: "Ovio", handle: "ovio_official_", slug: "ovio-official", posts: 5 },
+  { name: "Ketan Decorators", handle: "ketandecoratorsvadodara", slug: "ketandecoratorsvadodara", posts: 5 },
+  { name: "Siesta Farm", handle: "siesta.farm", slug: "siesta-farm", posts: 5 },
+  { name: "Raas Ni Raat", handle: "raas_ni_raat", slug: "raas-ni-raat", posts: 7 },
 ];
 
 export const products: { name: string; img: string; type: string; link?: string; platforms?: string; text: string }[] = [

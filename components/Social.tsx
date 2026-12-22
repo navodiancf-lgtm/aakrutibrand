@@ -7,26 +7,36 @@ import { Drops } from "./Brand";
 
 type Post = { src: string; name: string; handle: string };
 
-const posts: Post[] = socialClients.flatMap((c) =>
-  Array.from({ length: c.posts }, (_, i) => ({ src: `/social/${c.slug}-${i + 1}.webp`, name: c.name, handle: c.handle })),
-);
-// interleave clients so neighbouring posts differ
+// first post of every client, then the second of every client, and so on, so neighbouring posts differ
+const maxPosts = Math.max(...socialClients.map((c) => c.posts));
+const posts: Post[] = Array.from({ length: maxPosts }, (_, i) =>
+  socialClients
+    .filter((c) => i < c.posts)
+    .map((c) => ({ src: `/social/${c.slug}-${i + 1}.webp`, name: c.name, handle: c.handle })),
+).flat();
 const byIndex = (n: number) => posts.filter((_, i) => i % 4 === n);
 const columns = [byIndex(0), byIndex(1), byIndex(2), byIndex(3)];
+// phones show three columns, so the fourth column's posts are shared out between them
+const phoneOnly = columns.map((_, ci) => (ci < 3 ? columns[3].filter((_, i) => i % 3 === ci) : []));
+const SECONDS_PER_POST = 4;
 
 export default function Social() {
   const root = useRef<HTMLDivElement>(null);
 
-  useSectionMotion(root, ({ desktop }) => {
-    gsap.utils.toArray<HTMLElement>("[data-scol]").forEach((col, i) => {
-      const dir = i % 2 === 0 ? -1 : 1;
-      gsap.fromTo(
+  useSectionMotion(root, () => {
+    // each column holds its posts twice: drift by one full set (half its height), then loop without a seam
+    const drifts = gsap.utils.toArray<HTMLElement>("[data-scol]").map((col, i) => {
+      const up = i % 2 === 0;
+      const shown = [...col.children].filter((el) => (el as HTMLElement).offsetHeight).length / 2;
+      return gsap.fromTo(
         col,
-        { yPercent: dir === -1 ? 0 : -30 },
+        { yPercent: up ? 0 : -50 },
         {
-          yPercent: dir === -1 ? -30 : 0,
+          yPercent: up ? -50 : 0,
           ease: "none",
-          scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: desktop ? 0.6 : true },
+          duration: Math.max(1, shown) * SECONDS_PER_POST,
+          repeat: -1,
+          scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", toggleActions: "play pause resume pause" },
         },
       );
     });
@@ -38,6 +48,17 @@ export default function Social() {
       ease: "power3.out",
       scrollTrigger: { trigger: root.current, start: "top 70%" },
     });
+
+    // hovering the wall holds it still
+    const wall = root.current?.querySelector("[data-swall]");
+    const hold = () => drifts.forEach((d) => d.pause());
+    const release = () => drifts.forEach((d) => d.resume());
+    wall?.addEventListener("pointerenter", hold);
+    wall?.addEventListener("pointerleave", release);
+    return () => {
+      wall?.removeEventListener("pointerenter", hold);
+      wall?.removeEventListener("pointerleave", release);
+    };
   });
 
   return (
@@ -76,17 +97,21 @@ export default function Social() {
         <div
           aria-label="Social media posts designed by Aakruti"
           role="region"
+          data-swall
           className="relative grid h-[640px] grid-cols-3 gap-3 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)] md:h-[100svh] md:max-h-[980px] md:grid-cols-4 md:gap-4"
         >
           {columns.map((col, ci) => (
-            <div key={ci} data-scol className={`flex flex-col gap-3 md:gap-4 ${ci === 3 ? "hidden md:flex" : ""}`}>
-              {[...col, ...col].map((p, i) => (
-                <figure key={i} className="overflow-hidden rounded-2xl bg-white shadow-[0_20px_40px_-30px_rgba(46,46,46,0.6)]">
+            <div key={ci} data-scol className={`flex h-max flex-col gap-3 pb-3 md:gap-4 md:pb-4 ${ci === 3 ? "hidden md:flex" : ""}`}>
+              {[0, 1].flatMap((copy) => [
+                ...col.map((p) => ({ ...p, copy, phone: false })),
+                ...phoneOnly[ci].map((p) => ({ ...p, copy, phone: true })),
+              ]).map((p) => (
+                <figure key={`${p.copy}${p.src}`} className={`${p.phone ? "md:hidden " : ""}overflow-hidden rounded-2xl bg-white shadow-[0_20px_40px_-30px_rgba(46,46,46,0.6)]`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={p.src}
-                    alt={i < col.length ? `Instagram post for ${p.name}` : ""}
-                    aria-hidden={i >= col.length || undefined}
+                    alt={p.copy === 0 ? `Instagram post for ${p.name}` : ""}
+                    aria-hidden={p.copy === 1 || undefined}
                     loading="lazy"
                     className="aspect-[4/5] w-full object-cover"
                   />

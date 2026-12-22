@@ -189,7 +189,7 @@ Countries: India · USA (PhysioMove, KB's Scoops & Bakes, Texas) · Canada (Cans
 | 11 | Vega rollator launch | Mobility Plus | Brand ad | 9:16 · 0:33 |
 | 12 | Different Province: immigration explainer | High Glow Immigrations | Motion | 9:16 · 0:28 |
 
-**Social media clients (Instagram):** PhysioMove (@physiomove.us, USA) · Foreign Buddy (@foreignbuddyofficial) · A4 Power Strikers (@a4powerstrikers) · iAimHigh.ai (@iaimhigh.ai) · Jupiter Enterprise (@jupiterenterprise) · KB's Scoops & Bakes (@kbsscoops, Texas) · SRP Private Limited (@srp_private_limited) · Kidney Care Hospital (@kidneycare_hospital) · Canstar Light (@canstarlightca, Canada) · Sanjay Mehta Associates (@sanjay_mehta_associates) · Total Health Solutions (@total_health_solutions_) · GoCharge (@gocharge_evcharger) · Ovio (@ovio_official_) · Ketan Decorators (@ketandecoratorsvadodara) · Siesta Farm (@siesta.farm) · Raas Ni Raat (@raas_ni_raat)
+**Social media clients (Instagram):** PhysioMove (@physiomove.us, USA) · Foreign Buddy (@foreignbuddyofficial) · A4 Power Strikers (@a4powerstrikers) · Jupiter Enterprise (@jupiterenterprise) · KB's Scoops & Bakes (@kbsscoops, Texas) · SRP Private Limited (@srp_private_limited) · Kidney Care Hospital (@kidneycare_hospital) · Canstar Light (@canstarlightca, Canada) · Sanjay Mehta Associates (@sanjay_mehta_associates) · Total Health Solutions (@total_health_solutions_) · GoCharge (@gocharge_evcharger) · Ovio (@ovio_official_) · Ketan Decorators (@ketandecoratorsvadodara) · Siesta Farm (@siesta.farm) · Raas Ni Raat (@raas_ni_raat)
 
 **Web, apps & software (built and live):**
 | Product | Type | Link | One-liner |
