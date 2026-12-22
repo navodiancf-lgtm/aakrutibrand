@@ -1,6 +1,7 @@
 import Social from "@/components/Social";
 import WorkNav from "@/components/WorkNav";
 import PageHead from "@/components/PageHead";
+import RelatedLinks from "@/components/RelatedLinks";
 import NextChapter from "@/components/NextChapter";
 import { chapter, workPages } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
@@ -18,6 +19,7 @@ export default function Page() {
       <PageHead num={chapter("/work/").num} title={w.label} line="Social media feeds we plan, design and run." crumbs={[{ href: "/work/", label: "Work" }]} />
       <WorkNav />
       <Social />
+      <RelatedLinks title="Want work like this?" paths={["/services/social-media-marketing/", "/real-estate/social-media/"]} />
       <NextChapter href="/work/apps/" label="Next in work" title="Web & apps" line={workPages[3].line} />
     </>
   );

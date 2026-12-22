@@ -1,6 +1,7 @@
 import DesignGrid from "@/components/DesignGrid";
 import WorkNav from "@/components/WorkNav";
 import PageHead from "@/components/PageHead";
+import RelatedLinks from "@/components/RelatedLinks";
 import NextChapter from "@/components/NextChapter";
 import { chapter, workPages } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
@@ -18,6 +19,7 @@ export default function Page() {
       <PageHead num={chapter("/work/").num} title={w.label} line="Logos, stationery, brochures, event branding and packaging." crumbs={[{ href: "/work/", label: "Work" }]} />
       <WorkNav />
       <DesignGrid />
+      <RelatedLinks title="Want work like this?" paths={["/services/logo-design/", "/services/brochure-design/", "/services/packaging-design/", "/services/graphic-design/"]} />
       <NextChapter href="/work/films/" label="Next in work" title="Films & motion" line={workPages[1].line} />
     </>
   );

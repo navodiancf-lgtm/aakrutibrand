@@ -1,6 +1,6 @@
 import { company, faqs, industries, realEstateFaqs, stats } from "@/lib/content";
 import { siteUrl } from "@/lib/seo";
-import { servicePages } from "@/lib/servicePages";
+import { realEstatePages, servicePages } from "@/lib/servicePages";
 
 export const dynamic = "force-static";
 
@@ -22,7 +22,7 @@ export function GET() {
     "## Services",
     [
       link("Real estate branding", "/real-estate/", "Project identity, brochures, launch films, social media and websites for property developers."),
-      ...servicePages.map((p) => link(p.title, `/services/${p.slug}/`, p.seo)),
+      ...[...realEstatePages, ...servicePages].map((p) => link(p.title, p.path, p.seo)),
       link("All services", "/services/", "Nine services and the six-step process."),
     ].join("\n"),
     "## Work and company",
