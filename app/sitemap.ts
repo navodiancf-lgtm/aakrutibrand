@@ -16,5 +16,9 @@ const images: Record<string, string[]> = {
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map((r) => ({ url: `${siteUrl}${r}`, images: images[r]?.map((src) => `${siteUrl}${src}`) }));
+  return [
+    ...routes.map((r) => ({ url: `${siteUrl}${r}`, images: images[r]?.map((src) => `${siteUrl}${src}`) })),
+    // Client site served from public/gujaratfire/, not a page of ours
+    { url: `${siteUrl}/gujaratfire/` },
+  ];
 }
