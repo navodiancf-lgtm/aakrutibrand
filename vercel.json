@@ -40,6 +40,11 @@
       "source": "/psm100au",
       "destination": "/psm100au/",
       "permanent": true
+    },
+    {
+      "source": "/gujaratfire",
+      "destination": "/gujaratfire/",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -112,6 +117,15 @@
     },
     {
       "source": "/onewaycab/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/gujaratfire/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
