@@ -125,15 +125,6 @@
       ]
     },
     {
-      "source": "/gujaratfire/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
-    },
-    {
       "source": "/psm100au/(.*)",
       "headers": [
         {

@@ -147,15 +147,16 @@ test("every page has its own title, description, canonical and breadcrumb", asyn
   expect(descriptions.size).toBe(routes.length);
 });
 
-test("sitemap lists only our own pages; demo sites and the hidden portfolio stay out of search", async ({ request }) => {
+test("sitemap lists our own pages and the Gujarat Fire client site; demo sites and the hidden portfolio stay out of search", async ({ request }) => {
   const xml = await (await request.get("./sitemap.xml")).text();
   const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  expect(locs).toEqual(routes.map((r) => `https://www.aakrutibranding.com${r}`));
+  expect(locs).toEqual([...routes, "/gujaratfire/"].map((r) => `https://www.aakrutibranding.com${r}`));
   const noindex = vercel.headers.filter((h) => h.headers.some((x) => x.key === "X-Robots-Tag" && x.value.includes("noindex"))).map((h) => h.source);
   for (const p of ["umangpatel", "onewaycab", "psm100au", "justnature", "sahrova", "lumarah", "verandor"]) {
     expect(noindex).toContain(`/${p}/(.*)`);
     expect(xml).not.toContain(`.com/${p}/`);
   }
+  expect(noindex).not.toContain("/gujaratfire/(.*)");
 });
 
 test("service pages: linked from the services rail and the footer, with answer, work and questions in the HTML", async ({ page, request }) => {
