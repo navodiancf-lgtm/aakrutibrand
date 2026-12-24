@@ -1,0 +1,11 @@
+{
+  "fps": 24,
+  "resolution": [1920, 1080],
+  "building": { "width": 24, "depth": 14, "floors": 7, "floor_height": 3.1, "bays": 6, "balcony": 1.5 },
+  "sun": { "elevation": 32, "azimuth": -50 },
+  "trees": 24,
+  "shots": [
+    { "name": "arrival", "seconds": 2, "move": "dolly", "from": [-16, -44, 1.7], "to": [-9, -34, 1.7], "look": [0, -6, 9], "lens": 24 },
+    { "name": "orbit", "seconds": 2, "move": "orbit", "from": [30, -38, 20], "look": [0, 0, 10], "degrees": -25, "lens": 32 }
+  ]
+}
