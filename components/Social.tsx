@@ -121,6 +121,9 @@ export default function Social() {
           ))}
         </div>
       </div>
+      <p className="mx-auto max-w-[1240px] px-5 pb-8 text-[12px] italic text-aakruti-grey md:px-8 md:pt-6">
+        Selected work from previous employment; credits to the respective companies.
+      </p>
     </div>
   );
 }
