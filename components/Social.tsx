@@ -74,7 +74,7 @@ export default function Social() {
             <span className="text-aakruti-teal-ink">stop</span> for.
           </h2>
           <p className="mt-5 max-w-md text-aakruti-grey">
-            Real posts from the feeds we plan, design and run: festive campaigns, product launches and everyday content
+            Real posts our team has designed: festive campaigns, product launches and everyday content
             for brands in India, the USA and Canada.
           </p>
           <ul className="mt-8 flex flex-wrap gap-2">

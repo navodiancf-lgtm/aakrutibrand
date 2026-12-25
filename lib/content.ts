@@ -52,7 +52,7 @@ export const nextChapter = (href: string) => chapters[(chapters.findIndex((c) =>
 export const workPages = [
   { href: "/work/design/", label: "Design", line: "Identity, print, packaging" },
   { href: "/work/films/", label: "Films & motion", line: "Brand ads, motion graphics, reels, AI cinema" },
-  { href: "/work/social/", label: "Social", line: "Feeds we plan, design and run" },
+  { href: "/work/social/", label: "Social", line: "Posts our team has designed" },
   { href: "/work/apps/", label: "Web & apps", line: "Websites, apps and software, live" },
   { href: "/work/projects/", label: "Projects", line: "Whole websites, from first scroll to enquiry" },
 ];

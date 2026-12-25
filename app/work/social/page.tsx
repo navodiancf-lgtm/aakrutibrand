@@ -11,14 +11,14 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
   "/work/social/",
   "Social Media Marketing Work",
-  "Instagram posts and feeds that Aakruti Branding plans, designs and runs for healthcare, food, energy and retail brands in India, the USA and Canada.",
+  "Instagram posts designed by the Aakruti Branding team for healthcare, food, energy and retail brands in India, the USA and Canada.",
 );
 
 export default function Page() {
   const w = workPages[2];
   return (
     <>
-      <PageHead num={chapter("/work/").num} title={w.label} line="Social media feeds we plan, design and run." crumbs={[{ href: "/work/", label: "Work" }]} />
+      <PageHead num={chapter("/work/").num} title={w.label} line="Social media posts our team has designed." crumbs={[{ href: "/work/", label: "Work" }]} />
       <WorkNav />
       <Social />
       <section aria-labelledby="cases-title" className="bg-white py-16 md:py-24">
