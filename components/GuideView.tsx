@@ -1,3 +1,4 @@
+import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
@@ -50,12 +51,21 @@ export default function GuideView({ guide: g }: { guide: Guide }) {
                     {n + 1}
                   </span>
                   <div>
-                    <h3 className="text-lg font-semibold text-aakruti-ink">{x.title}</h3>
+                    <h3 className="text-lg font-semibold text-aakruti-ink">
+                      {x.href ? (
+                        <Link href={x.href} className="text-aakruti-teal-ink underline underline-offset-4">
+                          {x.title}
+                        </Link>
+                      ) : (
+                        x.title
+                      )}
+                    </h3>
                     <p className="mt-1 text-aakruti-grey">{x.text}</p>
                   </div>
                 </li>
               ))}
             </ol>
+            {s.outro && <p className="mt-6 max-w-3xl text-lg text-aakruti-ink">{s.outro}</p>}
           </div>
         </section>
       ))}
