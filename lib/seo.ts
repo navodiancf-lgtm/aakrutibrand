@@ -59,6 +59,8 @@ export const routes: string[] = [
   "/work/apps/",
   "/work/projects/",
   "/work/projects/truevalue-holidays/",
+  "/work/projects/gujarat-fire/",
+  "/work/projects/pizza-bell/",
   "/work/projects/justnature/",
   "/work/projects/sahrova/",
   "/work/projects/lumarah/",
