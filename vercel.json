@@ -45,6 +45,11 @@
       "source": "/gujaratfire",
       "destination": "/gujaratfire/",
       "permanent": true
+    },
+    {
+      "source": "/pizzabell",
+      "destination": "/pizzabell/",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -162,6 +167,15 @@
     },
     {
       "source": "/verandor/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/pizzabell/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
