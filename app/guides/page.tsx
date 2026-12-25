@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
   "/guides/",
   "Branding Guides for Business Owners",
-  "Free, practical guides from a Vadodara branding studio: a real estate launch checklist, a logo approval checklist and how to choose a branding agency.",
+  "Free, practical guides from a Vadodara branding studio: real estate launch checklists for India and Dubai, a logo checklist and how to choose an agency.",
 );
 
 export default function Page() {

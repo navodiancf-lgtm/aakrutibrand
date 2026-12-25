@@ -95,7 +95,7 @@ export default function RealEstatePage() {
       </section>
       <DubaiBand />
       <FaqList faqs={realEstateFaqs} title="Developers ask" />
-      <RelatedLinks title="Go deeper" paths={["/guides/real-estate-launch-checklist/", "/real-estate/brochure-design/", "/real-estate/social-media/", "/services/video-production/", "/services/website-design/"]} />
+      <RelatedLinks title="Go deeper" paths={["/guides/real-estate-launch-checklist/", "/guides/dubai-off-plan-launch-checklist/", "/real-estate/brochure-design/", "/real-estate/social-media/", "/services/video-production/", "/services/website-design/"]} />
       <NextChapter href={next.href} num={next.num} title={next.title} line={next.line} />
     </>
   );

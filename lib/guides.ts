@@ -12,7 +12,7 @@ export type Guide = {
   updated: string;
   answerTitle: string;
   answer: string[]; // the first paragraph is the short answer: search and AI answers quote it
-  sections: { title: string; intro?: string; items: { title: string; text: string }[] }[];
+  sections: { title: string; intro?: string; items: { title: string; text: string; href?: string }[]; outro?: string }[]; // href turns the item title into a link
   note?: string;
   sources?: { label: string; href: string }[];
   faqs: { q: string; a: string }[];
@@ -90,7 +90,110 @@ export const guides: Guide[] = [
       { q: "Do I need a website for one project?", a: "A single good page is enough for many projects. It gives buyers one correct place for the plans, location and RERA details, and gives your ads somewhere to send people." },
       { q: "Should the project have its own logo?", a: "Usually yes, with the developer's name beside it. The project gets its own character and the developer's name builds trust for the next one." },
     ],
-    related: ["/real-estate/brochure-design/", "/real-estate/social-media/", "/work/social/siesta-farm/"],
+    related: ["/guides/dubai-off-plan-launch-checklist/", "/real-estate/brochure-design/", "/real-estate/social-media/", "/work/social/siesta-farm/"],
+  },
+  {
+    slug: "dubai-off-plan-launch-checklist",
+    path: "/guides/dubai-off-plan-launch-checklist/",
+    title: "Dubai off-plan launch checklist",
+    metaTitle: "Dubai Off-Plan Launch Branding Checklist",
+    seo: "Launching an off-plan project in Dubai? A 5-step branding checklist covering naming, trust signals, RERA-ready ads, launch timeline and post-launch content.",
+    line: "Five branding steps for developers, in the order we would do them.",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    answerTitle: "Your brand is the product",
+    answer: [
+      "Off-plan project marketing in Dubai starts with one fact: buyers commit before a single floor is built, so for the first months your brand is the product.",
+      "An off-plan buyer has no lobby to walk through. They judge the project by its name, its renders, its brochure, its ads and how quickly someone answers their question. If those feel generic or rushed, the project feels risky, however good the floor plans are.",
+      "Dubai also sets clear rules on when and how you can market. RERA Circular 02-2025 tells developers not to market or promote a project until registration is complete and the escrow account is open, and it says every real estate advertisement must include a QR code linked to the project's marketing permit. So your branding has to be ready before the permit arrives, and compliant on the day it does.",
+      "Here are the five branding steps we would complete before a Dubai off-plan launch, in the order we would do them.",
+    ],
+    sections: [
+      {
+        title: "Step 1: Lock the brand foundation before the permit",
+        intro: "Build the brand while registration and escrow paperwork move forward, because none of this work is public yet.",
+        items: [
+          { title: "Buyer", text: "Decide who the project is really for. End users, such as families moving within Dubai, and investors, who look at yield, resale and the payment plan, want different messages. One launch rarely speaks well to both." },
+          { title: "Positioning line", text: "One sentence that says why this project, in this location, for this buyer." },
+          { title: "Name", text: "Check that it works in English and Arabic, is easy to say on a phone call, and is not already used by another project nearby." },
+          { title: "Identity system", text: "Logo, colours, type and a render style that hold up on a site hoarding, an Instagram post and a 40-page brochure." },
+        ],
+      },
+      {
+        title: "Step 2: Build trust signals into every asset",
+        intro: "Off-plan buyers have learned to look for proof. Property Finder's guide for agents advises pointing buyers to the project's escrow account, the Oqood registration and RERA-certified construction progress on Mashrooi, and to “trust audited progress, not brochures”. Good branding makes that proof easy to find.",
+        items: [
+          { title: "QR code space", text: "Reserve a place for the permit QR code in every ad and brochure layout from the start, so it is not squeezed in at the last minute." },
+          { title: "Track record", text: "Give the developer's completed projects their own page or spread, with handover dates and photos of finished buildings." },
+          { title: "Payment plan", text: "Show it as a clear visual timeline from booking to handover. Include the costs that sit outside the instalments, such as the 4% DLD registration fee, and say when each one is due." },
+          { title: "Claims", text: "Avoid promises you can't prove, such as guaranteed returns or fixed handover dates you don't control. Specific and checkable beats loud." },
+        ],
+      },
+      {
+        title: "Step 3: Prepare a compliant launch kit",
+        intro: "The launch kit is everything sales teams, brokers and ads will use in the first 60 days. Build it as one system, so every piece looks and sounds the same.",
+        items: [
+          { title: "Renders and walkthrough film", href: "/services/video-production/", text: "3D renders and a short film covering the exterior, lobby, a typical unit, amenities and views." },
+          { title: "Brochure and floor-plan book", href: "/services/brochure-design/", text: "In English and Arabic, planned together rather than translated at the end." },
+          { title: "Project website", href: "/services/website-design/", text: "A site or landing page with an enquiry form and a WhatsApp button that loads fast on mobile." },
+          { title: "Ad creative set", text: "For Meta and Google in feed, story and display sizes, each with QR code space." },
+          { title: "Broker kit", text: "Fact sheet, approved images, approved copy and the payment plan visual." },
+        ],
+        outro: "Permits go beyond ads. Dubai Land Department's Real Estate Ad Permit service, known as Trakheesi, covers activities such as online and outdoor ads, billboards, SMS campaigns, project launch events, exhibitions and seminars, each with its own documents. Leave time for them in your launch calendar.",
+      },
+      {
+        title: "Step 4: Plan the launch timeline backwards",
+        intro: "Fix the launch date and work back from it. Here is a sample 12-week plan that we would adjust for each project.",
+        items: [
+          { title: "Weeks 12 to 9", text: "Buyer research, positioning, name and identity." },
+          { title: "Weeks 8 to 6", text: "Renders, walkthrough film and brochure design." },
+          { title: "Weeks 5 to 3", text: "Website, ad creatives, broker kit and final Arabic versions." },
+          { title: "Weeks 2 to 1", text: "Permits in hand, QR codes placed, final checks and broker briefing." },
+          { title: "Launch week", text: "Event, ads live and every enquiry answered quickly." },
+        ],
+        outro: "If you plan to show the project at a property exhibition, DLD asks for the exhibition documents at least one month before the exhibition date, and only preliminary reservations are allowed there, not sales.",
+      },
+      {
+        title: "Step 5: Keep the brand alive after launch day",
+        intro: "Property Finder notes that most off-plan launches target handover in 18 to 36 months. That is a long time for a brand to go quiet.",
+        items: [
+          { title: "Progress updates", text: "Monthly posts and emails with real site photos, tied to verified construction progress." },
+          { title: "Content calendar", href: "/services/social-media-marketing/", text: "Milestones, community stories and amenity reveals on social media." },
+          { title: "Handover pack", text: "Designed in the same identity, so the last impression matches the first." },
+        ],
+      },
+      {
+        title: "Example: a mid-size launch",
+        intro: "This is a hypothetical example, not a real project or client. Imagine “Sahara Grove”, a 120-unit mid-rise in a family-focused Dubai community, aimed at families moving up from renting.",
+        items: [
+          { title: "Foundation", text: "A calm, family-first positioning and a name tested in English and Arabic." },
+          { title: "Trust", text: "The developer's finished buildings and a one-chart payment plan come early in the brochure." },
+          { title: "Launch kit", text: "The walkthrough is built around the play area and the school run, with matching bilingual ads." },
+          { title: "Timeline", text: "Work starts 12 weeks before launch, so permits and QR codes are ready on day one." },
+          { title: "After launch", text: "A monthly “site diary” post keeps buyers engaged until handover." },
+        ],
+      },
+      {
+        title: "How Aakruti Branding can help",
+        intro: "Aakruti Branding is a branding studio in Vadodara, India. We can work with developers in Dubai remotely, over WhatsApp and email. We design the pieces in this checklist: project logo and identity, brochures with plans, brand ad films, launch and event branding, exhibition stalls, project websites and ad creatives.",
+        items: [
+          { title: "Planning an off-plan launch in Dubai?", href: "/contact/", text: "Talk to us about your project." },
+          { title: "Launching in Gujarat instead?", href: "/guides/real-estate-launch-checklist/", text: "Our real estate launch checklist covers GujRERA." },
+        ],
+      },
+    ],
+    note: "This is design advice, not legal advice. Check the current rules with DLD and RERA before you launch.",
+    sources: [
+      { label: "RERA Circular 02-2025 on marketing real estate projects (PDF)", href: "https://dubailand.gov.ae/media/ekpflxkw/compliance-with-law-no-8-of-2007-regarding-the-marketing-of-real-estate-projects.pdf" },
+      { label: "Dubai Land Department: Real Estate Ad Permit", href: "https://dubailand.gov.ae/en/eservices/real-estate-permit-application/" },
+      { label: "Property Finder's off-plan guide for agents", href: "https://www.propertyfinder.ae/partnerhub/the-fundamentals-every-agent-needs-to-know-about-off-plan-deals-in-dubai/" },
+    ],
+    faqs: [
+      { q: "Can a developer start marketing an off-plan project before RERA registration?", a: "No. RERA Circular 02-2025 tells developers to refrain from marketing or promoting any real estate project until all registration requirements are met and the escrow account is open. Branding work can happen during this period; it just should not go public yet." },
+      { q: "Does every off-plan ad in Dubai need a permit and a QR code?", a: "The same circular says developers need an official RERA permit before marketing, and that every real estate advertisement must include a QR code linked to the project's marketing permit. Launch events, exhibitions and seminars have their own permit types through DLD's Trakheesi service." },
+      { q: "How early should branding start before an off-plan launch?", a: "We recommend about 12 weeks before launch for a mid-size project, and longer if the project needs a new name and identity from scratch." },
+    ],
+    related: ["/real-estate/", "/guides/real-estate-launch-checklist/", "/real-estate/brochure-design/", "/real-estate/social-media/"],
   },
   {
     slug: "logo-checklist",
