@@ -1,10 +1,12 @@
 // Practical guides (/guides/ and /guides/<slug>/). Advice a business owner can use without hiring us.
-// Legal points need a source in `sources`. No prices, invented numbers or claims about other agencies.
+// Text (not FAQs or titles) can link with [label](/path/ or https://...).
+// Legal points need a source in `sources` or a link in the text. No prices, invented numbers or claims about other agencies.
 
 export type Guide = {
   slug: string;
   path: string;
   title: string; // H1 and link text
+  headline?: string; // a longer H1, when the title alone says too little
   metaTitle: string;
   seo: string; // meta description, 160 characters at most
   line: string;
@@ -12,7 +14,7 @@ export type Guide = {
   updated: string;
   answerTitle: string;
   answer: string[]; // the first paragraph is the short answer: search and AI answers quote it
-  sections: { title: string; intro?: string; items: { title: string; text: string; href?: string }[]; outro?: string }[]; // href turns the item title into a link
+  sections: { title: string; intro?: string | string[]; items: { title: string; text: string; href?: string }[]; outro?: string }[]; // href turns the item title into a link
   note?: string;
   sources?: { label: string; href: string }[];
   faqs: { q: string; a: string }[];
@@ -193,7 +195,110 @@ export const guides: Guide[] = [
       { q: "Does every off-plan ad in Dubai need a permit and a QR code?", a: "The same circular says developers need an official RERA permit before marketing, and that every real estate advertisement must include a QR code linked to the project's marketing permit. Launch events, exhibitions and seminars have their own permit types through DLD's Trakheesi service." },
       { q: "How early should branding start before an off-plan launch?", a: "We recommend about 12 weeks before launch for a mid-size project, and longer if the project needs a new name and identity from scratch." },
     ],
-    related: ["/real-estate/", "/guides/real-estate-launch-checklist/", "/real-estate/brochure-design/", "/real-estate/social-media/"],
+    related: ["/guides/dubai-developer-brand-identity/", "/real-estate/", "/guides/real-estate-launch-checklist/", "/real-estate/brochure-design/", "/real-estate/social-media/"],
+  },
+  {
+    slug: "dubai-developer-brand-identity",
+    path: "/guides/dubai-developer-brand-identity/",
+    title: "Dubai developer brand identity",
+    headline: "Real Estate Developer Brand Identity in Dubai: From Logo to Sales Gallery",
+    metaTitle: "Real Estate Developer Brand Identity, Dubai",
+    seo: "How to build a real estate developer brand identity in Dubai: project naming, an Arabic and English logo, simple brand rules and a sales gallery buyers trust.",
+    line: "Five steps to a developer name that buyers recognise on every project.",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    answerTitle: "The short answer",
+    answer: [
+      "A strong real estate developer brand identity in Dubai means a buyer recognises your company before they read the project’s name.",
+      "Most launches get plenty of design: a project logo, renders, a brochure, a film. The company behind the project often gets one small line at the bottom of the page. Then the next launch arrives with a new agency, new colours and a new tone, and the developer starts from zero again.",
+      "That is a risk in a busy market. Gulf News, citing Dubai Land Department (DLD) figures, reported that [186 new development companies](https://gulfnews.com/business/property/dubai-attracts-186-new-property-developers-in-first-seven-months-of-2026-1.500641994) entered Dubai in the first seven months of 2026. A buyer comparing two similar towers is also comparing two developers.",
+      "Your brand identity is everything that stays the same from one project to the next: name, logo, colours, type, language, tone and the feel of your sales gallery. Here is how we would build it, in five steps. If you are preparing one specific launch, start with our [Dubai off-plan launch checklist](/guides/dubai-off-plan-launch-checklist/) instead.",
+    ],
+    sections: [
+      {
+        title: "Step 1: Decide how projects carry your name",
+        intro: "Choose this before anyone draws a logo.",
+        items: [
+          { title: "Developer first", text: "Every project uses the company name and logo, with a simple project name beside it. This suits developers whose projects are alike." },
+          { title: "Project first, developer signs", text: "Each project has its own logo, and “by [your company]” appears in a fixed place and size. This suits a mix of towers, villas and price levels." },
+          { title: "Separate brands", text: "The projects don’t mention each other. Trust earned on one doesn’t help the next, so choose this only when the buyers are truly different." },
+        ],
+        outro: "For a new developer, we would usually start with the second option. Whichever you choose, settle it before you register the project name. [Renaming a registered project](https://dubailand.gov.ae/en/eservices/rename-project) means an application to DLD with your reasons, a no-objection letter from the main developer and a notice to investors.",
+      },
+      {
+        title: "Step 2: Draw the logo in Arabic and English together",
+        intro: "[Decree No. 6 of 2020](https://dlp.dubai.gov.ae/Legislation%20Reference/2020/Decree%20No.%20%286%29%20of%202020%20Regulating%20Advertisements%20in%20the%20Emirate%20of%20Dubai.html), which covers outdoor advertising in Dubai, asks for Arabic as the main language. It should fill at least half of the ad, at the top or on the right, with no spelling or grammar mistakes. So your Arabic name needs as much design care as the English one.",
+        items: [
+          { title: "One pair", text: "Design both versions at the same time, with the same weight and character." },
+          { title: "Real sizes", text: "Test the pair on a site hoarding, a brochure spine and a WhatsApp profile photo." },
+          { title: "One colour", text: "Make a version that works in etched glass, metal letters and a rubber stamp." },
+          { title: "Protection", text: "Search the name, then apply for a trade mark early. The [Ministry’s process](https://www.moet.gov.ae/en/w/trademark-registration-2) includes an examination and a 30-day period in which others can object." },
+        ],
+        outro: "Our [logo checklist](/guides/logo-checklist/) has more checks to do before you approve a design.",
+      },
+      {
+        title: "Step 3: Write rules people will really use",
+        intro: "Nobody opens a 90-page brand book. Start with a few pages that answer four questions.",
+        items: [
+          { title: "What never changes?", text: "The developer’s logo position, the Arabic and English type, and the space for the permit QR code that [RERA requires in every real estate ad](https://dubailand.gov.ae/media/ekpflxkw/compliance-with-law-no-8-of-2007-regarding-the-marketing-of-real-estate-projects.pdf)." },
+          { title: "What can change?", text: "Project colours, photography and headlines." },
+          { title: "How do we speak?", text: "Choose facts over big words. Dubai Municipality launched [new outdoor advertising content guidelines](https://www.dm.gov.ae/advertising-content-guidelines-launched/) in October 2026, and they are [reported to ban](https://www.emirates247.com/uae/advertising-in-dubai-the-new-municipality-guide-bans-these-phrases-images-and-clothing-standards-on-billboards/6961) phrases such as “unparalleled in the world”." },
+          { title: "Who says yes?", text: "Name one person who approves every piece, including the ones brokers make." },
+        ],
+      },
+      {
+        title: "Step 4: Repeat it in everything a buyer touches",
+        intro: "Keep these pieces the same from launch to launch.",
+        items: [
+          { title: "Brochure", text: "Give every [project brochure](/real-estate/brochure-design/) the same developer page, with finished buildings, handover dates and who to call." },
+          { title: "Website", text: "Keep project pages under one developer [website](/services/website-design/), so each launch adds to the last one." },
+          { title: "Social media", text: "Run one developer account with a series for each project, not a new account for every launch." },
+          { title: "Broker kit", text: "Share templates with the logo, facts and QR space locked, so brokers edit only their contact details." },
+        ],
+      },
+      {
+        title: "Step 5: Turn the sales gallery into your brand",
+        intro: [
+          "The gallery is where a buyer finally stands inside your identity. Two public examples, neither of them our work, show what developers put there. Wadan Developments’ Dubai gallery has [a furnished show apartment and a detailed scale model](https://www.khaleejtimes.com/property/wadan-developments-opens-sales-gallery-and-unveils-first-landmark-project-nuvana-in-dubai). Samana Developers says its Business Bay gallery displays [waterproofing and soundproofing systems](https://www.zawya.com/en/press-release/companies-news/samana-developers-strengthens-dubai-footprint-with-launch-of-a-new-sales-gallery-in-business-bay-d4320bjj) as well as appliances and finishes. Showing what is normally hidden behind a wall can earn trust.",
+          "Plan the visit as a walk:",
+        ],
+        items: [
+          { title: "Entrance", text: "The developer’s name first, the project’s name second." },
+          { title: "Your story", text: "Finished projects and dates, before the visitor reaches the scale model." },
+          { title: "Model and show apartment", text: "Labels in Arabic and English, in your brand type, with renders marked as artist’s impressions." },
+          { title: "Materials table", text: "Real samples, named exactly as they are in the brochure." },
+          { title: "Meeting room", text: "Payment plan, permit details and floor plans, in the same design on screen and on paper." },
+          { title: "Way out", text: "One folder or one WhatsApp message that looks like the place they just left." },
+        ],
+      },
+      {
+        title: "Example: one developer, two projects",
+        intro: [
+          "This example is fictional. Sahrova and Lumarah are concept projects we designed for our own website, not real developments or clients.",
+          "[Sahrova](/work/projects/sahrova/) is a tower rising out of the desert. [Lumarah](/work/projects/lumarah/) is a row of beachfront villas. Imagine that one developer is building both.",
+        ],
+        items: [
+          { title: "What changes", text: "Sahrova keeps its sand, mist and height. Lumarah keeps its palms, glass and sea light. Each has its own logo and its own buyer." },
+          { title: "What stays", text: "The “by” line in the same corner, one Arabic and English logo pair, the same developer page, the same materials table and the same plain way of writing." },
+        ],
+        outro: "A buyer who visited Sahrova last year walks into the Lumarah gallery and already knows whose it is.",
+      },
+      {
+        title: "How Aakruti Branding can help",
+        intro: [
+          "Aakruti Branding is a branding studio in Vadodara, India. We can work with [real estate developers](/real-estate/) in Dubai remotely, over WhatsApp and email. We design logos and identity systems, brand guidelines, brochures, films, presentations, banners and websites, including the pieces a buyer sees inside a sales gallery. The interior fit-out stays with your interior team.",
+          "Building a developer brand in Dubai? [Talk to us about your project](/contact/).",
+        ],
+        items: [],
+      },
+    ],
+    note: "This is design advice, not legal advice. Check the current rules with DLD, RERA and Dubai Municipality before you advertise.",
+    faqs: [
+      { q: "What is the difference between a developer brand and a project brand?", a: "The project brand sells one project to one type of buyer. The developer brand belongs to the company and carries trust from one project to the next, so it should change slowly." },
+      { q: "Does a developer’s logo need an Arabic version in Dubai?", a: "We recommend one. The outdoor advertising decree asks for Arabic as the main language of the ad, so your name will appear beside Arabic text on hoardings and billboards. Ask the authority that issues your permit how it treats logos and trade names." },
+      { q: "What can a new developer show without any finished projects?", a: "Show what a buyer can check: the people running the company, the architect and contractor, the project’s registration and escrow details, and dated photos of site progress. Never present someone else’s buildings as your own." },
+    ],
+    related: ["/guides/dubai-off-plan-launch-checklist/", "/guides/logo-checklist/", "/real-estate/brochure-design/", "/work/projects/"],
   },
   {
     slug: "logo-checklist",
@@ -247,7 +352,7 @@ export const guides: Guide[] = [
       { q: "When should an old logo change?", a: "When it causes a real problem: people misread it, it fails on phones, or the business now does something else. Being bored of it is not a reason. Your customers see it far less than you do." },
       { q: "Which file should I send to a printer?", a: "A PDF or AI vector file with the colour codes. Send a PNG only for screens." },
     ],
-    related: ["/services/logo-design/", "/guides/choose-branding-agency/", "/services/packaging-design/"],
+    related: ["/services/logo-design/", "/guides/choose-branding-agency/", "/guides/dubai-developer-brand-identity/", "/services/packaging-design/"],
   },
   {
     slug: "choose-branding-agency",
