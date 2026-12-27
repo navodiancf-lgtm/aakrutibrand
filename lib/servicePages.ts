@@ -16,7 +16,7 @@ export type ServicePage = {
   seo: string; // meta description, 160 characters at most
   line: string;
   answerTitle: string;
-  answer: string[]; // the first paragraph has to make sense on its own: search and AI answers quote it
+  answer: string[]; // the first paragraph has to make sense on its own: search and AI answers quote it. Later ones can hold [label](/path/) links
   includes: { title: string; text: string }[];
   workTitle: string;
   workShape: "wide" | "tall" | "screen";
@@ -48,9 +48,9 @@ const app = (name: string): Work => {
   const p = products.find((x) => x.name === name)!;
   return { src: p.img, alt: `${p.name}: ${p.text}`, label: `${p.name} · ${p.type}` };
 };
-const site = (slug: string): Work => {
+const site = (slug: string, n = 1): Work => {
   const p = projects.find((x) => x.slug === slug)!;
-  return { src: p.shots[0].src, alt: p.shots[0].alt, label: `${p.name} · ${p.kind}` };
+  return { src: p.shots[n - 1].src, alt: p.shots[n - 1].alt, label: `${p.name} · ${p.kind}` };
 };
 
 export const servicePages: ServicePage[] = [
@@ -316,8 +316,8 @@ export const realEstatePages: ServicePage[] = [
     path: "/real-estate/brochure-design/",
     service: "Creative & Print Design",
     title: "Real estate brochure design",
-    metaTitle: "Real Estate Brochure Design, Vadodara",
-    seo: "Real estate brochure design for builders and developers, with 2D planning drawings. Plus a checklist of what a project brochure should include in India.",
+    metaTitle: "Real Estate Brochure Design for Dubai & India",
+    seo: "Real estate brochure design for developers in Dubai and India, with 2D planning drawings. Plus a checklist of what a project brochure should include.",
     line: "Project brochures with 2D plans, for builders and developers.",
     answerTitle: "The brochure on the sales desk",
     answer: [
@@ -369,8 +369,8 @@ export const realEstatePages: ServicePage[] = [
     path: "/real-estate/social-media/",
     service: "Social Media Marketing",
     title: "Real estate social media",
-    metaTitle: "Real Estate Social Media Marketing",
-    seo: "Social media marketing for builders and developers: what to post before launch, at launch, while selling and at possession, planned and designed in Vadodara.",
+    metaTitle: "Real Estate Social Media for Dubai & India",
+    seo: "Social media for real estate developers in Dubai and India: what to post before launch, at launch, while selling and at handover, planned and designed for you.",
     line: "Instagram and Facebook for builders and developers, from teaser to possession.",
     answerTitle: "A feed that follows the project",
     answer: [
@@ -408,8 +408,148 @@ export const realEstatePages: ServicePage[] = [
       { q: "When should social media start for a new project?", a: "Before the launch, once the project name and identity are ready, so people already know the project when bookings open. Check with your RERA consultant when you are allowed to advertise." },
       { q: "Can you promise a number of leads?", a: "No. Leads depend on the location, the price, the ad budget and how quickly your team calls back. We plan the content and ads, report every month and improve from what the numbers show." },
       { q: "Do you also make the brochure and website?", a: "Yes. The project logo, brochure, films, ads and website can come from the same team, so buyers see one look everywhere." },
+      { q: "Can you handle social media for a Dubai project?", a: "Yes, we can. We plan and design from Vadodara, and we can work with developers in Dubai and the UAE remotely. Share your permit details before an ad goes live, so its QR code has a place in the design." },
     ],
     related: ["/work/social/siesta-farm/", "/guides/real-estate-launch-checklist/", "/real-estate/brochure-design/", "/services/video-production/"],
+  },
+  {
+    slug: "performance-marketing",
+    path: "/real-estate/performance-marketing/",
+    service: "Performance Marketing",
+    title: "Real estate performance marketing",
+    metaTitle: "Real Estate Performance Marketing for Dubai",
+    seo: "Google Ads, paid social, SEO and WhatsApp marketing for real estate developers in Dubai and India, with ads, landing pages and reports from one studio.",
+    line: "Google, social and WhatsApp campaigns for developers in Dubai and India.",
+    answerTitle: "From the ad to the site visit",
+    answer: [
+      "Aakruti Branding plans and manages performance marketing for real estate developers from its studio in Vadodara, Gujarat. That covers Google Ads, paid social, SEO, WhatsApp and email marketing. The same team designs the ads and builds the landing page, and we can work with developers in Dubai and the UAE remotely.",
+      "An ad only opens the door. The page behind it, the reply on WhatsApp and the call from your sales team decide whether an enquiry becomes a visit. So we plan the whole path, not only the ad.",
+    ],
+    includes: [
+      { title: "Google Ads", text: "Search, display and YouTube campaigns for people already looking for property." },
+      { title: "Paid social", text: "Set-up and management of ads on Instagram, Facebook and LinkedIn." },
+      { title: "Landing pages", text: "One project, one page, with an enquiry form and a WhatsApp button." },
+      { title: "SEO", text: "Project and location pages planned around what buyers search for." },
+      { title: "WhatsApp & email", text: "Follow-ups for people who have asked to hear from you." },
+      { title: "Monthly reports", text: "What ran, what it brought and what we change next." },
+    ],
+    guide: {
+      title: "Before you spend",
+      intro: "Check these six points before the first ad goes live. They cost little to fix now and a lot to fix during a campaign.",
+      items: [
+        { title: "Permission to advertise", text: "Have the project's registration and ad permit in hand. The rules differ between Dubai and each Indian state." },
+        { title: "One buyer per campaign", text: "Families and investors ask different questions, so give each group its own ads and page." },
+        { title: "A page that matches the ad", text: "The headline, picture and unit type in the ad should be the first things people see after the click." },
+        { title: "A named person for enquiries", text: "Decide who replies, on which number and during which hours." },
+        { title: "Tracking", text: "Count calls, forms and WhatsApp chats separately, so you know which ad brought which enquiry." },
+        { title: "Feedback from sales", text: "Ask the sales team each week which enquiries were real, and move the budget accordingly." },
+      ],
+    },
+    workTitle: "Property ads by our team",
+    workShape: "tall",
+    work: [reAd("016"), reAd("024"), reAd("006")],
+    workNote: "Earlier work by our team, created before Aakruti Branding.",
+    workHref: { href: "/real-estate/", label: "See real estate work" },
+    faqs: [
+      { q: "Can you run ads for a project in Dubai?", a: "Yes, we can. We work from Vadodara and can manage campaigns for developers in Dubai and the UAE remotely. Our day covers 7:30am to 4:30pm Dubai time." },
+      { q: "Should a developer start with Google Ads or social media ads?", a: "Google Ads reach people who are already searching. Social ads introduce the project to people who are not searching yet. Many launches need both, and the split depends on the project, the budget and how well known the location is." },
+      { q: "How much should we spend on ads?", a: "It depends on the number of units, the location and the time you have. We suggest a plan in a written proposal, and you decide the ad budget." },
+      { q: "Do you guarantee leads or bookings?", a: "No. Results depend on the project, the price, the budget and how quickly enquiries are answered. We report every month and improve from what the numbers show." },
+    ],
+    related: ["/real-estate/social-media/", "/real-estate/off-plan-launch/", "/services/website-design/", "/services/social-media-marketing/"],
+  },
+  {
+    slug: "off-plan-launch",
+    path: "/real-estate/off-plan-launch/",
+    service: "Brand Identity",
+    title: "Off-plan project launch",
+    metaTitle: "Off-Plan Launch Marketing for Dubai Projects",
+    seo: "Off-plan launch branding and marketing for developers in Dubai and the UAE: project identity, brochure, launch film, website, ads and event design together.",
+    line: "One launch kit for a project that buyers can't walk through yet.",
+    answerTitle: "The whole launch, from one team",
+    answer: [
+      "Aakruti Branding is a studio in Vadodara, Gujarat, that designs off-plan launches for real estate developers: the project name lock-up and logo, brochure, launch film, website, ads and event branding. We can work with developers in Dubai and the UAE remotely, with briefs, reviews and approvals over email or WhatsApp.",
+      "When five vendors make five pieces, the buyer sees five projects. We build every piece on one identity, so the hoarding, the brochure and the ad clearly belong together.",
+      "Planning the launch yourself? Our [Dubai off-plan launch checklist](/guides/dubai-off-plan-launch-checklist/) covers the order of work, the permit points and a sample timeline.",
+    ],
+    includes: [
+      { title: "Project identity", text: "Name lock-up, logo, colours and type that every other piece is built on." },
+      { title: "Brochure & floor plans", text: "The sales story with 2D planning drawings, for print and for WhatsApp." },
+      { title: "Launch film", text: "A brand film, teasers and reels, shot, animated or made with AI." },
+      { title: "Project website", text: "A fast page that explains the project and brings enquiries to your team." },
+      { title: "Ads & social media", text: "Teaser, launch and follow-up creatives, with campaigns set up and managed." },
+      { title: "Event & exhibition design", text: "Launch event branding, stall design, banners and standees." },
+    ],
+    guide: {
+      title: "What we need from you",
+      intro: "A launch moves faster when these are ready at the start. If some are still open, tell us and we will plan around them.",
+      items: [
+        { title: "Architect's drawings", text: "The latest layout and unit plans, even if small changes are still expected." },
+        { title: "Project facts", text: "Location, number of units, unit types, amenities and the specifications you can commit to." },
+        { title: "Your buyer", text: "Who you expect to buy, and what your sales team hears from them most often." },
+        { title: "Registration status", text: "What is approved, what is pending and who on your side handles permits." },
+        { title: "Existing brand", text: "Your company logo, guidelines and brochures from earlier projects." },
+        { title: "One decision maker", text: "The person who gives the final yes on names, designs and copy." },
+      ],
+    },
+    workTitle: "Dubai launch concepts",
+    workShape: "screen",
+    work: [site("sahrova"), site("lumarah"), site("verandor")],
+    workNote: "Fictional projects we designed for our own website, not real developments or clients.",
+    workHref: { href: "/work/projects/", label: "See website projects" },
+    faqs: [
+      { q: "Do you have an office in Dubai?", a: "No. Our studio is in Vadodara, India. We can work with developers in Dubai and the UAE remotely, and our day covers 7:30am to 4:30pm Dubai time." },
+      { q: "Can we hire you for only one part of the launch?", a: "Yes. You can start with the identity, the brochure or the website alone. If you already have a logo and guidelines, we follow them." },
+      { q: "Will you apply for the advertising permits?", a: "No. Permits stay with you or your consultant. We leave space for the permit details and QR code in the designs and prepare the artwork your application needs." },
+      { q: "Can you make the launch material in Arabic?", a: "We can design Arabic and English layouts together. The Arabic text should be written or checked by a native translator, and we can plan that step with you." },
+    ],
+    related: ["/guides/dubai-off-plan-launch-checklist/", "/real-estate/3d-renders/", "/real-estate/brochure-design/", "/real-estate/performance-marketing/"],
+  },
+  {
+    slug: "3d-renders",
+    path: "/real-estate/3d-renders/",
+    service: "Films, Animation & Motion",
+    title: "Real estate 3D renders",
+    metaTitle: "Real Estate 3D Renders for Dubai & India",
+    seo: "Real estate 3D renders for developers in Dubai and India: exteriors, interiors, amenities and walkthrough films, planned to match your brochure and ads.",
+    line: "Pictures of a building before there is a building.",
+    answerTitle: "Show it before it is built",
+    answer: [
+      "Aakruti Branding plans and makes real estate 3D visuals from its studio in Vadodara, Gujarat: exterior views, interiors, amenities and short walkthrough films for brochures, websites and ads. We can work with developers in Dubai, the UAE and across India remotely, using the drawings your architect shares.",
+      "A render is also a promise. We agree the camera angles, materials and light with you first, and suggest marking each picture as an artist's impression.",
+    ],
+    includes: [
+      { title: "Exterior views", text: "The building in its setting, by day or at dusk." },
+      { title: "Interior views", text: "Living rooms, bedrooms and kitchens, furnished for the buyer you want." },
+      { title: "Amenities", text: "Pool, gym, garden, lobby and play area, each with one clear view." },
+      { title: "Walkthrough films", text: "Camera moves around and through the project, for launch events and reels." },
+      { title: "Crops for every use", text: "Views planned for the hoarding, the brochure spread and the phone screen." },
+      { title: "One look", text: "Light and colour that match the project's identity in every picture." },
+    ],
+    guide: {
+      title: "What to send us",
+      intro: "The clearer the input, the fewer the corrections. This is what a render needs before work starts:",
+      items: [
+        { title: "Drawings", text: "Floor plans, elevations and sections from your architect, in CAD or PDF." },
+        { title: "3D model", text: "The architect's model, if there is one. It saves time and avoids mistakes." },
+        { title: "Materials", text: "Facade, flooring, glass and paint choices, with product names or photos." },
+        { title: "Surroundings", text: "Site photos, neighbouring buildings and the direction the building faces." },
+        { title: "The list of views", text: "Where each picture will be used, so we can plan the angle and shape." },
+        { title: "References", text: "Two or three pictures whose light and mood you like." },
+      ],
+    },
+    workTitle: "Concept visuals",
+    workShape: "screen",
+    work: [site("sahrova", 5), site("lumarah", 3), site("verandor", 4)],
+    workNote: "Fictional projects we designed for our own website, not real developments or clients. These pictures were made with AI image tools, not modelled from an architect's drawings.",
+    workHref: { href: "/work/projects/", label: "See website projects" },
+    faqs: [
+      { q: "Can you make renders for a project in Dubai?", a: "Yes, we can. Drawings, comments and approvals can all be shared over email or WhatsApp, so the work can be done remotely from our studio in Vadodara." },
+      { q: "What is the difference between a render and a walkthrough?", a: "A render is a single still picture. A walkthrough is a film in which the camera moves around or through the building. Most launches begin with a few strong stills and add the film when the design is final." },
+      { q: "Can AI images replace 3D renders?", a: "For a mood or an early idea, yes. For a real project, the picture has to follow the architect's drawings, because buyers will compare it with what is built." },
+      { q: "How much does a 3D render cost?", a: "It depends on the number of views, the size of the project and whether a 3D model already exists. We share it in a written proposal." },
+    ],
+    related: ["/real-estate/off-plan-launch/", "/real-estate/brochure-design/", "/services/video-production/", "/work/projects/"],
   },
 ];
 

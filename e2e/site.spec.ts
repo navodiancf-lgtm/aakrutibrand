@@ -152,6 +152,10 @@ test("sitemap lists our own pages and the Gujarat Fire client site; demo sites a
   const xml = await (await request.get("./sitemap.xml")).text();
   const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
   expect(locs).toEqual([...routes, "/gujaratfire/"].map((r) => `https://www.aakrutibranding.com${r}`));
+  // every page carries the day its content last changed, never a future one
+  const dates = [...xml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map((m) => m[1]);
+  expect(dates).toHaveLength(locs.length);
+  for (const d of dates) expect(Date.parse(d), d).toBeLessThanOrEqual(Date.now());
   const noindex = vercel.headers.filter((h) => h.headers.some((x) => x.key === "X-Robots-Tag" && x.value.includes("noindex"))).map((h) => h.source);
   for (const p of ["umangpatel", "onewaycab", "psm100au", "pizzabell", "justnature", "sahrova", "lumarah", "verandor"]) {
     expect(noindex).toContain(`/${p}/(.*)`);
@@ -186,6 +190,16 @@ test("service pages: linked from the services rail and the footer, with answer, 
   const llms = await (await request.get("./llms.txt")).text();
   for (const p of [...servicePages, ...realEstatePages]) expect(llms).toContain(p.path);
   expect(llms).not.toMatch(/₹|\bRs\b|\bINR\b|\$\s?\d|umangpatel/i);
+});
+
+test("Dubai: the main pages say we can work there remotely, and never claim to already", async ({ page }) => {
+  for (const r of ["/contact/", "/about/", "/clients/", ...realEstatePages.map((p) => p.path)]) {
+    await page.goto(path(r), { waitUntil: "domcontentloaded" });
+    const text = (await page.locator("main").innerText()).replace(/\s+/g, " ");
+    expect(text, r).toMatch(/can( all)? (work with|be shared|manage)[^.]*/);
+    expect(text, r).toMatch(/Dubai/);
+    expect(text, r).not.toMatch(/\bAED\b|\+971|(our|clients in) Dubai (office|clients)|clients in Dubai/i);
+  }
 });
 
 test("guides and case studies: linked from their hubs, complete in the HTML, no prices", async ({ page }) => {

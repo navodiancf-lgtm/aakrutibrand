@@ -35,7 +35,7 @@ export default function ProjectCards() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={p.shots[0].src}
-                    alt=""
+                    alt={p.shots[0].alt}
                     loading={i < 2 ? "eager" : "lazy"}
                     className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                   />

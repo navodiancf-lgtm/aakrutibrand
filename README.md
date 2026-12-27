@@ -22,7 +22,7 @@ E2E_URL=https://www.aakrutibranding.com/ npm run e2e   # same suite against the 
 | `/services/` | Nine services rail, six-step process |
 | `/guides/`, `/guides/<slug>/` | Practical guides (`lib/guides.ts`); legal points carry their sources |
 | `/work/social/<slug>/` | Client case studies built from social posts (`lib/caseStudies.ts`); no results unless the owner supplies them |
-| `/services/<slug>/`, `/real-estate/<slug>/` | Seven service and two real estate pages (`lib/servicePages.ts`), each written for one search such as "logo design company in Vadodara" |
+| `/services/<slug>/`, `/real-estate/<slug>/` | Seven service and five real estate pages (`lib/servicePages.ts`), each written for one search such as "logo design company in Vadodara" |
 | `/llms.txt` | Plain-text summary for AI assistants, built from the same copy |
 | `/work/` | Hub with four doors: `/work/design/`, `/work/films/`, `/work/social/`, `/work/apps/` (shared sticky sub-nav) |
 | `/clients/` | Client marquee, industries |

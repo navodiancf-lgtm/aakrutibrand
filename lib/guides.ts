@@ -195,7 +195,7 @@ export const guides: Guide[] = [
       { q: "Does every off-plan ad in Dubai need a permit and a QR code?", a: "The same circular says developers need an official RERA permit before marketing, and that every real estate advertisement must include a QR code linked to the project's marketing permit. Launch events, exhibitions and seminars have their own permit types through DLD's Trakheesi service." },
       { q: "How early should branding start before an off-plan launch?", a: "We recommend about 12 weeks before launch for a mid-size project, and longer if the project needs a new name and identity from scratch." },
     ],
-    related: ["/guides/dubai-developer-brand-identity/", "/real-estate/", "/guides/real-estate-launch-checklist/", "/real-estate/brochure-design/", "/real-estate/social-media/"],
+    related: ["/real-estate/off-plan-launch/", "/guides/dubai-developer-brand-identity/", "/real-estate/", "/guides/real-estate-launch-checklist/", "/real-estate/brochure-design/", "/real-estate/social-media/"],
   },
   {
     slug: "dubai-developer-brand-identity",
