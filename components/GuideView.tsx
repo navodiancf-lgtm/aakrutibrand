@@ -6,7 +6,7 @@ import NextChapter from "@/components/NextChapter";
 import RelatedLinks from "@/components/RelatedLinks";
 import RichText from "@/components/RichText";
 import { WhatsAppIcon } from "@/components/Brand";
-import { chapter, waLink } from "@/lib/content";
+import { chapter, founder, waLink } from "@/lib/content";
 import { guides, type Guide } from "@/lib/guides";
 import { articleLd } from "@/lib/seo";
 
@@ -18,7 +18,7 @@ export default function GuideView({ guide: g }: { guide: Guide }) {
     <>
       <PageHead num={chapter("/services/").num} title={g.title} headline={g.headline} line={g.line} crumbs={[{ href: "/guides/", label: "Guides" }]}>
         <p className="text-sm text-aakruti-grey">
-          By Aakruti Branding · Updated <time dateTime={g.updated}>{day(g.updated)}</time>
+          By {founder.name}, {founder.role} of Aakruti Branding · Updated <time dateTime={g.updated}>{day(g.updated)}</time>
         </p>
       </PageHead>
       <JsonLd data={articleLd({ path: g.path, headline: g.headline ?? g.metaTitle, description: g.seo, published: g.published, updated: g.updated })} />
