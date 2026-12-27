@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { caseStudies } from "./caseStudies";
+import { founder } from "./content";
 import { guides } from "./guides";
 import { realEstatePages, servicePages } from "./servicePages";
 
@@ -28,7 +29,7 @@ export function pageMeta(path: string, title: string, description: string): Meta
   };
 }
 
-// Article schema for guides; the studio is both author and publisher
+// Article schema for guides; written by the director, published by the studio
 export const articleLd = (a: { path: string; headline: string; description: string; published: string; updated: string }) => ({
   "@context": "https://schema.org",
   "@type": "Article",
@@ -38,7 +39,7 @@ export const articleLd = (a: { path: string; headline: string; description: stri
   dateModified: a.updated,
   mainEntityOfPage: `${siteUrl}${a.path}`,
   image: `${siteUrl}${ogImage.url}`,
-  author: { "@type": "Organization", "@id": businessId, name: "Aakruti Branding", url: siteUrl },
+  author: { "@type": "Person", name: founder.name, jobTitle: founder.role, url: `${siteUrl}/about/`, worksFor: { "@id": businessId } },
   publisher: { "@id": businessId },
 });
 

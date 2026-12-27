@@ -221,6 +221,7 @@ test("guides and case studies: linked from their hubs, complete in the HTML, no 
     expect(await page.locator("main").innerText()).not.toMatch(/₹|\bRs\b|\bINR\b|\$\s?\d/);
     const types = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t)["@type"]);
     expect(types).toContain("sections" in p ? "Article" : "CreativeWork");
+    if ("sections" in p) await expect(page.locator("header.page-head")).toContainText("By Umang Patel");
   }
 });
 
