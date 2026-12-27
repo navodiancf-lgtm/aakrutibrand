@@ -4,6 +4,7 @@ import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import NextChapter from "@/components/NextChapter";
 import RelatedLinks from "@/components/RelatedLinks";
+import RichText from "@/components/RichText";
 import { WhatsAppIcon } from "@/components/Brand";
 import { chapter, waLink } from "@/lib/content";
 import { guides, type Guide } from "@/lib/guides";
@@ -15,12 +16,12 @@ export default function GuideView({ guide: g }: { guide: Guide }) {
   const next = guides[(guides.indexOf(g) + 1) % guides.length];
   return (
     <>
-      <PageHead num={chapter("/services/").num} title={g.title} line={g.line} crumbs={[{ href: "/guides/", label: "Guides" }]}>
+      <PageHead num={chapter("/services/").num} title={g.title} headline={g.headline} line={g.line} crumbs={[{ href: "/guides/", label: "Guides" }]}>
         <p className="text-sm text-aakruti-grey">
           By Aakruti Branding · Updated <time dateTime={g.updated}>{day(g.updated)}</time>
         </p>
       </PageHead>
-      <JsonLd data={articleLd({ path: g.path, headline: g.metaTitle, description: g.seo, published: g.published, updated: g.updated })} />
+      <JsonLd data={articleLd({ path: g.path, headline: g.headline ?? g.metaTitle, description: g.seo, published: g.published, updated: g.updated })} />
 
       <section aria-labelledby="answer-title" className="bg-white py-16 md:py-24">
         <div className="mx-auto grid max-w-[1240px] gap-6 px-5 md:grid-cols-[1fr_1.4fr] md:gap-16 md:px-8">
@@ -30,7 +31,7 @@ export default function GuideView({ guide: g }: { guide: Guide }) {
           <div>
             {g.answer.map((t, i) => (
               <p key={t.slice(0, 24)} data-answer={i === 0 ? "" : undefined} className={i === 0 ? "text-lg text-aakruti-ink md:text-xl" : "mt-5 text-lg text-aakruti-grey"}>
-                {t}
+                <RichText text={t} />
               </p>
             ))}
           </div>
@@ -43,29 +44,35 @@ export default function GuideView({ guide: g }: { guide: Guide }) {
             <h2 id={`part-${i + 1}`} className="h-section text-[clamp(32px,4vw,56px)]">
               {s.title}
             </h2>
-            {s.intro && <p className="mt-5 max-w-3xl text-lg text-aakruti-ink">{s.intro}</p>}
-            <ol className="mt-10 grid gap-x-12 md:grid-cols-2">
-              {s.items.map((x, n) => (
-                <li key={x.title} className="flex gap-4 border-t border-aakruti-line py-5">
-                  <span aria-hidden="true" className="w-8 shrink-0 font-display text-2xl font-black italic text-aakruti-teal-ink">
-                    {n + 1}
-                  </span>
-                  <div>
-                    <h3 className="text-lg font-semibold text-aakruti-ink">
-                      {x.href ? (
-                        <Link href={x.href} className="text-aakruti-teal-ink underline underline-offset-4">
-                          {x.title}
-                        </Link>
-                      ) : (
-                        x.title
-                      )}
-                    </h3>
-                    <p className="mt-1 text-aakruti-grey">{x.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            {s.outro && <p className="mt-6 max-w-3xl text-lg text-aakruti-ink">{s.outro}</p>}
+            {[s.intro ?? []].flat().map((t) => (
+              <p key={t.slice(0, 24)} className="mt-5 max-w-3xl text-lg text-aakruti-ink">
+                <RichText text={t} />
+              </p>
+            ))}
+            {s.items.length > 0 && (
+              <ol className="mt-10 grid gap-x-12 md:grid-cols-2">
+                {s.items.map((x, n) => (
+                  <li key={x.title} className="flex gap-4 border-t border-aakruti-line py-5">
+                    <span aria-hidden="true" className="w-8 shrink-0 font-display text-2xl font-black italic text-aakruti-teal-ink">
+                      {n + 1}
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-semibold text-aakruti-ink">
+                        {x.href ? (
+                          <Link href={x.href} className="text-aakruti-teal-ink underline underline-offset-4">
+                            {x.title}
+                          </Link>
+                        ) : (
+                          x.title
+                        )}
+                      </h3>
+                      <p className="mt-1 text-aakruti-grey"><RichText text={x.text} /></p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {s.outro && <p className="mt-6 max-w-3xl text-lg text-aakruti-ink"><RichText text={s.outro} /></p>}
           </div>
         </section>
       ))}

@@ -10,12 +10,14 @@ type Crumb = { href: string; label: string };
 export default function PageHead({
   num,
   title,
+  headline,
   line,
   crumbs = [],
   children,
 }: {
   num: string;
   title: string;
+  headline?: string; // full H1 when it is longer than the title; set smaller
   line: string;
   crumbs?: Crumb[];
   children?: React.ReactNode;
@@ -76,10 +78,10 @@ export default function PageHead({
         <p className="eyebrow anim-fade-up mt-8" style={{ animationDelay: "0.05s" }}>
           <Drops size={8} /> Chapter {num}
         </p>
-        <h1 className={`mt-3 leading-[0.9] ${longWord ? "text-[clamp(46px,10vw,150px)]" : "text-[clamp(56px,10vw,150px)]"}`}>
+        <h1 className={`mt-3 leading-[0.9] ${headline ? "text-[clamp(38px,6.2vw,88px)]" : longWord ? "text-[clamp(46px,10vw,150px)]" : "text-[clamp(56px,10vw,150px)]"}`}>
           <span className="line-mask !overflow-visible">
             <span className="h-section layer-type" style={{ animationDelay: "0.1s" }}>
-              {title}
+              {headline ?? title}
             </span>
           </span>
         </h1>

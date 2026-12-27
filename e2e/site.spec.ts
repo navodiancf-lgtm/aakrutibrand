@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { chapters, clients, company, films, filmCats, nav, products, projects, realEstateWork, socialClients, stats } from "../lib/content";
 import { caseStudies } from "../lib/caseStudies";
 import { guides } from "../lib/guides";
+import { plainText } from "../lib/richText";
 import { routes } from "../lib/seo";
 import { realEstatePages, servicePages } from "../lib/servicePages";
 import vercel from "../vercel.json" with { type: "json" };
@@ -202,7 +203,7 @@ test("guides and case studies: linked from their hubs, complete in the HTML, no 
       await expect(page.locator(`main a[href="${r}"]`).first()).toBeVisible();
     }
     const items = "sections" in p ? p.sections.flatMap((s) => s.items) : [...p.posts, ...p.lessons];
-    for (const i of items) await expect(page.getByText(i.text, { exact: true })).toBeVisible();
+    for (const i of items) await expect(page.getByText(plainText(i.text), { exact: true })).toBeVisible();
     expect(await page.locator("main").innerText()).not.toMatch(/₹|\bRs\b|\bINR\b|\$\s?\d/);
     const types = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t)["@type"]);
     expect(types).toContain("sections" in p ? "Article" : "CreativeWork");
