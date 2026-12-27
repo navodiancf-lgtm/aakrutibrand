@@ -1,5 +1,6 @@
 import type { Faq } from "@/lib/servicePages";
 import { Drops } from "./Brand";
+import RichText from "./RichText";
 
 // Questions with their answers always open: easy to scan, and readable without JavaScript.
 export default function FaqList({ faqs, title = "Good questions" }: { faqs: Faq[]; title?: string }) {
@@ -16,7 +17,7 @@ export default function FaqList({ faqs, title = "Good questions" }: { faqs: Faq[
           {faqs.map((f) => (
             <li key={f.q} className="border-t border-aakruti-line py-6">
               <h3 className="text-lg font-semibold text-aakruti-ink">{f.q}</h3>
-              <p className="mt-2 text-aakruti-ink/75">{f.a}</p>
+              <p className="mt-2 text-aakruti-ink/75"><RichText text={f.a} /></p>
             </li>
           ))}
         </ul>

@@ -1,5 +1,5 @@
 // Practical guides (/guides/ and /guides/<slug>/). Advice a business owner can use without hiring us.
-// Text (not FAQs or titles) can link with [label](/path/ or https://...).
+// Text and FAQ answers (not titles) can link with [label](/path/ or https://...).
 // Legal points need a source in `sources` or a link in the text. No prices, invented numbers or claims about other agencies.
 
 export type Guide = {
@@ -14,7 +14,7 @@ export type Guide = {
   updated: string;
   answerTitle: string;
   answer: string[]; // the first paragraph is the short answer: search and AI answers quote it
-  sections: { title: string; intro?: string | string[]; items: { title: string; text: string; href?: string }[]; outro?: string }[]; // href turns the item title into a link
+  sections: { title: string; intro?: string | string[]; items: { title: string; text: string; href?: string }[]; outro?: string | string[] }[]; // href turns the item title into a link
   note?: string;
   sources?: { label: string; href: string }[];
   faqs: { q: string; a: string }[];
@@ -195,7 +195,7 @@ export const guides: Guide[] = [
       { q: "Does every off-plan ad in Dubai need a permit and a QR code?", a: "The same circular says developers need an official RERA permit before marketing, and that every real estate advertisement must include a QR code linked to the project's marketing permit. Launch events, exhibitions and seminars have their own permit types through DLD's Trakheesi service." },
       { q: "How early should branding start before an off-plan launch?", a: "We recommend about 12 weeks before launch for a mid-size project, and longer if the project needs a new name and identity from scratch." },
     ],
-    related: ["/real-estate/off-plan-launch/", "/guides/dubai-developer-brand-identity/", "/real-estate/", "/guides/real-estate-launch-checklist/", "/real-estate/brochure-design/", "/real-estate/social-media/"],
+    related: ["/real-estate/off-plan-launch/", "/guides/dubai-developer-brand-identity/", "/guides/what-is-real-estate-branding/", "/real-estate/", "/guides/real-estate-launch-checklist/", "/real-estate/brochure-design/", "/real-estate/social-media/"],
   },
   {
     slug: "dubai-developer-brand-identity",
@@ -298,7 +298,90 @@ export const guides: Guide[] = [
       { q: "Does a developer’s logo need an Arabic version in Dubai?", a: "We recommend one. The outdoor advertising decree asks for Arabic as the main language of the ad, so your name will appear beside Arabic text on hoardings and billboards. Ask the authority that issues your permit how it treats logos and trade names." },
       { q: "What can a new developer show without any finished projects?", a: "Show what a buyer can check: the people running the company, the architect and contractor, the project’s registration and escrow details, and dated photos of site progress. Never present someone else’s buildings as your own." },
     ],
-    related: ["/guides/dubai-off-plan-launch-checklist/", "/guides/logo-checklist/", "/real-estate/brochure-design/", "/work/projects/"],
+    related: ["/guides/what-is-real-estate-branding/", "/guides/dubai-off-plan-launch-checklist/", "/guides/logo-checklist/", "/real-estate/brochure-design/", "/work/projects/"],
+  },
+  {
+    slug: "what-is-real-estate-branding",
+    path: "/guides/what-is-real-estate-branding/",
+    title: "What is real estate branding?",
+    headline: "What Is Real Estate Branding and Why Do Dubai Projects Need It?",
+    metaTitle: "What Is Real Estate Branding? Dubai Guide",
+    seo: "Real estate branding explained: what it includes, how it differs from marketing, and four reasons off-plan projects in Dubai need it before launch.",
+    line: "A plain answer for developers and brokers, and four reasons it matters more in Dubai than in most cities.",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    answerTitle: "The short answer",
+    answer: [
+      "Real estate branding is the work of deciding what a project stands for, then making that visible in everything a buyer sees. That covers the name, the logo, the words, the renders, the brochure, the website, the ads and the sales gallery.",
+      "Dubai projects need it for a simple reason. Most buyers here pay for a home that isn’t built yet, and they pick it from hundreds of launches. Until the building is finished, the brand is the only part of the project they can judge.",
+    ],
+    sections: [
+      {
+        title: "What real estate branding includes",
+        intro: "Real estate branding has three layers. Each one depends on the one before it.",
+        items: [
+          { title: "Strategy", text: "Who the buyer is, what they compare you with, and one line that says why this project suits them." },
+          { title: "Identity", text: "The name, the logo in English and Arabic, colours, type, the style of renders and photos, and the way you write." },
+          { title: "Application", text: "Every piece a buyer or broker touches: brochure, floor plans, website, launch film, ad creatives, hoardings, broker kit and sales gallery." },
+        ],
+        outro: "It also works at two levels. A project brand sells one launch. A developer brand makes the next launch easier to sell. Our guide to [developer brand identity in Dubai](/guides/dubai-developer-brand-identity/) covers the second level.",
+      },
+      {
+        title: "Branding is not the same as marketing",
+        intro: "The two words get mixed up, so here is the split.",
+        items: [
+          { title: "Branding", text: "Decides what you say and how you look." },
+          { title: "Marketing", text: "Puts that in front of buyers through ads, property portals, events, brokers and follow-up messages." },
+        ],
+        outro: [
+          "Marketing without a brand can still bring enquiries. But every ad starts from zero, because nothing links it to the last one.",
+          "Try a quick test. Cover the logo on your last five ads. If a buyer couldn’t tell they came from the same project, you have marketing but no brand yet.",
+        ],
+      },
+      {
+        title: "Why Dubai projects need it",
+        items: [
+          { title: "Buyers pay for something they can’t visit", text: "Off-plan activity made up 63.3% of total real estate investment activity in Dubai in 2025, according to the [Dubai Land Department’s annual data review](https://dubailand.gov.ae/en/open-data/research/dubai-real-estate-market-annual-data-review-2025). An off-plan buyer can’t walk through the lobby or check the view. They judge the renders, the brochure, the payment plan and how well the pieces fit together." },
+          { title: "Buyers have a lot of choice", text: "About 250 new projects were launched in Dubai in the first five months of 2026, [Gulf Today reported](https://www.gulftoday.ae/business/2026/06/01/dubai-launched-250-real-estate-projects-worth-dhs75-billion-in-last-5-months), citing Dubai Land Department data. That is close to two a day. A project without a clear name, look and promise gets compared on price and payment plan alone." },
+          { title: "Many buyers are new to the market", text: "The Dubai Land Department counted 29,312 new investors in the first quarter of 2026, [the Dubai Media Office said](https://mediaoffice.ae/en/news/2026/april/09-04/dubai-real-estate-transactions-surge-31-to-reach-aed252-billion-in-q1-2026). A first-time buyer has no history with your company. A consistent, professional brand is often the first proof they see that you are serious." },
+          { title: "The rules reward a planned brand", text: "Dubai regulates how property is advertised. [RERA Circular 02-2025](https://dubailand.gov.ae/media/ekpflxkw/compliance-with-law-no-8-of-2007-regarding-the-marketing-of-real-estate-projects.pdf) says a developer must not market a project until it is registered and its escrow account is open. It also says every real estate ad must carry a QR code linked to the project’s marketing permit. Dubai’s outdoor advertising rules call for Arabic as the main language." },
+        ],
+        outro: "A brand planned around these rules has space for the QR code, an Arabic logo that matches the English one, and headlines built on facts. A brand planned without them gets redesigned in launch week. Our [Dubai off-plan launch checklist](/guides/dubai-off-plan-launch-checklist/) shows the order to do the work in.",
+      },
+      {
+        title: "Example: what a name is worth in Dubai",
+        intro: [
+          "This is a public market example, not Aakruti Branding’s work.",
+          "Dubai ranks first among world cities for branded residences, counting completed and planned projects, according to [Savills’ 2026 to 2027 report](https://www.savills.co.uk/insight-and-opinion/savills-news/397623/dubai-leads-global-branded-residences-market-as-middle-east-cities-feature-prominently-in-top-ten). These are homes that carry the name of a hotel, fashion or car brand.",
+          "In the first half of 2026, branded homes in Dubai sold for 56% more per square foot than comparable non-branded homes. The figure comes from a Morgan’s International Realty report [covered by Khaleej Times](https://www.khaleejtimes.com/dubais-branded-residences-market-cools-on-volume-but-pricing-power-stays-strong).",
+          "Part of that gap comes from finishes and hotel-style services, not from the name alone. But the lesson holds for a mid-size developer with no famous partner. Buyers pay more when a name they trust stands behind a clear promise. You can’t borrow that trust, but you can build it launch by launch.",
+        ],
+        items: [],
+      },
+      {
+        title: "Where to start",
+        items: [
+          { title: "Positioning", text: "Write the positioning line before anyone opens design software." },
+          { title: "Name and identity", text: "Fix the name and identity, in English and Arabic, before any public piece is made." },
+          { title: "Launch kit", text: "Apply that identity to the whole launch kit as one system, not piece by piece." },
+        ],
+      },
+      {
+        title: "How Aakruti Branding can help",
+        intro: [
+          "Aakruti Branding is a branding studio in Vadodara, India. We can work with developers in Dubai remotely, over WhatsApp and email. We design project logos and identities, brochures, launch films, project websites and ad creatives for [real estate developers](/real-estate/).",
+          "[Talk to us about your project](/contact/).",
+        ],
+        items: [],
+      },
+    ],
+    note: "This is design advice, not legal advice. Check the current rules with DLD, RERA and Dubai Municipality before you advertise. The market figures come from the linked sources, read on 27 December 2026.",
+    faqs: [
+      { q: "Is real estate branding just a logo and a brochure?", a: "No. The logo and brochure are two outputs of it. Branding starts earlier, with who the buyer is and what the project promises them. It then sets the rules that keep every later piece consistent, from the first teaser ad to the handover pack." },
+      { q: "Does a first-time developer need branding?", a: "Yes, and often more than an established one. A new developer has no finished buildings to point to, so buyers lean harder on what they can see. Our [developer brand identity guide](/guides/dubai-developer-brand-identity/) lists what a new developer can show instead." },
+      { q: "Do real estate brokers need branding too?", a: "Yes. A brokerage often sells the same projects as its competitors, so its own name is what a client remembers. A clear logo, one look across listings and social posts, and a steady way of writing help a broker get recognised and called back." },
+    ],
+    related: ["/guides/dubai-developer-brand-identity/", "/guides/dubai-off-plan-launch-checklist/", "/real-estate/", "/real-estate/brochure-design/"],
   },
   {
     slug: "logo-checklist",

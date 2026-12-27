@@ -72,7 +72,11 @@ export default function GuideView({ guide: g }: { guide: Guide }) {
                 ))}
               </ol>
             )}
-            {s.outro && <p className="mt-6 max-w-3xl text-lg text-aakruti-ink"><RichText text={s.outro} /></p>}
+            {[s.outro ?? []].flat().map((t) => (
+              <p key={t.slice(0, 24)} className="mt-6 max-w-3xl text-lg text-aakruti-ink">
+                <RichText text={t} />
+              </p>
+            ))}
           </div>
         </section>
       ))}
