@@ -338,6 +338,8 @@ export const realEstate = {
   promise: "Branding and marketing for real estate developers in India and Dubai.",
   // Studio hours in IST and the same hours in Dubai (GST is 1h30 behind IST)
   dubaiHours: "Mon to Fri, 9am to 6pm IST (7:30am to 4:30pm in Dubai)",
+  // The same offer on the contact page
+  remote: "We can work with developers in Dubai and the UAE remotely. Our day covers 7:30am to 4:30pm Dubai time, and approvals happen over email or WhatsApp.",
   waText: "Hi Aakruti! I'm a real estate developer and would like to talk about a project.",
 };
 

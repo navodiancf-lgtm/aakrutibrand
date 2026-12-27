@@ -26,7 +26,7 @@ export default function Page() {
           <h2 id="cases-title" className="h-section text-[clamp(32px,4vw,56px)]">
             Case studies
           </h2>
-          <CardLinks cards={caseStudies.map((c) => ({ href: c.path, title: c.title, line: c.line, img: c.posts[0].src }))} />
+          <CardLinks cards={caseStudies.map((c) => ({ href: c.path, title: c.title, line: c.line, img: c.posts[0].src, alt: c.posts[0].alt }))} />
         </div>
       </section>
       <RelatedLinks title="Want work like this?" paths={["/services/social-media-marketing/", "/real-estate/social-media/"]} />

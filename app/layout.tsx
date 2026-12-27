@@ -22,13 +22,17 @@ const urbanist = Urbanist({
 const description =
   "Branding and design agency in Vadodara, Gujarat: brand identity, real estate marketing, packaging, films, social media and websites under one roof.";
 
+// What search results show for the home page; the business schema keeps the studio's own description above
+const homeDescription =
+  "Branding and marketing for real estate developers in Dubai and India: project logos, brochures, launch films, social media and websites. Studio in Vadodara.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Branding & Design Agency in Vadodara | Aakruti Branding",
+    default: "Real Estate Branding for Dubai & India | Aakruti Branding",
     template: "%s | Aakruti Branding",
   },
-  description,
+  description: homeDescription,
   keywords: [
     "branding agency Vadodara",
     "logo design Vadodara",
@@ -42,12 +46,12 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Aakruti Branding",
     title: "Aakruti Branding | We don't create Brands, We build Legacies",
-    description,
+    description: homeDescription,
     locale: "en_IN",
     url: "/",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Aakruti Branding: We don't create Brands, We build Legacies" }],
   },
-  twitter: { card: "summary_large_image", title: "Aakruti Branding", description, images: ["/og.png"] },
+  twitter: { card: "summary_large_image", title: "Aakruti Branding", description: homeDescription, images: ["/og.png"] },
 };
 
 export const viewport: Viewport = {

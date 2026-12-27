@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useSectionMotion } from "@/lib/gsap";
-import { films, products, projects, socialClients, workPages } from "@/lib/content";
+import { designWork, films, products, projects, socialClients, workPages } from "@/lib/content";
 import { Arrow } from "./Brand";
 
 const previews: Record<string, React.ReactNode> = {
   "/work/design/": (
     <span className="absolute inset-0 grid grid-cols-2 gap-2 p-3">
-      {["/work/p1.webp", "/work/p4.webp", "/work/p10.webp", "/work/p6.webp"].map((src) => (
+      {[1, 4, 10, 6].map((n) => designWork[n - 1]).map((w) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={src} src={src} alt="" loading="lazy" className="h-full w-full rounded-2xl object-cover" />
+        <img key={w.src} src={w.src} alt={w.title} loading="lazy" className="h-full w-full rounded-2xl object-cover" />
       ))}
     </span>
   ),
@@ -32,23 +32,23 @@ const previews: Record<string, React.ReactNode> = {
     <span className="absolute inset-0 grid grid-cols-3 gap-2 p-3">
       {socialClients.slice(0, 6).map((c) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={c.slug} src={`/social/${c.slug}-1.webp`} alt="" loading="lazy" className="h-full w-full rounded-xl object-cover" />
+        <img key={c.slug} src={`/social/${c.slug}-1.webp`} alt={`Social media post for ${c.name}`} loading="lazy" className="h-full w-full rounded-xl object-cover" />
       ))}
     </span>
   ),
   "/work/apps/": (
     <span className="absolute inset-0 p-5">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/apps/site-folio.webp" alt="" loading="lazy" className="absolute left-5 top-5 w-[78%] rotate-[-4deg] rounded-xl border border-aakruti-line shadow-xl" />
+      <img src="/apps/site-folio.webp" alt="Folio, a PDF editor that runs in the browser" loading="lazy" className="absolute left-5 top-5 w-[78%] rotate-[-4deg] rounded-xl border border-aakruti-line shadow-xl" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/apps/pramukh.webp" alt="" loading="lazy" className="absolute bottom-5 right-5 w-[70%] rotate-[3deg] rounded-xl border border-aakruti-line shadow-xl" />
+      <img src="/apps/pramukh.webp" alt="Pramukh Solar website" loading="lazy" className="absolute bottom-5 right-5 w-[70%] rotate-[3deg] rounded-xl border border-aakruti-line shadow-xl" />
     </span>
   ),
   "/work/projects/": (
     <span className="absolute inset-0 grid grid-cols-3 gap-2 p-3 sm:grid-cols-5">
       {projects.filter((p) => p.mobile).map((p, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={p.slug} src={p.mobile!.src} alt="" loading="lazy" className={`h-full w-full rounded-2xl object-cover object-top ${i > 2 ? "hidden sm:block" : ""}`} />
+        <img key={p.slug} src={p.mobile!.src} alt={p.mobile!.alt} loading="lazy" className={`h-full w-full rounded-2xl object-cover object-top ${i > 2 ? "hidden sm:block" : ""}`} />
       ))}
     </span>
   ),

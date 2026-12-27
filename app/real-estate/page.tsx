@@ -12,8 +12,8 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/real-estate/",
-  "Real Estate Branding Agency in Vadodara",
-  "Real estate branding and marketing from Vadodara, for developers across India and in Dubai: project logos, brochures, launch films, social media and ads.",
+  "Real Estate Marketing for Dubai Developers",
+  "Real estate marketing for developers in Dubai and across India: project logos, brochures, launch films, social media, ads and websites from one studio.",
 );
 
 // property and interiors brands on Aakruti's own client list (CLAUDE.md 6.6), with where to see the work
@@ -79,7 +79,7 @@ export default function RealEstatePage() {
                     className="group block overflow-hidden rounded-[24px] rounded-br-[6px] border border-aakruti-line bg-aakruti-cloud transition-colors hover:border-aakruti-ink"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.shots[0].src} alt="" loading="lazy" width={1440} height={900} className="aspect-[16/10] w-full object-cover object-top" />
+                    <img src={p.shots[0].src} alt={p.shots[0].alt} loading="lazy" width={1440} height={900} className="aspect-[16/10] w-full object-cover object-top" />
                     <span className="flex items-end justify-between gap-3 p-5">
                       <span>
                         <span className="block font-display text-xl font-black uppercase italic leading-tight text-aakruti-ink">{p.name}</span>
@@ -95,7 +95,7 @@ export default function RealEstatePage() {
       </section>
       <DubaiBand />
       <FaqList faqs={realEstateFaqs} title="Developers ask" />
-      <RelatedLinks title="Go deeper" paths={["/guides/real-estate-launch-checklist/", "/guides/dubai-off-plan-launch-checklist/", "/real-estate/brochure-design/", "/real-estate/social-media/", "/services/video-production/", "/services/website-design/"]} />
+      <RelatedLinks title="Go deeper" paths={["/guides/real-estate-launch-checklist/", "/guides/dubai-off-plan-launch-checklist/", "/real-estate/off-plan-launch/", "/real-estate/brochure-design/", "/real-estate/social-media/", "/real-estate/performance-marketing/", "/real-estate/3d-renders/", "/services/video-production/", "/services/website-design/"]} />
       <NextChapter href={next.href} num={next.num} title={next.title} line={next.line} />
     </>
   );

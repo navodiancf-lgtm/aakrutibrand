@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { gsap, useSectionMotion } from "@/lib/gsap";
-import { company, services, waLink } from "@/lib/content";
+import { company, realEstate, services, waLink } from "@/lib/content";
 import { Arrow, TriStripe, WhatsAppIcon } from "./Brand";
 
 export default function Contact() {
@@ -143,6 +143,10 @@ export default function Contact() {
             <div>
               <dt className="text-xs uppercase tracking-[0.2em] text-white/50">Studio hours</dt>
               <dd className="mt-2 text-lg">{company.hours}</dd>
+            </div>
+            <div className="sm:col-span-2">
+              <dt className="text-xs uppercase tracking-[0.2em] text-white/50">Dubai &amp; UAE</dt>
+              <dd className="mt-2 max-w-md text-lg">{realEstate.remote}</dd>
             </div>
             <div className="sm:col-span-2">
               <dt className="text-xs uppercase tracking-[0.2em] text-white/50">Follow</dt>

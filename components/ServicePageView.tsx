@@ -8,6 +8,7 @@ import { chapter, process, waLink } from "@/lib/content";
 import { businessId, siteUrl } from "@/lib/seo";
 import type { ServicePage } from "@/lib/servicePages";
 import RelatedLinks from "@/components/RelatedLinks";
+import RichText from "@/components/RichText";
 
 // one crop per kind of work: print mockups, phone-shaped posts and films, website screens
 const shapes = {
@@ -56,7 +57,7 @@ export default function ServicePageView({ page: p, siblings, section }: { page: 
             </p>
             {rest.map((t) => (
               <p key={t.slice(0, 24)} className="mt-5 text-lg text-aakruti-grey">
-                {t}
+                <RichText text={t} />
               </p>
             ))}
           </div>
