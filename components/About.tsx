@@ -46,7 +46,7 @@ export default function About() {
         { y: -30 - i * 10, ease: "none", scrollTrigger: { trigger: "[data-pillars]", start: "top bottom", end: "bottom top", scrub: true } },
       );
     });
-    // founder photo: drop mask rotates into place
+    // founder photo: round mask rotates into place
     gsap.fromTo(
       "[data-founder-img]",
       { rotate: -18, scale: 0.8 },
@@ -165,7 +165,7 @@ export default function About() {
             >
               <circle cx="100" cy="100" r="96" />
             </svg>
-            <div data-founder-img className="drop relative aspect-square overflow-hidden bg-aakruti-cloud">
+            <div data-founder-img className="relative rounded-full aspect-square overflow-hidden bg-aakruti-cloud">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/img/umang-patel.webp"
