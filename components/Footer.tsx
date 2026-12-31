@@ -122,7 +122,7 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto mt-6 flex max-w-[1240px] flex-col items-center justify-between gap-3 border-t border-white/10 px-5 py-6 text-sm text-white/50 md:flex-row md:px-8">
-        <p>© {new Date().getFullYear()} Aakruti Branding. Designed in Vadodara.</p>
+        <p>© {Math.max(2027, new Date().getFullYear())} Aakruti Branding. All rights reserved.</p>
         <a href="#main" className="hover:text-white">
           Back to top ↑
         </a>
