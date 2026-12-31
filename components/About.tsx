@@ -165,13 +165,13 @@ export default function About() {
             >
               <circle cx="100" cy="100" r="96" />
             </svg>
-            <div data-founder-img className="relative rounded-full aspect-square overflow-hidden bg-aakruti-cloud">
+            <div data-founder-img className="relative rounded-full aspect-square overflow-hidden bg-white">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/img/umang-patel.webp"
                 alt="Umang Patel, Director of Aakruti Branding"
                 loading="lazy"
-                className="h-full w-full object-cover object-top"
+                className="absolute left-[5%] top-[-4.5%] h-auto w-[90%] max-w-none"
               />
             </div>
             <span className="drop-3d absolute -right-2 bottom-6 h-12 w-12 bg-aakruti-orange" aria-hidden="true" />
