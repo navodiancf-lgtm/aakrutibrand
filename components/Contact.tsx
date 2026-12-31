@@ -3,7 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { gsap, useSectionMotion } from "@/lib/gsap";
 import { company, services, waLink } from "@/lib/content";
-import { Arrow, TriStripe, WhatsAppIcon } from "./Brand";
+import { Arrow, FacebookIcon, InstagramIcon, TriStripe, WhatsAppIcon } from "./Brand";
 
 export default function Contact() {
   const root = useRef<HTMLElement>(null);
@@ -102,7 +102,7 @@ export default function Contact() {
             Thanks for reaching out! Tell us a little about your business and we&apos;ll get back with ideas today.
           </p>
 
-          <dl className="mt-12 grid gap-6 sm:grid-cols-2">
+          <dl className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
             <div>
               <dt className="text-xs uppercase tracking-[0.2em] text-white/50">Call / WhatsApp</dt>
               <dd className="mt-2 text-lg">
@@ -120,14 +120,31 @@ export default function Contact() {
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-[0.2em] text-white/50">Portfolio</dt>
-              <dd className="mt-2 text-lg">
-                <a href={company.behance} target="_blank" rel="noopener" className="hover:text-aakruti-yellow">
-                  {company.behanceDisplay}
-                </a>
-              </dd>
+              <dt className="text-xs uppercase tracking-[0.2em] text-white/50">Studio hours</dt>
+              <dd className="mt-2 text-lg">{company.hours}</dd>
             </div>
             <div>
+              <dt className="text-xs uppercase tracking-[0.2em] text-white/50">Follow</dt>
+              <dd className="mt-2 flex gap-3">
+                {[
+                  { href: company.instagram, label: `Instagram ${company.instagramHandle}`, Icon: InstagramIcon },
+                  { href: company.facebook, label: "Facebook", Icon: FacebookIcon },
+                ].map(({ href, label, Icon }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={label}
+                    title={label}
+                    className="grid h-11 w-11 place-items-center rounded-full border border-white/25 transition-colors hover:border-aakruti-yellow hover:bg-aakruti-yellow hover:text-aakruti-ink"
+                  >
+                    <Icon />
+                  </a>
+                ))}
+              </dd>
+            </div>
+            <div className="sm:col-span-2 md:col-span-1 lg:col-span-2">
               <dt className="text-xs uppercase tracking-[0.2em] text-white/50">Studio</dt>
               <dd className="mt-2 text-lg">
                 <address className="not-italic">
@@ -137,21 +154,6 @@ export default function Contact() {
                 </address>
                 <a href={company.maps} target="_blank" rel="noopener" className="mt-1 inline-block text-sm text-aakruti-teal hover:underline">
                   Get directions
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-[0.2em] text-white/50">Studio hours</dt>
-              <dd className="mt-2 text-lg">{company.hours}</dd>
-            </div>
-            <div className="sm:col-span-2">
-              <dt className="text-xs uppercase tracking-[0.2em] text-white/50">Follow</dt>
-              <dd className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-lg">
-                <a href={company.instagram} target="_blank" rel="noopener" className="hover:text-aakruti-yellow">
-                  Instagram {company.instagramHandle}
-                </a>
-                <a href={company.facebook} target="_blank" rel="noopener" className="hover:text-aakruti-yellow">
-                  Facebook
                 </a>
               </dd>
             </div>
