@@ -16,7 +16,7 @@ export default function Page() {
   const w = workPages[4];
   return (
     <>
-      <PageHead num={chapter("/work/").num} title={w.label} line="Website design case studies, from first scroll to enquiry." crumbs={[{ href: "/work/", label: "Work" }]} />
+      <PageHead num={chapter("/work/").num} title={w.label} headline="Website design projects" line="Website design case studies, from first scroll to enquiry." crumbs={[{ href: "/work/", label: "Work" }]} />
       <WorkNav />
       <ProjectCards />
       <RelatedLinks title="Want work like this?" paths={["/services/website-design/"]} />

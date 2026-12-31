@@ -94,7 +94,7 @@ export default function RealEstateReel() {
                 alt={c.alt}
                 width={c.w}
                 height={c.h}
-                loading="eager"
+                loading="lazy"
                 decoding="async"
                 className="block h-auto w-full rounded-t-[22px] rounded-bl-[4px] rounded-br-[22px] shadow-[0_30px_60px_-30px_rgba(46,46,46,0.5)]"
               />

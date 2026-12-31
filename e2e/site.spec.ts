@@ -236,7 +236,7 @@ test("header nav: every chapter opens at the top with its own title, and Back/Fo
     await page.waitForTimeout(700);
     await main.getByRole("link", { name: n.label, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${n.href}$`));
-    await expect(page.locator("h1")).toContainText(n.label);
+    await expect(page.locator("h1")).toContainText(n.label, { ignoreCase: true });
     await expect(main.getByRole("link", { name: n.label, exact: true })).toHaveAttribute("aria-current", "page");
     await page.waitForTimeout(500);
     expect(await page.evaluate(() => window.scrollY), `${n.href} opens at the top`).toBeLessThan(5);

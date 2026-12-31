@@ -9,7 +9,7 @@ import { servicePageFor } from "@/lib/servicePages";
 
 export const metadata = pageMeta(
   "/services/",
-  "Branding & Design Services in Vadodara",
+  "Branding Agency in Vadodara: Services",
   "Logo design, brochures, packaging, social media marketing, films, photography, websites, software and SEO from one studio in Vadodara. See how we work.",
 );
 
@@ -38,7 +38,7 @@ export default function ServicesPage() {
   const next = nextChapter("/services/");
   return (
     <>
-      <PageHead num={c.num} title={c.title} line="Branding, design, film, social media and web services from one studio in Vadodara: nine crafts, step by step." />
+      <PageHead num={c.num} title={c.title} headline="Branding agency services in Vadodara" line="Branding, design, film, social media and web services from one studio in Vadodara: nine crafts, step by step." />
       <JsonLd data={servicesLd} />
       <Services />
       <Process />

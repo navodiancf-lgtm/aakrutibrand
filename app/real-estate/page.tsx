@@ -29,7 +29,7 @@ export default function RealEstatePage() {
   const next = nextChapter("/real-estate/");
   return (
     <>
-      <PageHead num={c.num} title={c.title} line={c.line} />
+      <PageHead num={c.num} title={c.title} headline="Real estate branding and marketing for Dubai and India" line={c.line} />
       <LaunchJourney detail />
       <RealEstateGallery />
       <section aria-labelledby="re-now-title" className="bg-aakruti-cloud py-16 md:py-24">

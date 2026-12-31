@@ -220,9 +220,9 @@ export default function Hero() {
 
           {/* floating 3D drops */}
           {/* eslint-disable @next/next/no-img-element */}
-          <img data-speed="2.2" src="/gfx/drop-yellow.webp" alt="" aria-hidden="true" className="anim-pop absolute right-[24%] top-[0%] w-12 md:w-16" style={{ animationDelay: "1.4s" }} />
-          <img data-speed="0.7" src="/gfx/drop-teal.webp" alt="" aria-hidden="true" className="anim-pop absolute left-[10%] top-[48%] w-9 md:w-11" style={{ animationDelay: "1.5s" }} />
-          <img data-speed="1.6" src="/gfx/drop-orange.webp" alt="" aria-hidden="true" className="anim-pop absolute bottom-[34%] right-[2%] w-14 md:w-20" style={{ animationDelay: "1.6s" }} />
+          <img data-speed="2.2" src="/gfx/drop-yellow.webp" fetchPriority="low" alt="" aria-hidden="true" className="anim-pop absolute right-[24%] top-[0%] w-12 md:w-16" style={{ animationDelay: "1.4s" }} />
+          <img data-speed="0.7" src="/gfx/drop-teal.webp" fetchPriority="low" alt="" aria-hidden="true" className="anim-pop absolute left-[10%] top-[48%] w-9 md:w-11" style={{ animationDelay: "1.5s" }} />
+          <img data-speed="1.6" src="/gfx/drop-orange.webp" fetchPriority="low" alt="" aria-hidden="true" className="anim-pop absolute bottom-[34%] right-[2%] w-14 md:w-20" style={{ animationDelay: "1.6s" }} />
           {/* eslint-enable @next/next/no-img-element */}
         </div>
       </div>
@@ -248,6 +248,7 @@ function HandPhone() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/gfx/hero-hand.webp"
+        fetchPriority="high"
         alt="Pencil sketch of a hand holding a phone showing Aakruti's work"
         className="absolute inset-0 h-full w-full select-none"
         draggable={false}
