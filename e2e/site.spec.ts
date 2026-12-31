@@ -202,11 +202,13 @@ test("Dubai: the main pages say we can work there remotely, and never claim to a
   }
 });
 
-test("contact: the details list has no Dubai block", async ({ page }) => {
+test("contact: the details list has no Dubai or portfolio block, and social icons link out", async ({ page }) => {
   await page.goto("./contact/", { waitUntil: "domcontentloaded" });
   const details = page.locator("main dl").first();
   await expect(details).toContainText("Studio hours");
-  await expect(details).not.toContainText(/Dubai|UAE/);
+  await expect(details).not.toContainText(/Dubai|UAE|Portfolio|behance/i);
+  await expect(details.getByRole("link", { name: /^Instagram/ })).toHaveAttribute("href", company.instagram);
+  await expect(details.getByRole("link", { name: "Facebook" })).toHaveAttribute("href", company.facebook);
 });
 
 test("guides and case studies: linked from their hubs, complete in the HTML, no prices", async ({ page }) => {

@@ -18,7 +18,6 @@ export const company = {
   whatsapp: "https://wa.me/919714846982",
   email: "info@aakrutibranding.com",
   behance: "https://www.behance.net/umangpatel999",
-  behanceDisplay: "behance.net/umangpatel999",
   directorSite: "https://umang-portfolio-woad.vercel.app",
 };
 
