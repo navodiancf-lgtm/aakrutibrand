@@ -16,7 +16,7 @@ export default function WorkPage() {
   const next = nextChapter("/work/");
   return (
     <>
-      <PageHead num={c.num} title={c.title} line="Branding, packaging, films, social media and websites we have shipped." />
+      <PageHead num={c.num} title={c.title} headline="Our work: branding, films and websites" line="Branding, packaging, films, social media and websites we have shipped." />
       <WorkNav />
       <WorkHub />
       <NextChapter href={next.href} num={next.num} title={next.title} line={next.line} />

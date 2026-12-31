@@ -16,7 +16,7 @@ export default function Page() {
   const w = workPages[0];
   return (
     <>
-      <PageHead num={chapter("/work/").num} title={w.label} line="Logos, stationery, brochures, event branding and packaging." crumbs={[{ href: "/work/", label: "Work" }]} />
+      <PageHead num={chapter("/work/").num} title={w.label} headline="Logo, brochure and packaging design work" line="Logos, stationery, brochures, event branding and packaging." crumbs={[{ href: "/work/", label: "Work" }]} />
       <WorkNav />
       <DesignGrid />
       <RelatedLinks title="Want work like this?" paths={["/services/logo-design/", "/services/brochure-design/", "/services/packaging-design/", "/services/graphic-design/"]} />

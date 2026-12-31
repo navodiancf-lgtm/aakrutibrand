@@ -381,7 +381,7 @@ export const guides: Guide[] = [
       { q: "Does a first-time developer need branding?", a: "Yes, and often more than an established one. A new developer has no finished buildings to point to, so buyers lean harder on what they can see. Our [developer brand identity guide](/guides/dubai-developer-brand-identity/) lists what a new developer can show instead." },
       { q: "Do real estate brokers need branding too?", a: "Yes. A brokerage often sells the same projects as its competitors, so its own name is what a client remembers. A clear logo, one look across listings and social posts, and a steady way of writing help a broker get recognised and called back." },
     ],
-    related: ["/guides/dubai-developer-brand-identity/", "/guides/dubai-off-plan-launch-checklist/", "/real-estate/", "/real-estate/brochure-design/"],
+    related: ["/guides/dubai-developer-brand-identity/", "/guides/dubai-off-plan-launch-checklist/", "/real-estate/", "/real-estate/brochure-design/", "/real-estate/3d-renders/"],
   },
   {
     slug: "logo-checklist",

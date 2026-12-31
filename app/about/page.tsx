@@ -19,7 +19,7 @@ export default function AboutPage() {
   const next = nextChapter("/about/");
   return (
     <>
-      <PageHead num={c.num} title={c.title} line={c.line} />
+      <PageHead num={c.num} title={c.title} headline="About our Vadodara branding studio" line={c.line} />
       <About />
       <AtAGlance />
       <DubaiNote

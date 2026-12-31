@@ -39,7 +39,7 @@ export default function ServicePageView({ page: p, siblings, section }: { page: 
 
   return (
     <>
-      <PageHead num={chapter(section.href).num} title={p.title} line={p.line} crumbs={[section]}>
+      <PageHead num={chapter(section.href).num} title={p.title} headline={p.headline} line={p.line} crumbs={[section]}>
         <a href={waLink(`Hi Aakruti! I'd like to talk about ${p.title.toLowerCase()}.`)} target="_blank" rel="noopener" className="btn btn-orange">
           <WhatsAppIcon /> Talk to us on WhatsApp
         </a>

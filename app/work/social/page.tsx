@@ -18,7 +18,7 @@ export default function Page() {
   const w = workPages[2];
   return (
     <>
-      <PageHead num={chapter("/work/").num} title={w.label} line="Social media posts our team has designed." crumbs={[{ href: "/work/", label: "Work" }]} />
+      <PageHead num={chapter("/work/").num} title={w.label} headline="Social media marketing work" line="Social media posts our team has designed." crumbs={[{ href: "/work/", label: "Work" }]} />
       <WorkNav />
       <Social />
       <section aria-labelledby="cases-title" className="bg-white py-16 md:py-24">
