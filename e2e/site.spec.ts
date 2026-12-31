@@ -193,13 +193,20 @@ test("service pages: linked from the services rail and the footer, with answer, 
 });
 
 test("Dubai: the main pages say we can work there remotely, and never claim to already", async ({ page }) => {
-  for (const r of ["/contact/", "/about/", "/clients/", ...realEstatePages.map((p) => p.path)]) {
+  for (const r of ["/about/", "/clients/", ...realEstatePages.map((p) => p.path)]) {
     await page.goto(path(r), { waitUntil: "domcontentloaded" });
     const text = (await page.locator("main").innerText()).replace(/\s+/g, " ");
     expect(text, r).toMatch(/can( all)? (work with|be shared|manage)[^.]*/);
     expect(text, r).toMatch(/Dubai/);
     expect(text, r).not.toMatch(/\bAED\b|\+971|(our|clients in) Dubai (office|clients)|clients in Dubai/i);
   }
+});
+
+test("contact: the details list has no Dubai block", async ({ page }) => {
+  await page.goto("./contact/", { waitUntil: "domcontentloaded" });
+  const details = page.locator("main dl").first();
+  await expect(details).toContainText("Studio hours");
+  await expect(details).not.toContainText(/Dubai|UAE/);
 });
 
 test("guides and case studies: linked from their hubs, complete in the HTML, no prices", async ({ page }) => {
