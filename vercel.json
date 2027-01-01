@@ -50,11 +50,6 @@
       "source": "/work/social(.*)",
       "destination": "/work/",
       "permanent": false
-    },
-    {
-      "source": "/work/projects/(truevalue-holidays|gujarat-fire|pizza-bell|justnature|psm100au)(.*)",
-      "destination": "/work/projects/",
-      "permanent": false
     }
   ],
   "rewrites": [

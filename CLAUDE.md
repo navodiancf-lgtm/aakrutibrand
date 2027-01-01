@@ -40,8 +40,9 @@ Do not add other stats, awards, testimonials or client quotes unless the owner p
 ### Client names are off the site (owner, 1 Jan 2027)
 A previous company objected to the work shown from client Instagram accounts. The owner asked for **every client name and every client Instagram post to come off the website**, and will send a new list of clients and work.
 - Until then, do not show any client named in this file (6.6, 6.7, 6.8, 6.8b) on the site: not in text, titles, alt text, structured data or file names, and not as a logo or name inside an image or video. Those sections are kept as history only.
-- Removed: `/work/social/` and its case studies, the client wall, real estate ads from the previous company, films and design pieces with a client name in the picture, client website projects and `/umangpatel`. An E2E test fails the build if a name comes back.
+- Removed: `/work/social/` and its case studies, the client wall, real estate ads from the previous company, films and design pieces with a client name in the picture, and `/umangpatel`. An E2E test fails the build if a name comes back.
 - To add the new clients: names go in `clients`, work in `designWork`, `films` and `projects` in `lib/content.ts`; remove those names from the E2E list if they are on it.
+- **Exception (owner, same day):** every website on `/work/projects/` is back, with its name, because Aakruti built those sites itself. The full sites served on our domain keep running too.
 - Aakruti's own Instagram and Facebook links stay.
 
 ## 3. Brand guidelines

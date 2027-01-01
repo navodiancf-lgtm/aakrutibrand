@@ -232,7 +232,7 @@ test("guides: linked from their hub, complete in the HTML, no prices", async ({ 
 test("no removed client name or client Instagram link is left in the build", () => {
   test.skip(!!process.env.E2E_URL, "reads ./out");
   const gone =
-    /physiomove|foreign ?buddy|power ?strikers|jupiter|kbs?'?s? ?scoops|\bSRP\b|kidney|canstar|sanjay|total[ -]health|gocharge|\bovio|raas[ -_]ni|ketan|siesta|aadhar|indian weekender|unbox|arris|bagline|cambridge|atithi|arcedior|alpha mortal|aeron|high glow|mobility plus|lookback|goa ?daddy|immense|riddhi|ahnlich|pramukh|athlento|shreenathji|aarna|aarya|vaishnavi|viroc|true ?value|just ?nature|psm100|pizza ?bell|umangpatel\/|\/social\//i;
+    /physiomove|foreign ?buddy|power ?strikers|jupiter|kbs?'?s? ?scoops|\bSRP\b|kidney|canstar|sanjay|total[ -]health|gocharge|\bovio|raas[ -_]ni|ketan|siesta|aadhar|indian weekender|unbox|arris|bagline|cambridge|atithi|arcedior|alpha mortal|aeron|high glow|mobility plus|lookback|goa ?daddy|immense|riddhi|ahnlich|pramukh|athlento|shreenathji|aarna|aarya|vaishnavi|viroc|umangpatel\/|\/social\//i;
   const servedSites = ["gujaratfire", "onewaycab", "pizzabell"];
   const files = readdirSync("out", { recursive: true, encoding: "utf8" }).filter(
     (f) => !servedSites.includes(f.split("/")[0]),
