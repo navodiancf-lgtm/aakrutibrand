@@ -9,11 +9,11 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
   "/work/projects/",
   "Website Design Projects",
-  "Website design case studies by Aakruti Branding: travel, fire safety, restaurant, machinery and cab booking sites, plus Dubai real estate concepts.",
+  "Website design case studies by Aakruti Branding: three Dubai real estate launch concepts and a cab booking site, designed and built by one team.",
 );
 
 export default function Page() {
-  const w = workPages[4];
+  const w = workPages[3];
   return (
     <>
       <PageHead num={chapter("/work/").num} title={w.label} headline="Website design projects" line="Website design case studies, from first scroll to enquiry." crumbs={[{ href: "/work/", label: "Work" }]} />

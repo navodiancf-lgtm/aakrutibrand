@@ -13,14 +13,14 @@ export const metadata = pageMeta(
 );
 
 export default function Page() {
-  const w = workPages[3];
+  const w = workPages[2];
   return (
     <>
       <PageHead num={chapter("/work/").num} title={w.label} line="Websites, web apps and custom software, live." crumbs={[{ href: "/work/", label: "Work" }]} />
       <WorkNav />
       <Apps />
       <RelatedLinks title="Want work like this?" paths={["/services/website-design/"]} />
-      <NextChapter href="/work/projects/" label="Next in work" title="Projects" line={workPages[4].line} />
+      <NextChapter href="/work/projects/" label="Next in work" title="Projects" line={workPages[3].line} />
     </>
   );
 }

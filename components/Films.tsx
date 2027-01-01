@@ -10,6 +10,8 @@ const ratioClass: Record<Film["ratio"], string> = {
   "16:9": "aspect-video",
   "4:5": "aspect-[4/5]",
 };
+// only the kinds that have a film to show get a filter
+const shownCats = filmCats.filter((c) => films.some((f) => f.cat === c.id));
 const catLabel = (c: FilmCat) => filmCats.find((x) => x.id === c)!.label;
 
 export default function Films() {
@@ -88,7 +90,7 @@ export default function Films() {
               <span className="text-aakruti-orange">motion.</span>
             </h2>
             <p className="mt-5 max-w-lg text-white/70">
-              Brand ads, motion graphics, reels, corporate films and AI cinema, each shown in its real format. Hover to
+              Brand ads, motion graphics, reels, corporate films and AI cinema. Each film here is shown in its real format. Hover to
               preview, tap to watch.
             </p>
           </div>
@@ -112,7 +114,7 @@ export default function Films() {
         </div>
 
         <div role="group" aria-label="Filter films" className="no-scrollbar mt-12 flex gap-2 overflow-x-auto pb-1">
-          {[{ id: "all" as const, label: "All" }, ...filmCats].map((c) => {
+          {[{ id: "all" as const, label: "All" }, ...shownCats].map((c) => {
             const n = c.id === "all" ? films.length : films.filter((f) => f.cat === c.id).length;
             const on = filter === c.id;
             return (
@@ -142,7 +144,7 @@ export default function Films() {
           ))}
         </ul>
         <p className="mt-10 text-sm text-white/60">
-          {films.length} of 51 films &amp; motion pieces shown. 19 brand ads, 17 motion graphics, 8 reels, 6 corporate
+          {films.length} of 51 films &amp; motion pieces shown here. 19 brand ads, 17 motion graphics, 8 reels, 6 corporate
           &amp; docs and an AI series in total.
         </p>
       </div>

@@ -1,8 +1,7 @@
 // One page per main service (/services/<slug>/) and per real estate service (/real-estate/<slug>/), each written for one Google search.
 // Facts only from CLAUDE.md: no prices, invented numbers, delivery times or client quotes.
-import { caseStudies } from "./caseStudies";
 import { guides } from "./guides";
-import { designWork, films, products, projects, realEstateWork, reImg, socialClients } from "./content";
+import { designWork, films, products, projects } from "./content";
 
 export type Faq = { q: string; a: string };
 type Work = { src: string; alt: string; label: string };
@@ -19,11 +18,12 @@ export type ServicePage = {
   answerTitle: string;
   answer: string[]; // the first paragraph has to make sense on its own: search and AI answers quote it. Later ones can hold [label](/path/) links
   includes: { title: string; text: string }[];
-  workTitle: string;
-  workShape: "wide" | "tall" | "screen";
-  work: Work[];
-  workHref: { href: string; label: string };
-  workNote?: string; // who made the work, when it was not Aakruti Branding
+  // leave these out when there is no work to show: the page then skips the "Our work" block
+  workTitle?: string;
+  workShape?: "wide" | "tall" | "screen";
+  work?: Work[];
+  workHref?: { href: string; label: string };
+  workNote?: string; // what the pictures are, when they are not client work
   guide?: { title: string; intro: string; items: { title: string; text: string }[]; note?: { text: string; source: string; href: string } };
   faqs: Faq[];
   related: string[]; // paths of pages people often need next
@@ -36,14 +36,6 @@ const design = (n: number, alt: string): Work => {
 const film = (id: string, alt: string): Work => {
   const f = films.find((x) => x.id === id)!;
   return { src: `/films/f${id}.webp`, alt, label: f.client ? `${f.title} · ${f.client}` : f.title };
-};
-const post = (slug: string, alt: string, n = 1): Work => {
-  const c = socialClients.find((x) => x.slug === slug)!;
-  return { src: `/social/${slug}-${n}.webp`, alt, label: c.where ? `${c.name}, ${c.where}` : c.name };
-};
-const reAd = (id: string): Work => {
-  const p = realEstateWork.find((x) => x.creatives.some((c) => c.id === id))!;
-  return { src: reImg(id), alt: p.creatives.find((c) => c.id === id)!.alt, label: `${p.name}, ${p.area}` };
 };
 const app = (name: string): Work => {
   const p = products.find((x) => x.name === name)!;
@@ -79,11 +71,7 @@ export const servicePages: ServicePage[] = [
     ],
     workTitle: "Identity work",
     workShape: "wide",
-    work: [
-      design(1, "Goa Daddy logo on a gold business card and a navy business card, lying on a notebook"),
-      design(4, "Jewellery branding: diamond necklaces and a bracelet on dark rock"),
-      design(2, "Industrial branding for the CutX series of cold cutting machines"),
-    ],
+    work: [design(4, "Jewellery branding: diamond necklaces and a bracelet on dark rock")],
     workHref: { href: "/work/design/", label: "See all design work" },
     faqs: [
       { q: "How much does a logo design cost in Vadodara?", a: "It depends on what you need: a logo alone, or a full identity with stationery and guidelines. We share the price in a written proposal once we understand your business, so you know the scope before we start." },
@@ -117,11 +105,7 @@ export const servicePages: ServicePage[] = [
     ],
     workTitle: "Print work",
     workShape: "wide",
-    work: [
-      design(7, "Folded hospital brochure for Viroc in teal and white"),
-      design(9, "Kayak brochure open on a spread of action photographs"),
-      design(11, "Brochure spread for a non-alcoholic beer range with three cans on a bar"),
-    ],
+    work: [design(9, "Kayak brochure open on a spread of action photographs")],
     workHref: { href: "/work/design/", label: "See all design work" },
     faqs: [
       { q: "Do you design real estate brochures?", a: "Yes. We plan the project story, amenities and location, with 2D planning drawings. We can also build the project logo, launch film, social media and website around the same idea." },
@@ -155,10 +139,7 @@ export const servicePages: ServicePage[] = [
     ],
     workTitle: "On the shelf",
     workShape: "wide",
-    work: [
-      design(10, "Red cola can with bold black lettering for Ahnlich's"),
-      design(11, "Three cans of a non-alcoholic beer range in red, yellow and green"),
-    ],
+    work: [design(10, "Red cola can with bold black lettering")],
     workHref: { href: "/work/design/", label: "See all design work" },
     faqs: [
       { q: "Do you print the packaging too?", a: "We design it and prepare print-ready artwork, then coordinate with your printer. The printing itself is done by the printer or converter." },
@@ -175,11 +156,11 @@ export const servicePages: ServicePage[] = [
     title: "Social media marketing",
     headline: "Social media marketing agency in Vadodara",
     metaTitle: "Social Media Marketing Agency in Vadodara",
-    seo: "Social media marketing in Vadodara: monthly content plan, posts, reels, paid ads and reports for Instagram, Facebook, LinkedIn and X. See feeds we run.",
+    seo: "Social media marketing in Vadodara: monthly content plan, posts, reels, paid ads and reports for Instagram, Facebook, LinkedIn and X.",
     line: "Feeds we plan, design and run from Vadodara, for brands in India, the USA and Canada.",
     answerTitle: "One team for the whole feed",
     answer: [
-      "Aakruti Branding is a social media marketing agency in Vadodara, Gujarat. We plan, design, post and report every month on Instagram, Facebook, LinkedIn and X, and we set up and manage paid ads. We have made social media work for Kidney Care Hospital, GoCharge and Siesta Farm, PhysioMove and KB's Scoops & Bakes in the USA, and Canstar Light in Canada.",
+      "Aakruti Branding is a social media marketing agency in Vadodara, Gujarat. We plan, design, post and report every month on Instagram, Facebook, LinkedIn and X, and we set up and manage paid ads.",
       "Designers and film-makers sit in the same studio, so posts, carousels and reels follow one creative direction instead of three vendors' ideas.",
     ],
     includes: [
@@ -190,21 +171,13 @@ export const servicePages: ServicePage[] = [
       { title: "Paid ads", text: "Set-up and management of campaigns on social media." },
       { title: "Monthly reports", text: "What we posted, how it did and what we do next." },
     ],
-    workTitle: "Feeds we run",
-    workShape: "tall",
-    work: [
-      post("kidneycare-hospital", "Gujarati post for Kidney Care Hospital about sugar control and kidney health"),
-      post("gocharge-evcharger", "GoCharge carousel cover about five checks before buying a home EV charger"),
-      post("siesta-farm", "Siesta Farm post: land that grows, values that multiply"),
-    ],
-    workHref: { href: "/work/social/", label: "See all social work" },
     faqs: [
       { q: "How much does a social media marketing agency charge?", a: "It depends on the number of posts and reels each month, the platforms and whether you run paid ads. We share it in a written proposal." },
       { q: "Which platforms do you handle?", a: "Facebook, Instagram, LinkedIn and X. We suggest where to focus after we understand who your customers are." },
-      { q: "Do you make posts in Gujarati and Hindi?", a: "We have made Gujarati posts, for example for Kidney Care Hospital. Tell us which languages your customers use and we will plan the content around them." },
+      { q: "Do you make posts in Gujarati and Hindi?", a: "Yes, we have made Gujarati and Hindi posts. Tell us which languages your customers use and we will plan the content around them." },
       { q: "Will I approve posts before they go live?", a: "Yes. You get a monthly content planner, and approvals happen over email or WhatsApp." },
     ],
-    related: ["/work/social/kidney-care-hospital/", "/work/social/canstar-light/", "/real-estate/social-media/", "/services/video-production/", "/real-estate/performance-marketing/"],
+    related: ["/real-estate/social-media/", "/services/video-production/", "/real-estate/performance-marketing/"],
   },
   {
     slug: "video-production",
@@ -231,9 +204,8 @@ export const servicePages: ServicePage[] = [
     workTitle: "Frames from our films",
     workShape: "tall",
     work: [
-      film("19", "Bagline ad: a black laptop bag under the words Conquer the World"),
-      film("55", "Pramukh Solar film: charts showing an electricity bill before and after solar"),
-      film("39", "Reel walking through the door of a furnished sample flat"),
+      film("53", "AI sketch film for Janmashtami: a sepia drawing from the story of Krishna's birth"),
+      film("49", "3D character film: a boy running through a school corridor with balloons"),
     ],
     workHref: { href: "/work/films/", label: "Watch our films" },
     faqs: [
@@ -255,7 +227,7 @@ export const servicePages: ServicePage[] = [
     line: "Websites, web apps and custom software, designed and built in Vadodara.",
     answerTitle: "Designed and built by one team",
     answer: [
-      "Aakruti Branding is a website design and development studio in Vadodara, Gujarat. We build business websites, e-commerce stores, web apps, custom software and ERP, and Windows desktop apps, and we handle domain, hosting and maintenance. Eight of our sites and apps are live, including Pramukh Solar's bilingual website and the WedLink Invites wedding platform.",
+      "Aakruti Branding is a website design and development studio in Vadodara, Gujarat. We build business websites, e-commerce stores, web apps, custom software and ERP, and Windows desktop apps, and we handle domain, hosting and maintenance. Eight of our sites and apps are live, including the WedLink Invites wedding platform.",
       "The people who design the pages work with the people who build them, so what you approve is what goes live.",
     ],
     includes: [
@@ -268,7 +240,7 @@ export const servicePages: ServicePage[] = [
     ],
     workTitle: "Sites we built",
     workShape: "screen",
-    work: [app("Pramukh Solar"), site("truevalue-holidays"), app("WedLink Invites")],
+    work: [app("WedLink Invites"), site("onewaycab"), site("sahrova")],
     workHref: { href: "/work/apps/", label: "See websites and apps" },
     faqs: [
       { q: "How much does it cost to design a website?", a: "It depends on the number of pages, the features and the photography or films you need. We share it in a written proposal after a short conversation about your business." },
@@ -303,9 +275,8 @@ export const servicePages: ServicePage[] = [
     workTitle: "Graphic design work",
     workShape: "wide",
     work: [
-      design(5, "Event poster for a Lok Dayro concert in Melbourne with a singer at the microphone"),
-      design(8, "Two desk calendars, one open on a page with a teal border"),
-      design(3, "Sports nutrition creative: an athlete with ropes and a row of supplement tubs"),
+      design(6, "Slot machine game design with a tomato festival theme"),
+      design(4, "Jewellery branding: diamond necklaces and a bracelet on dark rock"),
     ],
     workHref: { href: "/work/design/", label: "See all design work" },
     faqs: [
@@ -360,18 +331,13 @@ export const realEstatePages: ServicePage[] = [
         href: "https://lddashboard.legislative.gov.in/sites/default/files/A2016-16_0.pdf",
       },
     },
-    workTitle: "Property ads by our team",
-    workShape: "tall",
-    work: [reAd("003"), reAd("034"), reAd("038")],
-    workNote: "Earlier work by our team, created before Aakruti Branding.",
-    workHref: { href: "/real-estate/", label: "See real estate work" },
     faqs: [
       { q: "How many pages should a real estate brochure have?", a: "As many as the buyer's questions need. A single tower with two unit types needs fewer pages than a township. We decide the page plan with you before design starts." },
       { q: "Can you draw the floor plans?", a: "Yes. We make 2D planning drawings for brochures from the plans your architect shares." },
       { q: "Can you make a WhatsApp version of the brochure?", a: "Yes. The same design can be prepared as a PDF for WhatsApp as well as print-ready files." },
       { q: "Do you design brochures for Dubai projects?", a: "Yes, we can. Our studio is in Vadodara and we can work with developers in Dubai and the UAE remotely, with approvals over email or WhatsApp." },
     ],
-    related: ["/guides/real-estate-launch-checklist/", "/real-estate/social-media/", "/services/video-production/", "/services/logo-design/", "/real-estate/3d-renders/", "/work/social/siesta-farm/"],
+    related: ["/guides/real-estate-launch-checklist/", "/real-estate/social-media/", "/services/video-production/", "/services/logo-design/", "/real-estate/3d-renders/"],
   },
   {
     slug: "social-media",
@@ -384,7 +350,7 @@ export const realEstatePages: ServicePage[] = [
     line: "Instagram and Facebook for builders and developers, from teaser to possession.",
     answerTitle: "A feed that follows the project",
     answer: [
-      "Aakruti Branding plans, designs and runs social media for real estate builders and developers from Vadodara, Gujarat. We make the monthly content plan, posts, carousels and reels, manage paid ads and send monthly reports. Siesta Farm in Vadodara is one of the property brands whose social media work we have made.",
+      "Aakruti Branding plans, designs and runs social media for real estate builders and developers from Vadodara, Gujarat. We make the monthly content plan, posts, carousels and reels, manage paid ads and send monthly reports.",
       "Property is a slow decision. A buyer may follow a project for months before calling, so the feed has to keep answering questions, not only announce offers.",
     ],
     includes: [
@@ -405,14 +371,6 @@ export const realEstatePages: ServicePage[] = [
         { title: "At possession", text: "Handover moments with the families' permission, thank-you posts and the next project's teaser." },
       ],
     },
-    workTitle: "Siesta Farm, Vadodara",
-    workShape: "tall",
-    work: [
-      post("siesta-farm", "Siesta post: a family lying on the grass under the words Buying a plot?", 2),
-      post("siesta-farm", "Siesta question and answer post: is buying land a good long-term decision?", 4),
-      post("siesta-farm", "Siesta post: a pencil sketch turning into a finished house, Every plot is a canvas", 5),
-    ],
-    workHref: { href: "/work/social/", label: "See all social work" },
     faqs: [
       { q: "What should a real estate developer post on Instagram?", a: "Answer the questions buyers ask on site: where it is, how the plan works, what is included, how far the work has reached and who is building it. Mix these with reels of the sample flat and the site." },
       { q: "When should social media start for a new project?", a: "Before the launch, once the project name and identity are ready, so people already know the project when bookings open. Check with your RERA consultant when you are allowed to advertise." },
@@ -420,7 +378,7 @@ export const realEstatePages: ServicePage[] = [
       { q: "Do you also make the brochure and website?", a: "Yes. The project logo, brochure, films, ads and website can come from the same team, so buyers see one look everywhere." },
       { q: "Can you handle social media for a Dubai project?", a: "Yes, we can. We plan and design from Vadodara, and we can work with developers in Dubai and the UAE remotely. Share your permit details before an ad goes live, so its QR code has a place in the design." },
     ],
-    related: ["/work/social/siesta-farm/", "/guides/real-estate-launch-checklist/", "/real-estate/brochure-design/", "/services/video-production/", "/real-estate/performance-marketing/"],
+    related: ["/guides/real-estate-launch-checklist/", "/real-estate/brochure-design/", "/services/video-production/", "/real-estate/performance-marketing/"],
   },
   {
     slug: "performance-marketing",
@@ -456,18 +414,13 @@ export const realEstatePages: ServicePage[] = [
         { title: "Feedback from sales", text: "Ask the sales team each week which enquiries were real, and move the budget accordingly." },
       ],
     },
-    workTitle: "Property ads by our team",
-    workShape: "tall",
-    work: [reAd("016"), reAd("024"), reAd("006")],
-    workNote: "Earlier work by our team, created before Aakruti Branding.",
-    workHref: { href: "/real-estate/", label: "See real estate work" },
     faqs: [
       { q: "Can you run ads for a project in Dubai?", a: "Yes, we can. We work from Vadodara and can manage campaigns for developers in Dubai and the UAE remotely. Our day covers 7:30am to 4:30pm Dubai time." },
       { q: "Should a developer start with Google Ads or social media ads?", a: "Google Ads reach people who are already searching. Social ads introduce the project to people who are not searching yet. Many launches need both, and the split depends on the project, the budget and how well known the location is." },
       { q: "How much should we spend on ads?", a: "It depends on the number of units, the location and the time you have. We suggest a plan in a written proposal, and you decide the ad budget." },
       { q: "Do you guarantee leads or bookings?", a: "No. Results depend on the project, the price, the budget and how quickly enquiries are answered. We report every month and improve from what the numbers show." },
     ],
-    related: ["/real-estate/social-media/", "/real-estate/off-plan-launch/", "/services/website-design/", "/services/social-media-marketing/", "/work/social/siesta-farm/"],
+    related: ["/real-estate/social-media/", "/real-estate/off-plan-launch/", "/services/website-design/", "/services/social-media-marketing/"],
   },
   {
     slug: "off-plan-launch",
@@ -515,7 +468,7 @@ export const realEstatePages: ServicePage[] = [
       { q: "Will you apply for the advertising permits?", a: "No. Permits stay with you or your consultant. We leave space for the permit details and QR code in the designs and prepare the artwork your application needs." },
       { q: "Can you make the launch material in Arabic?", a: "We can design Arabic and English layouts together. The Arabic text should be written or checked by a native translator, and we can plan that step with you." },
     ],
-    related: ["/guides/dubai-off-plan-launch-checklist/", "/real-estate/3d-renders/", "/real-estate/brochure-design/", "/real-estate/performance-marketing/", "/work/social/siesta-farm/"],
+    related: ["/guides/dubai-off-plan-launch-checklist/", "/real-estate/3d-renders/", "/real-estate/brochure-design/", "/real-estate/performance-marketing/"],
   },
   {
     slug: "3d-renders",
@@ -562,12 +515,12 @@ export const realEstatePages: ServicePage[] = [
       { q: "Can AI images replace 3D renders?", a: "For a mood or an early idea, yes. For a real project, the picture has to follow the architect's drawings, because buyers will compare it with what is built." },
       { q: "How much does a 3D render cost?", a: "It depends on the number of views, the size of the project and whether a 3D model already exists. We share it in a written proposal." },
     ],
-    related: ["/real-estate/off-plan-launch/", "/real-estate/brochure-design/", "/services/video-production/", "/work/projects/", "/work/social/siesta-farm/"],
+    related: ["/real-estate/off-plan-launch/", "/real-estate/brochure-design/", "/services/video-production/", "/work/projects/"],
   },
 ];
 
 /** label for any path used in `related` */
 const others: Record<string, string> = { "/real-estate/": "Real estate branding", "/work/projects/": "Website projects" };
-export const labelFor = (path: string) => [...servicePages, ...realEstatePages, ...guides, ...caseStudies].find((p) => p.path === path)?.title ?? others[path] ?? path;
+export const labelFor = (path: string) => [...servicePages, ...realEstatePages, ...guides].find((p) => p.path === path)?.title ?? others[path] ?? path;
 
 export const servicePageFor = (service: string) => servicePages.find((p) => p.service === service);

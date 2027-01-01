@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
   "/work/films/",
   "Brand Films & Motion Graphics",
-  "Watch brand ads, motion graphics, reels, corporate films and AI cinema made by Aakruti Branding in Vadodara, each shown in its real format.",
+  "Watch motion graphics and AI cinema made by Aakruti Branding in Vadodara, each shown in its real format.",
 );
 
 export default function Page() {
@@ -20,7 +20,7 @@ export default function Page() {
       <WorkNav />
       <Films />
       <RelatedLinks title="Want work like this?" paths={["/services/video-production/", "/services/social-media-marketing/"]} />
-      <NextChapter href="/work/social/" label="Next in work" title="Social" line={workPages[2].line} />
+      <NextChapter href="/work/apps/" label="Next in work" title="Web & apps" line={workPages[2].line} />
     </>
   );
 }

@@ -5,13 +5,7 @@ import { gsap, useSectionMotion } from "@/lib/gsap";
 import { company, designWork } from "@/lib/content";
 import { Arrow } from "./Brand";
 
-// md+ grid spans for the 11 design pieces (3 columns): 2x2 feature, then rows of three, then a wide tile
-const bento: Record<number, string> = {
-  0: "md:col-span-2 md:row-span-2",
-  7: "md:col-span-2",
-};
-
-// /work/design/: the design pieces as an aligned bento grid
+// /work/design/: the design pieces as an aligned grid
 export default function DesignGrid() {
   const root = useRef<HTMLElement>(null);
 
@@ -39,13 +33,12 @@ export default function DesignGrid() {
   return (
     <section id="design" ref={root} className="relative bg-white pb-8 pt-12 md:pt-16">
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
-          {/* Bento: rows always line up; a big feature tile and a wide tile break the rhythm on purpose */}
-          <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
-            {designWork.map((w, i) => (
-              <li key={w.src} className={bento[i] ?? ""}>
+          <ul className="grid gap-4 sm:grid-cols-2 md:gap-6">
+            {designWork.map((w) => (
+              <li key={w.src}>
                 <figure
                   data-tile
-                  className={`group relative aspect-[808/632] overflow-hidden rounded-3xl bg-aakruti-cloud ${bento[i] ? "md:aspect-auto md:h-full" : ""}`}
+                  className="group relative aspect-[808/632] overflow-hidden rounded-3xl bg-aakruti-cloud"
                 >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img

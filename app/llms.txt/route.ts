@@ -1,5 +1,4 @@
 import { company, faqs, industries, realEstateFaqs, stats } from "@/lib/content";
-import { caseStudies } from "@/lib/caseStudies";
 import { guides } from "@/lib/guides";
 import { siteUrl } from "@/lib/seo";
 import { realEstatePages, servicePages } from "@/lib/servicePages";
@@ -31,14 +30,13 @@ export function GET() {
     guides.map((g) => link(g.metaTitle, g.path, g.seo)).join("\n"),
     "## Work and company",
     [
-      link("Work", "/work/", "Design, films, social media, websites and apps."),
-      ...caseStudies.map((c) => link(`${c.client} case study`, c.path, c.seo)),
-      link("Clients", "/clients/", "Client list and industries."),
+      link("Work", "/work/", "Design, films, websites and apps."),
+      link("Clients", "/clients/", "Industries we work with."),
       link("About", "/about/", "The studio, its founder and values."),
       link("Contact", "/contact/", "WhatsApp, phone, email and address."),
     ].join("\n"),
     "## Industries",
-    industries.map((i) => `- ${i.name}: ${i.clients}`).join("\n"),
+    industries.map((i) => `- ${i}`).join("\n"),
     "## Questions",
     [...faqs, ...realEstateFaqs].map((f) => `### ${f.q}\n${f.a}`).join("\n\n"),
   ].join("\n\n");
