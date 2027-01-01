@@ -20,7 +20,7 @@ const shapes = {
 export default function ServicePageView({ page: p, siblings, section }: { page: ServicePage; siblings: ServicePage[]; section: { href: string; label: string } }) {
   const next = siblings[(siblings.indexOf(p) + 1) % siblings.length];
   const [lead, ...rest] = p.answer;
-  const shape = shapes[p.workShape];
+  const shape = shapes[p.workShape ?? "wide"];
   const url = `${siteUrl}${p.path}`;
   const serviceLd = {
     "@context": "https://schema.org",
@@ -116,42 +116,46 @@ export default function ServicePageView({ page: p, siblings, section }: { page: 
         </section>
       )}
 
-      <section aria-labelledby="work-title" className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-[1240px] px-5 md:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="eyebrow">
-                <Drops size={8} /> Our work
-              </p>
-              <h2 id="work-title" className="h-section mt-4 text-[clamp(32px,4vw,56px)]">
-                {p.workTitle}
-              </h2>
+      {p.work && (
+        <section aria-labelledby="work-title" className="bg-white py-16 md:py-24">
+          <div className="mx-auto max-w-[1240px] px-5 md:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="eyebrow">
+                  <Drops size={8} /> Our work
+                </p>
+                <h2 id="work-title" className="h-section mt-4 text-[clamp(32px,4vw,56px)]">
+                  {p.workTitle}
+                </h2>
+              </div>
+              {p.workHref && (
+                <Link href={p.workHref.href} className="btn btn-line">
+                  {p.workHref.label} <Arrow />
+                </Link>
+              )}
             </div>
-            <Link href={p.workHref.href} className="btn btn-line">
-              {p.workHref.label} <Arrow />
-            </Link>
+            <ul className={`mt-10 grid gap-6 sm:grid-cols-2 ${p.work.length > 2 ? "md:grid-cols-3" : ""}`}>
+              {p.work.map((w) => (
+                <li key={w.src}>
+                  <figure>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={w.src}
+                      alt={w.alt}
+                      loading="lazy"
+                      width={808}
+                      height={shape.height}
+                      className={`w-full rounded-[24px] rounded-br-[6px] border border-aakruti-line bg-aakruti-cloud object-cover ${shape.crop}`}
+                    />
+                    <figcaption className="mt-3 text-sm text-aakruti-grey">{w.label}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+            {p.workNote && <p className="mt-6 text-sm text-aakruti-grey">{p.workNote}</p>}
           </div>
-          <ul className={`mt-10 grid gap-6 sm:grid-cols-2 ${p.work.length > 2 ? "md:grid-cols-3" : ""}`}>
-            {p.work.map((w) => (
-              <li key={w.src}>
-                <figure>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={w.src}
-                    alt={w.alt}
-                    loading="lazy"
-                    width={808}
-                    height={shape.height}
-                    className={`w-full rounded-[24px] rounded-br-[6px] border border-aakruti-line bg-aakruti-cloud object-cover ${shape.crop}`}
-                  />
-                  <figcaption className="mt-3 text-sm text-aakruti-grey">{w.label}</figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-          {p.workNote && <p className="mt-6 text-sm text-aakruti-grey">{p.workNote}</p>}
-        </div>
-      </section>
+        </section>
+      )}
 
       <section aria-labelledby="steps-title" className="bg-aakruti-ink py-16 text-white md:py-24">
         <div className="mx-auto max-w-[1240px] px-5 md:px-8">

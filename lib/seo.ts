@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { caseStudies } from "./caseStudies";
 import { founder } from "./content";
 import { guides } from "./guides";
 import { realEstatePages, servicePages } from "./servicePages";
@@ -55,19 +54,12 @@ export const routes: string[] = [
   "/work/",
   "/work/design/",
   "/work/films/",
-  "/work/social/",
-  ...caseStudies.map((c) => c.path),
   "/work/apps/",
   "/work/projects/",
-  "/work/projects/truevalue-holidays/",
-  "/work/projects/gujarat-fire/",
-  "/work/projects/pizza-bell/",
-  "/work/projects/justnature/",
   "/work/projects/sahrova/",
   "/work/projects/lumarah/",
   "/work/projects/verandor/",
   "/work/projects/onewaycab/",
-  "/work/projects/psm100au/",
   "/clients/",
   "/contact/",
 ];

@@ -1,6 +1,6 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { chapters, clients, company, films, filmCats, nav, products, projects, realEstateWork, socialClients, stats } from "../lib/content";
-import { caseStudies } from "../lib/caseStudies";
+import { chapters, clients, company, films, filmCats, nav, products, projects, stats } from "../lib/content";
 import { guides } from "../lib/guides";
 import { plainText } from "../lib/richText";
 import { routes } from "../lib/seo";
@@ -95,11 +95,6 @@ test("home keeps a budget: at most 10 screens at 1440x900", async ({ page }) => 
   expect(screens).toBeLessThanOrEqual(10);
 });
 
-test("home: the real estate skyline says the ads are team work from before Aakruti", async ({ page }) => {
-  await page.goto("./", { waitUntil: "networkidle" });
-  await expect(page.locator("[data-reel-credit]")).toContainText("created before Aakruti Branding");
-});
-
 test("home hub links to every chapter", async ({ page }) => {
   await page.goto("./", { waitUntil: "networkidle" });
   const hub = page.locator("[data-explore-grid]");
@@ -148,7 +143,7 @@ test("every page has its own title, description, canonical and breadcrumb", asyn
   expect(descriptions.size).toBe(routes.length);
 });
 
-test("sitemap lists our own pages and the Gujarat Fire client site; demo sites and the hidden portfolio stay out of search", async ({ request }) => {
+test("sitemap lists our own pages and the Gujarat Fire client site; demo sites stay out of search", async ({ request }) => {
   const xml = await (await request.get("./sitemap.xml")).text();
   const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
   expect(locs).toEqual([...routes, "/gujaratfire/"].map((r) => `https://www.aakrutibranding.com${r}`));
@@ -157,7 +152,7 @@ test("sitemap lists our own pages and the Gujarat Fire client site; demo sites a
   expect(dates).toHaveLength(locs.length);
   for (const d of dates) expect(Date.parse(d), d).toBeLessThanOrEqual(Date.now());
   const noindex = vercel.headers.filter((h) => h.headers.some((x) => x.key === "X-Robots-Tag" && x.value.includes("noindex"))).map((h) => h.source);
-  for (const p of ["umangpatel", "onewaycab", "psm100au", "pizzabell", "justnature", "sahrova", "lumarah", "verandor"]) {
+  for (const p of ["onewaycab", "psm100au", "pizzabell", "justnature", "sahrova", "lumarah", "verandor"]) {
     expect(noindex).toContain(`/${p}/(.*)`);
     expect(xml).not.toContain(`.com/${p}/`);
   }
@@ -211,13 +206,11 @@ test("contact: the details list has no Dubai or portfolio block, and social icon
   await expect(details.getByRole("link", { name: "Facebook" })).toHaveAttribute("href", company.facebook);
 });
 
-test("guides and case studies: linked from their hubs, complete in the HTML, no prices", async ({ page }) => {
+test("guides: linked from their hub, complete in the HTML, no prices", async ({ page }) => {
   await page.goto("./guides/", { waitUntil: "domcontentloaded" });
   for (const g of guides) await expect(page.locator(`main a[href="${g.path}"]`)).toHaveCount(1);
   await expect(page.locator('footer a[href="/guides/"]')).toHaveCount(1);
-  await page.goto("./work/social/", { waitUntil: "domcontentloaded" });
-  for (const c of caseStudies) await expect(page.locator(`main a[href="${c.path}"]`)).toHaveCount(1);
-  for (const p of [...guides, ...caseStudies]) {
+  for (const p of guides) {
     await page.goto(path(p.path), { waitUntil: "domcontentloaded" });
     await expect(page).toHaveTitle(`${p.metaTitle} | Aakruti Branding`);
     await expect(page.locator("[data-answer]")).toHaveText(p.answer[0]);
@@ -225,12 +218,31 @@ test("guides and case studies: linked from their hubs, complete in the HTML, no 
       expect(routes, `${p.path} links to a real page`).toContain(r);
       await expect(page.locator(`main a[href="${r}"]`).first()).toBeVisible();
     }
-    const items = "sections" in p ? p.sections.flatMap((s) => s.items) : [...p.posts, ...p.lessons];
+    const items = p.sections.flatMap((s) => s.items);
     for (const i of items) await expect(page.getByText(plainText(i.text), { exact: true })).toBeVisible();
     expect(await page.locator("main").innerText()).not.toMatch(/₹|\bRs\b|\bINR\b|\$\s?\d/);
     const types = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t)["@type"]);
-    expect(types).toContain("sections" in p ? "Article" : "CreativeWork");
-    if ("sections" in p) await expect(page.locator("header.page-head")).toContainText("By Umang Patel");
+    expect(types).toContain("Article");
+    await expect(page.locator("header.page-head")).toContainText("By Umang Patel");
+  }
+});
+
+// Owner's request, Jan 2027: these names and every client Instagram post came off the site. Reads the built HTML, so
+// titles, alt text, structured data, llms.txt and the sitemap are covered too. Whole sites in public/ are not our pages.
+test("no removed client name or client Instagram link is left in the build", () => {
+  test.skip(!!process.env.E2E_URL, "reads ./out");
+  const gone =
+    /physiomove|foreign ?buddy|power ?strikers|jupiter|kbs?'?s? ?scoops|\bSRP\b|kidney|canstar|sanjay|total[ -]health|gocharge|\bovio|raas[ -_]ni|ketan|siesta|aadhar|indian weekender|unbox|arris|bagline|cambridge|atithi|arcedior|alpha mortal|aeron|high glow|mobility plus|lookback|goa ?daddy|immense|riddhi|ahnlich|pramukh|athlento|shreenathji|aarna|aarya|vaishnavi|viroc|true ?value|just ?nature|psm100|pizza ?bell|umangpatel\/|\/social\//i;
+  const servedSites = ["gujaratfire", "onewaycab", "pizzabell"];
+  const files = readdirSync("out", { recursive: true, encoding: "utf8" }).filter(
+    (f) => !servedSites.includes(f.split("/")[0]),
+  );
+  for (const f of files) {
+    expect(f).not.toMatch(gone);
+    if (!/\.(html|txt|xml|js|json)$/.test(f)) continue;
+    const text = readFileSync(`out/${f}`, "utf8");
+    expect(text.match(gone)?.[0], f).toBeUndefined();
+    for (const [url] of text.matchAll(/https:\/\/www\.instagram\.com\/[\w./]+/g)) expect(url, f).toBe(company.instagram);
   }
 });
 
@@ -301,8 +313,8 @@ test("work sub-navigation moves between the four kinds of work", async ({ page }
   for (const [label, href] of [
     ["Design", "/work/design/"],
     ["Films & motion", "/work/films/"],
-    ["Social", "/work/social/"],
     ["Web & apps", "/work/apps/"],
+    ["Projects", "/work/projects/"],
     ["All work", "/work/"],
   ]) {
     await sub.getByRole("link", { name: label, exact: true }).click();
@@ -326,6 +338,8 @@ test("after client-side navigation, headings still animate and the WhatsApp butt
   // ...and fan out once scrolled into view
   expect(await l()).toBeGreaterThan(0.5);
 
+  // the clients page is short while it has no client names, so check the button on a longer one
+  await page.goto("./about/", { waitUntil: "networkidle" });
   const wa = page.getByRole("link", { name: "Chat with Aakruti on WhatsApp", includeHidden: true });
   // mid-page (past the first screen, before the footer) the button is there
   // scroll the way a visitor does (Lenis owns the scroll position)
@@ -335,7 +349,10 @@ test("after client-side navigation, headings still animate and the WhatsApp butt
   }
   await page.waitForTimeout(900);
   await expect(wa).toHaveCSS("opacity", "1");
-  for (let i = 0; i < 12; i++) await page.mouse.wheel(0, 400);
+  for (let i = 0; i < 30; i++) {
+    await page.mouse.wheel(0, 1500);
+    await page.waitForTimeout(60);
+  }
   await page.waitForTimeout(1500);
   await expect(wa).toHaveCSS("opacity", "0");
 });
@@ -403,7 +420,7 @@ test("films: filters, player dialog and scroll lock", async ({ page }) => {
   await scrollToEl(page, "#films");
 
   const group = page.getByRole("group", { name: "Filter films" });
-  const chips = [{ id: "all", label: "All", n: films.length }, ...filmCats.map((c) => ({ ...c, n: films.filter((f) => f.cat === c.id).length }))];
+  const chips = [{ id: "all", label: "All", n: films.length }, ...filmCats.filter((c) => films.some((f) => f.cat === c.id)).map((c) => ({ ...c, n: films.filter((f) => f.cat === c.id).length }))];
   for (const c of chips) {
     const chip = group.getByRole("button", { name: new RegExp(`^${c.label} ${c.n}$`) });
     await chip.click();
@@ -508,12 +525,9 @@ test("contact page: WhatsApp, call, email, address, hours and socials; FAQ toggl
   expect(unsafe).toEqual([]);
 });
 
-test("social page lists every Instagram handle; apps page links every live product", async ({ page }) => {
-  await page.goto("./work/social/", { waitUntil: "networkidle" });
-  let hrefs = await page.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href")!));
-  for (const c of socialClients) expect(hrefs).toContain(`https://www.instagram.com/${c.handle}/`);
+test("apps page links every live product", async ({ page }) => {
   await page.goto("./work/apps/", { waitUntil: "networkidle" });
-  hrefs = await page.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href")!));
+  const hrefs = await page.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href")!));
   for (const p of products) if (p.link) expect(hrefs).toContain(`https://${p.link}`);
 });
 
@@ -649,32 +663,6 @@ test("official logo: header and footer use the SVG at 120px or wider; favicon an
 });
 
 /* ---------------------------------------------------------------- real estate */
-
-test("real estate: gallery filters by project, opens a lightbox and says whose work it is", async ({ page }) => {
-  await page.goto("./real-estate/", { waitUntil: "networkidle" });
-  const gallery = page.locator("#re-work");
-  await expect(gallery).toContainText("created before Aakruti Branding");
-  const total = realEstateWork.reduce((n, p) => n + p.creatives.length, 0);
-  await expect(gallery.locator("[data-re-tile]")).toHaveCount(total);
-  const p = realEstateWork[1];
-  await gallery.getByRole("button", { name: p.name, exact: true }).click();
-  await expect(gallery.locator("[data-re-tile]")).toHaveCount(p.creatives.length);
-  // no rupee prices in any alt text
-  for (const alt of await gallery.locator("img").evaluateAll((im) => im.map((i) => (i as HTMLImageElement).alt))) {
-    expect(alt).not.toMatch(/₹|lacs?|lakh|crore|AED/i);
-  }
-  await gallery.locator("[data-re-tile] button").first().click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText(p.name);
-  const first = await dialog.locator("img").getAttribute("src");
-  await page.keyboard.press("ArrowRight");
-  await expect(dialog.locator("img")).not.toHaveAttribute("src", first!);
-  await dialog.getByRole("button", { name: "Close" }).click();
-  await expect(dialog).toBeHidden();
-  // these developers are team history, not Aakruti clients
-  for (const proj of realEstateWork) expect(clients).not.toContain(proj.name);
-});
 
 test("real estate: Dubai band shows both clocks and a WhatsApp link with a developer message", async ({ page }) => {
   await page.goto("./real-estate/", { waitUntil: "networkidle" });

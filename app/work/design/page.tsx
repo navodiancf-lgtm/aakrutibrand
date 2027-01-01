@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
   "/work/design/",
   "Logo, Brochure & Packaging Design Work",
-  "Logo and stationery design, brochures, calendars, event branding and beverage packaging designed by Aakruti Branding, Vadodara.",
+  "Jewellery branding, brochure, game and beverage packaging design by Aakruti Branding, Vadodara.",
 );
 
 export default function Page() {

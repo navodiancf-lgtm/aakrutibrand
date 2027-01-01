@@ -2,11 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/umangpatel",
-      "destination": "/umangpatel/",
-      "permanent": true
-    },
-    {
       "source": "/truevalueholidays",
       "destination": "/truevalueholidays/",
       "permanent": true
@@ -50,17 +45,19 @@
       "source": "/pizzabell",
       "destination": "/pizzabell/",
       "permanent": true
+    },
+    {
+      "source": "/work/social(.*)",
+      "destination": "/work/",
+      "permanent": false
+    },
+    {
+      "source": "/work/projects/(truevalue-holidays|gujarat-fire|pizza-bell|justnature|psm100au)(.*)",
+      "destination": "/work/projects/",
+      "permanent": false
     }
   ],
   "rewrites": [
-    {
-      "source": "/umangpatel/",
-      "destination": "https://umang-portfolio-woad.vercel.app/"
-    },
-    {
-      "source": "/umangpatel/:path+",
-      "destination": "https://umang-portfolio-woad.vercel.app/:path+"
-    },
     {
       "source": "/truevalueholidays/",
       "destination": "https://truevalue-holidays.vercel.app/"
@@ -111,15 +108,6 @@
     }
   ],
   "headers": [
-    {
-      "source": "/umangpatel/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
     {
       "source": "/onewaycab/(.*)",
       "headers": [

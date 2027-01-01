@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap, useSectionMotion } from "@/lib/gsap";
-import { chapters, clients, services } from "@/lib/content";
+import { chapters, industries, services } from "@/lib/content";
 import { Arrow, Drops } from "./Brand";
 
 const ch = (href: string) => chapters.find((c) => c.href === href)!;
@@ -82,8 +82,8 @@ export default function Explore() {
             <Link href={work.href} className={`${tile} bg-aakruti-ink text-white`}>
               <video
                 ref={video}
-                src="/films/f07-p.mp4"
-                poster="/films/f07.webp"
+                src="/films/f49-p.mp4"
+                poster="/films/f49.webp"
                 muted
                 loop
                 playsInline
@@ -100,7 +100,7 @@ export default function Explore() {
                 </span>
                 <span className="mt-3 block max-w-md text-white/80">{work.line}</span>
                 <span aria-hidden="true" className="mt-5 flex flex-wrap gap-2 text-[13px]">
-                  {["Design", "Films & motion", "Social", "Web & apps"].map((t) => (
+                  {["Design", "Films & motion", "Web & apps", "Projects"].map((t) => (
                     <span key={t} className="rounded-full border border-white/30 px-3 py-1 backdrop-blur">
                       {t}
                     </span>
@@ -141,14 +141,14 @@ export default function Explore() {
             </Link>
           </li>
 
-          {/* CLIENTS: a mini marquee of names */}
+          {/* CLIENTS: a mini marquee of industries */}
           <li data-tile-x>
             <Link href={cl.href} className={`${tile} border border-aakruti-line bg-white`}>
               <span aria-hidden="true" className="absolute inset-x-0 top-[24%] overflow-hidden">
                 <span className="marquee-track" style={{ ["--dur" as string]: "28s" }}>
                   {[0, 1].map((k) => (
                     <span key={k} className="flex shrink-0">
-                      {clients.slice(0, 12).map((c) => (
+                      {industries.map((c) => (
                         <span key={c} className="whitespace-nowrap px-3 font-display text-2xl font-black uppercase italic text-aakruti-grey/45">
                           {c} ·
                         </span>
@@ -162,12 +162,12 @@ export default function Explore() {
             </Link>
           </li>
 
-          {/* REAL ESTATE: a launch creative, tilted like a hoarding */}
+          {/* REAL ESTATE: a launch website concept, tilted like a hoarding */}
           <li data-tile-x>
             <Link href={re.href} className={`${tile} bg-aakruti-teal`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/realestate/re-016.webp"
+                src="/projects/sahrova/m1.webp"
                 alt=""
                 loading="lazy"
                 className="absolute -right-3 top-5 w-[52%] rotate-[-6deg] rounded-xl border-4 border-white/80 shadow-2xl transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[-2deg] group-hover:scale-105 md:-right-4 md:w-[60%]"

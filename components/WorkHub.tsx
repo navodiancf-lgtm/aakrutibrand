@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useSectionMotion } from "@/lib/gsap";
-import { designWork, films, products, projects, socialClients, workPages } from "@/lib/content";
+import { designWork, films, products, projects, workPages } from "@/lib/content";
 import { Arrow } from "./Brand";
 
 const previews: Record<string, React.ReactNode> = {
   "/work/design/": (
     <span className="absolute inset-0 grid grid-cols-2 gap-2 p-3">
-      {[1, 4, 10, 6].map((n) => designWork[n - 1]).map((w) => (
+      {designWork.slice(0, 4).map((w) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img key={w.src} src={w.src} alt={w.title} loading="lazy" className="h-full w-full rounded-2xl object-cover" />
       ))}
@@ -17,8 +17,8 @@ const previews: Record<string, React.ReactNode> = {
   ),
   "/work/films/": (
     <video
-      src="/films/f20-p.mp4"
-      poster="/films/f20.webp"
+      src="/films/f49-p.mp4"
+      poster="/films/f49.webp"
       muted
       loop
       autoPlay
@@ -28,24 +28,16 @@ const previews: Record<string, React.ReactNode> = {
       className="absolute inset-0 h-full w-full object-cover"
     />
   ),
-  "/work/social/": (
-    <span className="absolute inset-0 grid grid-cols-3 gap-2 p-3">
-      {socialClients.slice(0, 6).map((c) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={c.slug} src={`/social/${c.slug}-1.webp`} alt={`Social media post for ${c.name}`} loading="lazy" className="h-full w-full rounded-xl object-cover" />
-      ))}
-    </span>
-  ),
   "/work/apps/": (
     <span className="absolute inset-0 p-5">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/apps/site-folio.webp" alt="Folio, a PDF editor that runs in the browser" loading="lazy" className="absolute left-5 top-5 w-[78%] rotate-[-4deg] rounded-xl border border-aakruti-line shadow-xl" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/apps/pramukh.webp" alt="Pramukh Solar website" loading="lazy" className="absolute bottom-5 right-5 w-[70%] rotate-[3deg] rounded-xl border border-aakruti-line shadow-xl" />
+      <img src="/apps/site-wedlink.webp" alt="WedLink Invites, a wedding invitation website" loading="lazy" className="absolute bottom-5 right-5 w-[70%] rotate-[3deg] rounded-xl border border-aakruti-line shadow-xl" />
     </span>
   ),
   "/work/projects/": (
-    <span className="absolute inset-0 grid grid-cols-3 gap-2 p-3 sm:grid-cols-5">
+    <span className="absolute inset-0 grid grid-cols-3 gap-2 p-3 sm:grid-cols-4">
       {projects.filter((p) => p.mobile).map((p, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img key={p.slug} src={p.mobile!.src} alt={p.mobile!.alt} loading="lazy" className={`h-full w-full rounded-2xl object-cover object-top ${i > 2 ? "hidden sm:block" : ""}`} />
@@ -55,9 +47,8 @@ const previews: Record<string, React.ReactNode> = {
 };
 
 const counts: Record<string, string> = {
-  "/work/design/": "11 selected projects",
+  "/work/design/": `${designWork.length} selected projects`,
   "/work/films/": `${films.length} of 51 films`,
-  "/work/social/": `${socialClients.length} brand feeds`,
   "/work/apps/": `${products.length} live products`,
   "/work/projects/": `${projects.length} website case studies`,
 };

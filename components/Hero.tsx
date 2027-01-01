@@ -176,22 +176,12 @@ export default function Hero() {
             </div>
           </div>
 
-          <div data-speed="0.9" data-drift="1" className="absolute right-0 top-[4%] md:-right-4">
-            <div className="anim-pop" style={{ animationDelay: "1.05s" }}>
-              <div className="w-[118px] rotate-[6deg] overflow-hidden rounded-2xl bg-white p-1.5 shadow-[0_24px_50px_-24px_rgba(46,46,46,0.45)] md:w-[138px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/social/canstarlightca-1.webp" alt="Holiday lighting post for Canstar Light, Canada" className="aspect-[4/5] w-full rounded-xl object-cover" />
-                <p className="px-1.5 py-1.5 text-[10px] font-semibold text-aakruti-ink">Social · Canada</p>
-              </div>
-            </div>
-          </div>
-
           <div data-speed="1.8" data-drift="1" className="absolute bottom-[10%] right-0 md:-right-8">
             <div className="anim-pop" style={{ animationDelay: "1.2s" }}>
               <div className="w-[190px] -rotate-[4deg] overflow-hidden rounded-2xl bg-aakruti-ink p-1.5 shadow-[0_24px_50px_-20px_rgba(46,46,46,0.6)] md:w-[220px]">
                 <video
-                  src="/films/f20-p.mp4"
-                  poster="/films/f20.webp"
+                  src="/films/f49-p.mp4"
+                  poster="/films/f49.webp"
                   muted
                   autoPlay
                   loop
@@ -293,7 +283,7 @@ function PhoneScreen() {
           </div>
           <div className="mt-2 flex gap-2.5 pl-4">
             {[
-              { src: "/work/p1.webp", t: "Goa Daddy", s: "Identity" },
+              { src: "/work/p4.webp", t: "Jewellery", s: "Branding" },
               { src: "/work/p10.webp", t: "Beverages", s: "Packaging" },
             ].map((c) => (
               <div key={c.t} className="w-[126px] shrink-0 overflow-hidden rounded-2xl bg-white shadow-md">
@@ -313,8 +303,8 @@ function PhoneScreen() {
           </div>
           <div className="mx-4 mt-2 flex items-center gap-2.5 rounded-2xl bg-white p-2 shadow-md">
             <video
-              src="/films/f19-p.mp4"
-              poster="/films/f19.webp"
+              src="/films/f53-p.mp4"
+              poster="/films/f53.webp"
               muted
               autoPlay
               loop
@@ -323,8 +313,8 @@ function PhoneScreen() {
               className="h-[64px] w-[40px] rounded-lg object-cover"
             />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[11px] font-semibold text-aakruti-ink">Conquer the World</p>
-              <p className="text-[9px] text-aakruti-grey">Bagline · 9:16</p>
+              <p className="truncate text-[11px] font-semibold text-aakruti-ink">Janmashtami</p>
+              <p className="text-[9px] text-aakruti-grey">AI cinema · 9:16</p>
             </div>
             <span className="rounded-full bg-aakruti-teal px-2.5 py-1 text-[9px] font-semibold text-aakruti-ink">Live</span>
           </div>

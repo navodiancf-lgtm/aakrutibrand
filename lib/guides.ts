@@ -92,7 +92,7 @@ export const guides: Guide[] = [
       { q: "Do I need a website for one project?", a: "A single good page is enough for many projects. It gives buyers one correct place for the plans, location and RERA details, and gives your ads somewhere to send people." },
       { q: "Should the project have its own logo?", a: "Usually yes, with the developer's name beside it. The project gets its own character and the developer's name builds trust for the next one." },
     ],
-    related: ["/guides/dubai-off-plan-launch-checklist/", "/real-estate/brochure-design/", "/real-estate/social-media/", "/work/social/siesta-farm/"],
+    related: ["/guides/dubai-off-plan-launch-checklist/", "/real-estate/brochure-design/", "/real-estate/social-media/"],
   },
   {
     slug: "dubai-off-plan-launch-checklist",
