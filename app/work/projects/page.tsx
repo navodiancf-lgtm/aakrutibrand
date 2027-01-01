@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
   "/work/projects/",
   "Website Design Projects",
-  "Website design case studies by Aakruti Branding: three Dubai real estate launch concepts and a cab booking site, designed and built by one team.",
+  "Website design case studies by Aakruti Branding: travel, fire safety, restaurant, machinery and cab booking sites, plus Dubai real estate concepts.",
 );
 
 export default function Page() {
