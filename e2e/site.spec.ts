@@ -338,6 +338,8 @@ test("after client-side navigation, headings still animate and the WhatsApp butt
   // ...and fan out once scrolled into view
   expect(await l()).toBeGreaterThan(0.5);
 
+  // the clients page is short while it has no client names, so check the button on a longer one
+  await page.goto("./about/", { waitUntil: "networkidle" });
   const wa = page.getByRole("link", { name: "Chat with Aakruti on WhatsApp", includeHidden: true });
   // mid-page (past the first screen, before the footer) the button is there
   // scroll the way a visitor does (Lenis owns the scroll position)
@@ -347,7 +349,10 @@ test("after client-side navigation, headings still animate and the WhatsApp butt
   }
   await page.waitForTimeout(900);
   await expect(wa).toHaveCSS("opacity", "1");
-  for (let i = 0; i < 12; i++) await page.mouse.wheel(0, 400);
+  for (let i = 0; i < 30; i++) {
+    await page.mouse.wheel(0, 1500);
+    await page.waitForTimeout(60);
+  }
   await page.waitForTimeout(1500);
   await expect(wa).toHaveCSS("opacity", "0");
 });
